@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abitur 2027 · Lernportal</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#172033;--muted:#667085;--line:#e6e9f0;--blue:#3659d9;--green:#14856b;--shadow:0 12px 35px rgba(20,30,60,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#172554,#334eaa);color:white;padding:28px max(22px,calc((100vw - 1200px)/2)) 34px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:750;letter-spacing:.04em;font-size:13px;opacity:.85}.pill{border:1px solid #ffffff55;border-radius:99px;padding:6px 12px;font-size:12px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:24px 0 10px;letter-spacing:-.04em}.hero p{color:#dbe4ff;max-width:680px;margin:0}
+main{max-width:1200px;margin:26px auto;padding:0 20px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px}
+aside,.content,.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+aside{padding:18px;height:max-content;position:sticky;top:18px}.aside-title{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700;margin:3px 8px 12px}
+.subject{display:flex;align-items:center;width:100%;border:0;background:transparent;padding:12px;border-radius:11px;text-align:left;font:inherit;cursor:pointer;color:var(--ink);gap:10px;font-weight:650}.subject.active{background:#edf1ff;color:var(--blue)}
+.navline{height:1px;background:var(--line);margin:15px 0}.progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:10px 0 7px}.bar{height:8px;background:#edf0f5;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:var(--green);width:0;transition:.2s}
+.content{padding:clamp(18px,3vw,32px);min-height:70vh}.section-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.eyebrow{font-size:12px;color:var(--blue);font-weight:750;letter-spacing:.12em;text-transform:uppercase}.section-head h2{font-size:30px;letter-spacing:-.035em;margin:4px 0}.muted{color:var(--muted)}
+.search{width:100%;margin:20px 0 16px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fbfcff;outline:none}.search:focus{border-color:var(--blue)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.chapter{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;cursor:pointer;transition:.15s;min-height:112px}.chapter:hover{border-color:#b9c6ff;transform:translateY(-1px)}.chapter .num{font-size:11px;color:var(--blue);font-weight:800;letter-spacing:.1em}.chapter h3{font-size:16px;line-height:1.35;margin:7px 0 12px}.chapter-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.detail{display:none}.detail.show{display:block}.back{border:0;background:#eef1fb;color:var(--blue);padding:9px 13px;border-radius:10px;font:inherit;font-weight:650;cursor:pointer;margin-bottom:16px}.detail h2{font-size:28px;line-height:1.2;margin:5px 0 18px}.bodycopy p{margin:12px 0}.bodycopy ul{padding-left:22px}.bodycopy li{padding:4px 0}.bodycopy h4{margin:20px 0 6px}.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f5ff;border-left:3px solid var(--blue);padding:10px 13px;border-radius:7px;margin:10px 0;overflow-wrap:anywhere}
+.actionrow{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.checkbtn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 13px;font:inherit;cursor:pointer}.checkbtn.done{background:#e8f7f1;border-color:#b7e6d5;color:#08765b;font-weight:700}
+.note{padding:14px 16px;border-radius:12px;background:#f7f8fc;border:1px solid var(--line);color:#4d5870;margin:16px 0}.intro{white-space:pre-line;color:#4f5b70;font-size:14px;max-height:160px;overflow:auto}
+.empty{padding:30px;text-align:center;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(max-width:780px){main{grid-template-columns:1fr;margin-top:16px}aside{position:static}.cards{grid-template-columns:1fr}.section-head h2{font-size:25px}}
+
+/* Lernplattform-Upgrade: Lernpfade, Aufgaben und Sterne */
+:root{--gold:#e5a817;--gold-soft:#fff7df;--navy:#172554;--violet:#6656c7}
+.star-panel{margin-top:18px;padding:15px;border:1px solid #f1dfaa;background:linear-gradient(135deg,#fffaf0,#fff);border-radius:14px}
+.star-panel strong{font-size:21px;color:#8a6200}.star-line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.star-icons{letter-spacing:3px;color:#e5a817;font-size:19px;white-space:nowrap}
+.top-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.top-stat{background:#ffffff18;border:1px solid #ffffff35;border-radius:12px;padding:8px 12px;font-size:12px}
+.chapter{position:relative;padding-bottom:18px}.chapter .star-mini{position:absolute;right:13px;top:12px;color:#c28a00;font-size:13px;letter-spacing:1px}
+.chapter .chapter-foot{padding-right:44px}
+.path-label{display:inline-flex;align-items:center;gap:6px;border-radius:99px;background:#eef2ff;color:#4255aa;padding:5px 10px;font-size:11px;font-weight:750;margin:8px 0}
+.exercise-wrap{margin-top:26px;border:1px solid #e5e8f1;border-radius:16px;overflow:hidden;background:#fbfcff}
+.exercise-head{padding:18px 20px;background:#f1f4ff;border-bottom:1px solid #e5e8f1}
+.exercise-head h3{margin:0 0 4px;font-size:19px}.exercise-head p{margin:0;color:#59657b;font-size:13px}
+.exercise-body{padding:20px}.task-progress{display:flex;justify-content:space-between;color:#68738a;font-size:12px;margin-bottom:12px}
+.task-question{font-size:17px;font-weight:700;line-height:1.45;margin:8px 0 16px}
+.answer-list{display:grid;gap:9px}.answer-option{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid #dfe4ee;border-radius:11px;background:white;cursor:pointer;text-align:left;font:inherit;color:var(--ink);width:100%;transition:.15s}
+.answer-option:hover{border-color:#9eafff;background:#f8f9ff}.answer-option.selected{border-color:var(--blue);background:#eef2ff}
+.answer-option.correct{border-color:#66b99a;background:#edfaf4}.answer-option.wrong{border-color:#e4a0a0;background:#fff2f2}
+.option-letter{flex:0 0 25px;height:25px;border-radius:8px;background:#f0f2f7;display:grid;place-items:center;font-size:12px;font-weight:800}
+.numeric-answer{width:100%;max-width:320px;padding:12px;border:1px solid #d8deea;border-radius:10px;font:inherit}
+.task-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.primary-task{background:var(--blue);color:white;border:0;border-radius:10px;padding:11px 17px;font:inherit;font-weight:700;cursor:pointer}
+.primary-task:disabled{opacity:.45;cursor:not-allowed}
+.secondary-task{background:white;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer}
+.feedback{margin-top:16px;padding:14px;border-radius:11px;font-size:14px;display:none}
+.feedback.show{display:block}.feedback.good{background:#eaf8f1;border:1px solid #bce6d2;color:#176447}.feedback.bad{background:#fff5e8;border:1px solid #f0d7a9;color:#765016}
+.reward{margin-top:13px;font-weight:800;color:#9a6b00}
+.exercise-footer{font-size:12px;color:#788196;margin-top:14px}
+@media(max-width:780px){.top-stats{margin-top:14px}.exercise-body{padding:15px}.task-question{font-size:16px}}
+
+
+/* Persönlicher Abitur-Coach */
+.coach-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.coach-nav button{border:1px solid #dfe4ee;background:#fff;color:#34405b;border-radius:10px;padding:10px 14px;font-weight:750;cursor:pointer}
+.coach-nav button.active{background:#263b79;color:white;border-color:#263b79}
+.coach-view{display:none}.coach-view.active{display:block}
+.coach-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.coach-card{background:white;border:1px solid #e3e7ef;border-radius:15px;padding:17px}
+.coach-card h3{margin:0 0 7px;font-size:17px}.coach-muted{font-size:13px;color:#68738a;line-height:1.5}
+.coach-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.coach-form label{display:grid;gap:5px;font-size:12px;font-weight:750;color:#59657b}
+.coach-form input,.coach-form select,.coach-form textarea{width:100%;padding:10px;border:1px solid #d8deea;border-radius:9px;font:inherit;background:#fff;color:#202b42}
+.coach-btn{border:0;border-radius:10px;padding:10px 14px;background:#293d7a;color:white;font-weight:750;cursor:pointer}
+.coach-btn.light{background:#eef1fa;color:#33436f;border:1px solid #dce2f1}
+.coach-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.coach-subject{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.coach-subject button{border:1px solid #dce2ed;background:#fff;padding:8px 12px;border-radius:9px;cursor:pointer}
+.coach-subject button.active{background:#edf1ff;border-color:#aab8f4;color:#293d7a;font-weight:800}
+.topic-assess{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #edf0f5}
+.topic-assess:last-child{border:0}.rating{display:flex;gap:4px;justify-content:flex-end}
+.rating button{border:1px solid #dce2ec;background:white;border-radius:8px;width:30px;height:32px;cursor:pointer}.rating button.active{background:#fff2c7;border-color:#e4b84b;color:#8b6100;font-weight:900}
+.plan-item{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:12px;padding:13px 0;border-bottom:1px solid #edf0f5;align-items:center}
+.plan-date{font-size:12px;font-weight:800;color:#52618a}.plan-title{font-weight:750}.plan-desc{font-size:12px;color:#718096;margin-top:3px}
+.tag{font-size:11px;padding:5px 8px;border-radius:99px;background:#f0f2f8;color:#4d5a74;white-space:nowrap}
+.tag.urgent{background:#fff0e8;color:#9b4e21}
+.empty-state{padding:24px;text-align:center;background:#f8f9fc;border-radius:12px;color:#68738a}
+@media(max-width:720px){.coach-grid{grid-template-columns:1fr}.coach-form{grid-template-columns:1fr}.topic-assess{grid-template-columns:1fr}.rating{justify-content:flex-start}.plan-item{grid-template-columns:70px minmax(0,1fr)}.plan-item .tag{grid-column:2}}
+
+
+/* PWA / Sicherung / Modelle */
+.model-pane{margin-top:10px}.model-pane canvas{display:block;margin:12px 0}
+#appTools{box-shadow:0 12px 35px rgba(20,30,60,.07)}
+@media(max-width:720px){#appTools{margin:14px 10px!important;padding:16px!important}.coach-nav button{flex:1 1 44%}}
+
+
+/* Lernzettel-Illustrationen und App-Einstellungen */
+.lesson-visual{margin:18px 0 22px;padding:14px;background:linear-gradient(145deg,#f8faff,#fff);border:1px solid #e1e7f2;border-radius:15px;overflow:hidden}
+.lesson-visual h4{margin:0 0 6px!important;color:#263b79;font-size:15px}
+.lesson-visual p{margin:4px 0 0!important;font-size:12px;color:#667085}
+.lesson-visual svg{display:block;width:100%;height:auto;max-height:300px}
+.lesson-visual .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#5d6880;margin-top:8px}
+.lesson-visual .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+#coach-settings input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue)}
+body.compact .content{padding:16px}body.compact .chapter{min-height:88px;padding:12px}
+body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body.dark{--bg:#111827;--panel:#1f2937;--ink:#edf2fa;--muted:#aab5c5;--line:#374151;--shadow:0 10px 28px rgba(0,0,0,.2);background:var(--bg);color:var(--ink)}
+body.dark aside,body.dark .content,body.dark .stat,body.dark .coach-card,body.dark .chapter,body.dark .checkbtn,body.dark .answer-option{background:#1f2937;color:var(--ink);border-color:#374151}
+body.dark .note,body.dark .lesson-visual,body.dark .exercise-wrap,body.dark .exercise-head{background:#263244;color:#dce5f4;border-color:#3c4a60}
+body.dark .coach-nav button,body.dark .coach-subject button{background:#263244;color:#e5eaf5;border-color:#3c4a60}
+body.dark .coach-nav button.active{background:#4058a4;color:white}
+body.dark .coach-form input,body.dark .coach-form select,body.dark .coach-form textarea,body.dark .search{background:#111827;color:#f3f6fb;border-color:#46536a}
+body.dark .lesson-visual p,body.dark .coach-muted{color:#b4bfd0}
+
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#172554">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Abitur 2027">
+<link rel="apple-touch-icon" href="./icon-192.png">
+</head><body>
+<header><div class="top"><div class="brand">DEIN LERNPORTAL · ABITUR 2027</div><div class="pill">Rheinland-Pfalz · LK</div></div>
+<div class="hero"><h1>Dein Weg zum<br>sehr guten Abitur.</h1><p>Deine Lernbereiche aus Physik und Erdkunde an einem Ort. Wähle ein Fach, öffne ein Thema und arbeite dich Schritt für Schritt durch.</p><div class="top-stats"><div class="top-stat">⭐ <b id="heroStars">0</b> Sterne gesammelt</div><div class="top-stat">📚 Physik & Erdkunde</div><div class="top-stat">🎯 Zwei Leistungskurse</div></div></div></header>
+<main><aside><div class="aside-title">Fächer</div><button class="subject active" data-subject="physik"><span>⚛️</span> Physik LK</button><button class="subject" data-subject="erdkunde"><span>🌍</span> Erdkunde LK</button><div class="navline"></div><div class="aside-title">Dein Lernfortschritt</div><div class="progress-label"><span>Erledigte Themen</span><strong id="progressText">0 / 0</strong></div><div class="bar"><span id="progressBar"></span></div><p class="muted" style="font-size:12px;margin:10px 0 0">Automatisch lokal gespeichert · Sicherung jederzeit exportierbar.</p><div class="star-panel"><div class="star-line"><span style="font-size:12px;color:#78612c;font-weight:700">DEINE STERNE</span><span class="star-icons">★★★</span></div><strong id="totalStars">0</strong><span style="font-size:12px;color:#78612c"> von 72 Sternen</span><div class="bar" style="margin-top:10px;background:#f5e9c6"><span id="starBar" style="background:#e5a817;width:0%"></span></div><p style="font-size:11px;color:#78612c;margin:8px 0 0">Übe Themen, sammle Sterne und arbeite dich zur Gold-Stufe vor.</p></div></aside>
+<section class="content"><div id="overview"><div class="section-head"><div><div class="eyebrow" id="subjectEyebrow">PHYSIK LK</div><h2 id="subjectTitle">Deine Themenübersicht</h2><div class="muted" id="subjectSub">Wähle ein Thema, um den Lernzettel zu öffnen.</div></div></div><div class="note" id="intro"></div><input id="search" class="search" placeholder="Thema suchen …" aria-label="Thema suchen"><div class="cards" id="cards"></div></div>
+<div class="detail" id="detail"><button class="back" id="back">← Zur Themenübersicht</button><div class="eyebrow" id="detailNum"></div><h2 id="detailTitle"></h2><div class="actionrow"><button class="checkbtn" id="doneBtn">○ Als gelernt markieren</button></div><article class="bodycopy" id="detailBody"></article><div class="note">Lerntipp: Erkläre das Thema anschließend ohne Unterlagen in eigenen Worten. In Physik solltest du zusätzlich mindestens eine passende Aufgabe rechnen; in Erdkunde eine Materialauswertung oder Bewertung üben.</div></div>
+<div class="coach-nav">
+<button class="active" data-view="learn">📚 Lernpfade</button>
+<button data-view="diagnostic">🧠 Wissensstand</button>
+<button data-view="planner">🗓️ Mein Lernplan</button>
+<button data-view="settings">⚙️ Einstellungen</button>
+</div>
+<section id="coach-learn" class="coach-view active">
+ <div class="note"><b>Dein Lernbereich:</b> Wähle einen Leistungskurs und arbeite die Themen in Lernschritten durch. Diagnosen und Aufgaben fließen in deinen Lernplan ein.</div>
+</section>
+<section id="coach-diagnostic" class="coach-view">
+ <div class="section-head"><div><div class="eyebrow">DEIN WISSENSSTAND</div><h2>Was kannst du schon?</h2><div class="muted">Schätze dich ehrlich ein. Dein Lernplan priorisiert anschließend die unsicheren Themen.</div></div></div>
+ <div class="coach-subject" id="diagSubjects"></div>
+ <div class="coach-card"><div class="coach-row"><h3 id="diagHeading">Physik LK · Themencheck</h3><span class="tag">1 = neu · 5 = sicher</span></div><p class="coach-muted">Bewerte jedes Thema. Wenn du „weiß ich nicht“ auswählst, plant das System eine Grundlagen-Einheit ein. Du kannst den Stand jederzeit aktualisieren.</p><div id="diagnosticList"></div><div class="coach-row" style="margin-top:16px"><span class="coach-muted" id="diagSaved">Wird auf diesem Gerät gespeichert.</span><button class="coach-btn" id="saveDiagnostic">Wissensstand speichern</button></div></div>
+</section>
+<section id="coach-planner" class="coach-view">
+ <div class="section-head"><div><div class="eyebrow">DEINE PERSÖNLICHE PLANUNG</div><h2>Mein Lernplan</h2><div class="muted">Klausuren eintragen, verfügbare Lernzeit festlegen und automatisch priorisieren lassen.</div></div></div>
+ <div class="coach-grid">
+  <div class="coach-card"><h3>➕ Klausur oder Prüfung hinzufügen</h3><p class="coach-muted">Trage Fach und Termin ein. Das System plant rückwärts und gewichtet schwache Themen stärker.</p>
+   <div class="coach-form"><label>Fach<select id="examSubject"><option value="physik">Physik LK</option><option value="erdkunde">Erdkunde LK</option></select></label><label>Art<input id="examName" placeholder="z. B. Klausur 2"></label><label>Prüfungsdatum<input id="examDate" type="date"></label><label>Priorität<select id="examPriority"><option value="1">Normal</option><option value="1.25">Wichtig</option><option value="1.5">Sehr wichtig</option></select></label></div>
+   <button class="coach-btn" id="addExam" style="margin-top:12px">Termin speichern</button>
+   <div id="examList" style="margin-top:14px"></div>
+  </div>
+  <div class="coach-card"><h3>⚙️ Deine Lernzeit</h3><p class="coach-muted">Der Plan verteilt die Lernzeit auf deine Prüfungen und richtet sich nach dem Wissensstand.</p>
+   <div class="coach-form"><label>Minuten pro Lerntag<input id="studyMinutes" type="number" min="15" max="480" step="15" value="90"></label><label>Lerntage pro Woche<select id="studyDays"><option value="3">3 Tage</option><option value="4">4 Tage</option><option value="5" selected>5 Tage</option><option value="6">6 Tage</option><option value="7">7 Tage</option></select></label><label>Planungsstart<input id="planStart" type="date"></label><label>Planungsende<input id="planEnd" type="date"></label></div>
+   <button class="coach-btn" id="saveSettings" style="margin-top:12px">Einstellungen speichern</button>
+   <p class="coach-muted" id="settingsSaved" style="margin-top:8px">Deine Einstellungen werden automatisch lokal gespeichert.</p>
+  </div>
+ </div>
+ <div class="coach-card" style="margin-top:15px"><div class="coach-row"><div><div class="eyebrow">AUTOMATISCHE EMPFEHLUNG</div><h3 style="margin:3px 0">Was soll ich als Nächstes lernen?</h3></div><button class="coach-btn" id="generatePlan">Lernplan aktualisieren</button></div><p class="coach-muted">Der Plan berücksichtigt Prüfungstermine, deine Selbsteinschätzung und deine bisherigen Aufgabenresultate. Nach jeder neuen Diagnose kann sich die Reihenfolge ändern.</p><div id="planOutput"><div class="empty-state">Trage mindestens einen Prüfungstermin ein und bewerte deinen Wissensstand, damit ich deinen Lernplan erstellen kann.</div></div></div>
+
+<section id="coach-settings" class="coach-view">
+ <div class="section-head"><div><div class="eyebrow">APP ANPASSEN</div><h2>Einstellungen</h2><div class="muted">Passe Darstellung, Lesbarkeit und dein Lernverhalten an.</div></div></div>
+ <div class="coach-grid" style="margin-top:14px">
+  <div class="coach-card">
+   <h3>🎨 Darstellung</h3>
+   <div class="coach-form">
+    <label>Farbschema<select id="prefTheme"><option value="light">Hell</option><option value="dark">Dunkel</option><option value="system">Wie mein Gerät</option></select></label>
+    <label>Akzentfarbe<select id="prefAccent"><option value="blue">Blau</option><option value="purple">Violett</option><option value="green">Grün</option><option value="orange">Orange</option></select></label>
+    <label>Schriftgröße<select id="prefFont"><option value="small">Klein</option><option value="normal">Normal</option><option value="large">Groß</option><option value="xlarge">Sehr groß</option></select></label>
+    <label>Startfach<select id="prefSubject"><option value="physik">Physik LK</option><option value="erdkunde">Erdkunde LK</option></select></label>
+   </div>
+   <label style="display:flex;align-items:center;gap:10px;margin-top:14px"><input id="prefCompact" type="checkbox"> Kompaktere Darstellung</label>
+   <label style="display:flex;align-items:center;gap:10px;margin-top:10px"><input id="prefMotion" type="checkbox"> Animationen reduzieren</label>
+   <button class="coach-btn" id="saveAppPrefs" style="margin-top:14px">Einstellungen übernehmen</button>
+   <p class="coach-muted" id="prefsStatus" aria-live="polite">Einstellungen werden auf diesem Gerät gespeichert.</p>
+  </div>
+  <div class="coach-card">
+   <h3>💾 Daten & Datenschutz</h3>
+   <p class="coach-muted">Deine Lernstände und Einstellungen werden lokal in diesem Browser gespeichert. Sie werden nicht automatisch an einen Server übertragen.</p>
+   <div class="coach-row" style="margin-top:12px">
+    <button class="coach-btn" id="settingsExport">Gesamte Sicherung exportieren</button>
+    <label class="coach-btn light" for="settingsImport" style="cursor:pointer">Sicherung importieren</label>
+    <input id="settingsImport" type="file" accept=".json,application/json" style="display:none">
+   </div>
+   <button class="coach-btn light" id="resetPrefs" style="margin-top:12px">App-Einstellungen zurücksetzen</button>
+   <p class="coach-muted" style="margin-top:12px">Ein Import ersetzt den gespeicherten Lernstand dieses Browsers. Exportiere vorher eine aktuelle Sicherung.</p>
+  </div>
+ </div>
+ <div class="coach-card" style="margin-top:14px">
+  <h3>📲 Installation & Geräte</h3>
+  <p class="coach-muted">Für die Installation als PWA auf Mac und iPad muss die App über HTTPS veröffentlicht werden. Bis eine Cloud-Synchronisierung eingerichtet ist, überträgst du den Lernstand mit der Sicherungsdatei.</p>
+ </div>
+</section>
+
+</section>
+</section></main>
+<footer>Abitur 2027 · Lernportal aus deinen bereitgestellten Kursunterlagen · Ergänzungen und Prüfungsgewichtung mit dem Kurslehrplan abgleichen.</footer>
+<script>
+(function(){try{var k="abi27_coach_v2",s=JSON.parse(localStorage.getItem(k)||"{}");s.exams=Array.isArray(s.exams)?s.exams:[];[{id:"abi-ek-2027",subject:"erdkunde",date:"2027-01-18",name:"Abiturprüfung",priority:1.5},{id:"abi-phy-2027",subject:"physik",date:"2027-01-27",name:"Abiturprüfung",priority:1.5}].forEach(function(e){if(!s.exams.some(function(x){return x.subject===e.subject&&x.date===e.date}))s.exams.push(e)});localStorage.setItem(k,JSON.stringify(s));}catch(e){}})();
+</script>
+<script>
+const DATA = {"physik": {"name": "Physik LK", "emoji": "⚛️", "intro": "WICHTIG – Abitur RLP 2027: Das Ministerium beschreibt für Physik vier vorgelegte Aufgaben, aus denen\ndrei gewählt werden. Die Gesamtzeit beträgt 300 Minuten einschließlich Auswahlzeit; jede Aufgabe ist auf\n90 Minuten angelegt. Quelle: Rundschreiben AbiPrO 2026/27, Abschnitt 4.17.\n\nDie offiziellen Bildungsstandards umfassen insbesondere elektrische und magnetische Felder,\nmechanische und elektromagnetische Schwingungen/Wellen sowie Quantenphysik und Materie. Die\n403-seitige Kursdatei enthält zusätzlich klassische Mechanik und weitere Unterrichtsinhalte. Dieses\nSkript ordnet beides zusammen, ersetzt aber nicht die schulinterne Lehrplanabstimmung.\n\nArbeitsregel: Lerne zuerst Begriffe und Modelle, danach Formeln samt\nHerleitung/Anwendungsbedingungen und anschließend Aufgaben mit Material, Diagrammen und\nBegründungen.\n\n\n\n\nInhaltsübersicht", "chapters": [{"num": "01", "title": "So arbeitest du mit diesem Skript", "body": "<p>Ziel ist nicht das Auswendiglernen einzelner Formeln, sondern das sichere Modellieren, Rechnen, Begründen und Auswerten unbekannter Situationen.<\/p>\n<p>Prüfungsorientierung Für Rheinland-Pfalz 2027 gilt laut Rundschreiben: Vier Aufgaben liegen vor; du wählst drei zur Bearbeitung. Jede Aufgabe ist auf 90 Minuten ausgelegt; insgesamt stehen einschließlich Auswahlzeit 300 Minuten zur Verfügung. Die zentral ergänzten Aufgaben sind materialgebunden. Die Aufgaben sollen mindestens zwei Lehrplanbausteine verbinden und alle drei Anforderungsbereiche abdecken.<\/p>\n<ul>\n<li>Arbeite bei jeder Aufgabe zuerst die physikalische Situation und das Modell heraus.<\/li>\n<li>Notiere gegebene und gesuchte Größen mit Einheiten.<\/li>\n<li>Wähle erst danach ein Gesetz oder eine Gleichung.<\/li>\n<li>Prüfe Ergebnis, Einheit, Vorzeichen und Größenordnung.<\/li>\n<\/ul>\n<p>WICHTIG – Priorität: Die offiziellen Bildungsstandards nennen besonders elektrische und magnetische Felder, mechanische und elektromagnetische Schwingungen/Wellen sowie Quantenphysik und Materie. Deine Mitschrift enthält darüber hinaus viele klassische Mechanik-Themen. Lerne sie mit, aber gleiche die Gewichtung unbedingt mit deinem Kurslehrplan und deiner Lehrkraft ab.<\/p>\n<p>Legende zur Quellenlage Die Inhalte aus deinen 403 Seiten Physik-Mitschrift bilden die Unterrichtsgrundlage dieses Skripts. Ergänzende Standarderklärungen und Formeln sind zur Verständlichkeit hinzugefügt. Wo ein Thema in der Mitschrift nur angerissen ist, ist es als Vertiefung gekennzeichnet.<\/p>\n<ul>\n<li>Kursunterlage: in deinen Notizen bzw. Arbeitsblättern erkennbar.<\/li>\n<li>Abitur-Vertiefung: fachlich notwendige Ergänzung zur systematischen Erklärung.<\/li>\n<li>Nicht sicher abgedeckt: mit Kurslehrkraft/Lehrplan abgleichen.<\/li>\n<\/ul>"}, {"num": "02", "title": "Mathematische und experimentelle", "body": "<p>Grundlagen Größen, Einheiten und Umrechnungen Eine physikalische Größe besteht aus Zahlenwert und Einheit. Vor dem Einsetzen müssen alle Größen in zueinander passende Einheiten umgerechnet werden.<\/p>\n<ul>\n<li>SI-Basiseinheiten: m, kg, s, A, K; abgeleitete Einheiten z. B. N, J, W, C, V, T.<\/li>\n<li>Geschwindigkeit: km/h in m/s durch 3,6 teilen; m/s in km/h mit 3,6 multiplizieren.<\/li>\n<li>Präfixe: k = 10³, m = 10⁻³, µ = 10⁻⁶, n = 10⁻⁹.<\/li>\n<\/ul>\n<p>1 N = 1 kg·m/s²<\/p>\n<p>1 J = 1 N·m = 1 kg·m²/s²<\/p>\n<p>1 W = 1 J/s<\/p>\n<p>Messwerte und Diagramme Messwerte werden mit Unsicherheiten erhoben. Ein Diagramm macht funktionale Zusammenhänge sichtbar. Achsen müssen Größe und Einheit tragen.<\/p>\n<ul>\n<li>Steigung im s-t-Diagramm entspricht Geschwindigkeit.<\/li>\n<li>Steigung im v-t-Diagramm entspricht Beschleunigung.<\/li>\n<li>Fläche unter dem v-t-Graphen entspricht Ortsänderung; bei negativem v mit Vorzeichen.<\/li>\n<li>Messfehler: Ablese-, Reaktionszeit-, Kalibrierungs- und systematische Fehler.<\/li>\n<\/ul>"}, {"num": "03", "title": "Mechanik I – Kinematik und", "body": "<p>Bewegungsbeschreibung In deinen Unterlagen beginnt die Mechanik mit gleichförmiger und beschleunigter Bewegung, Diagrammen, freiem Fall und Würfen.<\/p>\n<p>Ort, Strecke, Geschwindigkeit Die Kinematik beschreibt Bewegungen, ohne nach deren Ursache zu fragen. Ort x bzw. s beschreibt die<\/p>\n<div class=\"formula\">Position; die Ortsänderung ist Δx = x₂ − x₁.<\/div>\n<ul>\n<li>Mittlere Geschwindigkeit ist Ortsänderung pro Zeitintervall.<\/li>\n<li>Momentangeschwindigkeit ist die Geschwindigkeit zu einem bestimmten Zeitpunkt; im s-t-Diagramm<\/li>\n<\/ul>\n<p>entspricht sie der Tangentensteigung.<\/p>\n<ul>\n<li>Bei Richtungswechseln muss das Vorzeichen der Geschwindigkeit beachtet werden.<\/li>\n<\/ul>\n<div class=\"formula\">v̄ = Δx / Δt<\/div>\n<div class=\"formula\">v = dx/dt<\/div>\n<div class=\"formula\">Bei konstanter Geschwindigkeit: x(t) = x₀ + v·t<\/div>\n<p>Gleichförmige geradlinige Bewegung Die Geschwindigkeit ist konstant; die Beschleunigung ist null. Das s-t-Diagramm ist eine Gerade, das v-t-Diagramm eine waagerechte Linie.<\/p>\n<ul>\n<li>Steilere s-t-Gerade bedeutet größere Geschwindigkeit.<\/li>\n<li>Negative Steigung bedeutet Bewegung in negativer Koordinatenrichtung.<\/li>\n<li>Stillstand: v = 0; im s-t-Diagramm waagerechter Abschnitt.<\/li>\n<\/ul>\n<div class=\"formula\">s(t) = s₀ + v·t<\/div>\n<div class=\"formula\">v = Δs/Δt<\/div>\n<p>Gleichmäßig beschleunigte Bewegung Die Beschleunigung ist konstant. Die Geschwindigkeit ändert sich in gleichen Zeitintervallen um gleiche Beträge.<\/p>\n<ul>\n<li>a &gt; 0 bedeutet Beschleunigung in positiver Richtung; a &lt; 0 bedeutet Beschleunigung in negativer<\/li>\n<\/ul>\n<p>Richtung. Ob ein Körper schneller oder langsamer wird, hängt zusätzlich vom Vorzeichen von v ab.<\/p>\n<ul>\n<li>Im v-t-Diagramm ist die Steigung a; die Fläche liefert Δs.<\/li>\n<li>Bei Start aus der Ruhe ist v₀ = 0.<\/li>\n<\/ul>\n<div class=\"formula\">a = Δv/Δt<\/div>\n<div class=\"formula\">v(t) = v₀ + a·t<\/div>\n<div class=\"formula\">s(t) = s₀ + v₀·t + ½a·t²<\/div>\n<div class=\"formula\">v² − v₀² = 2a(s − s₀)<\/div>\n<p>Freier Fall und senkrechter Wurf Ohne Luftwiderstand fallen Körper nahe der Erdoberfläche mit der konstanten Fallbeschleunigung g ≈ 9,81 m/s². Der freie Fall ist ein Spezialfall gleichmäßig beschleunigter Bewegung.<\/p>\n<ul>\n<li>Fallrichtung als positive Richtung wählen oder konsequent mit Vorzeichen rechnen.<\/li>\n<li>Beim senkrechten Wurf nach oben ist die Beschleunigung weiterhin nach unten gerichtet.<\/li>\n<li>Am höchsten Punkt ist v = 0, aber a = −g bleibt bestehen.<\/li>\n<\/ul>\n<div class=\"formula\">v(t) = v₀ − g·t (oben positiv)<\/div>\n<div class=\"formula\">y(t) = y₀ + v₀·t − ½g·t²<\/div>\n<div class=\"formula\">Fall aus Ruhe: h = ½g·t²<\/div>\n<p>Waagerechter und schiefer Wurf Ein Wurf wird in zwei unabhängige Bewegungen zerlegt: horizontal gleichförmig und vertikal gleichmäßig beschleunigt. Die Überlagerung ergibt die Bahnkurve.<\/p>\n<ul>\n<li>Waagerechter Wurf: vₓ bleibt konstant; vᵧ nimmt durch g zu.<\/li>\n<li>Schiefer Wurf: Anfangsgeschwindigkeit in x- und y-Komponente zerlegen.<\/li>\n<li>Ohne Luftwiderstand ist die Flugbahn eine Parabel.<\/li>\n<\/ul>\n<div class=\"formula\">vₓ = v₀·cos(α)<\/div>\n<div class=\"formula\">vᵧ = v₀·sin(α) − g·t<\/div>\n<div class=\"formula\">x(t) = x₀ + v₀·cos(α)·t<\/div>\n<div class=\"formula\">y(t) = y₀ + v₀·sin(α)·t − ½g·t²<\/div>\n<p>Typische Abiturleistung: Ein s-t- oder v-t-Diagramm in Bewegungsphasen zerlegen, die Geschwindigkeit/Beschleunigung bestimmen, den Graphen begründet skizzieren und die physikalische Bedeutung der Steigung bzw. Fläche erklären.<\/p>"}, {"num": "04", "title": "Mechanik II – Kräfte und Newtonsche Gesetze", "body": "<p>Kraft und Wechselwirkung Kräfte können Bewegungszustände ändern oder Körper verformen. Kraft ist eine vektorielle Größe und wird in Newton gemessen.<\/p>\n<ul>\n<li>Kräfte besitzen Betrag, Richtung und Angriffspunkt.<\/li>\n<li>Kräfte werden vektoriell addiert; bei rechtwinkligen Komponenten gilt der Satz des Pythagoras.<\/li>\n<li>Kräftegleichgewicht bedeutet Resultierende gleich null, nicht zwingend, dass keine Kräfte wirken.<\/li>\n<\/ul>\n<div class=\"formula\">ΣF = 0 → a = 0<\/div>\n<div class=\"formula\">F = m·a<\/div>\n<p>Newtons drei Axiome Das Trägheitsprinzip: Ohne resultierende Kraft bleibt ein Körper in Ruhe oder bewegt sich geradlinig gleichförmig. Das Dynamikprinzip verknüpft Kraft und Beschleunigung. Das Wechselwirkungsprinzip beschreibt gleich große, entgegengesetzt gerichtete Kräfte auf verschiedene Körper.<\/p>\n<ul>\n<li>1. Trägheitsgesetz: ΣF = 0 → v konstant.<\/li>\n<li>2. Grundgesetz: Die resultierende Kraft bewirkt Beschleunigung.<\/li>\n<li>3. Wechselwirkung: F₁₂ = −F₂₁; die Kräfte greifen an unterschiedlichen Körpern an.<\/li>\n<\/ul>\n<div class=\"formula\">ΣF = m·a<\/div>\n<p>Gewichtskraft, Normalkraft und Reibung Die Gewichtskraft wirkt zum Erdmittelpunkt. Eine Unterlage übt eine Normalkraft senkrecht zur Oberfläche aus. Reibung wirkt einer Relativbewegung bzw. deren möglichem Beginn entgegen.<\/p>\n<ul>\n<li>Gewichtskraft: F_G = m·g.<\/li>\n<li>Haftreibung passt sich bis zu einem Maximalwert an; Gleitreibung wirkt bei gleitenden Kontaktflächen.<\/li>\n<li>Luftwiderstand hängt unter anderem von Geschwindigkeit, Form und Fläche ab.<\/li>\n<\/ul>\n<div class=\"formula\">F_G = m·g<\/div>\n<p>F_R,Haft ≤ μ_H·F_N<\/p>\n<div class=\"formula\">F_R,Gleit = μ_G·F_N<\/div>\n<p>Kräfte zerlegen Eine schräg wirkende Kraft wird in Komponenten entlang geeigneter Achsen zerlegt. Bei einem Winkel α zur x-Achse gilt:<\/p>\n<ul>\n<li>Komponenten müssen zur gewählten Winkeldefinition passen.<\/li>\n<li>Bei schiefer Ebene: Gewichtskraft in Hang- und Normalkomponente zerlegen.<\/li>\n<li>Vorzeichen entsprechend der Achsenrichtung festlegen.<\/li>\n<\/ul>\n<div class=\"formula\">Fₓ = F·cos(α)<\/div>\n<div class=\"formula\">Fᵧ = F·sin(α)<\/div>\n<p>Häufiger Fehler: Actio und Reactio heben sich nicht gegenseitig auf, weil sie auf verschiedene Körper wirken. Kräftegleichgewicht bezieht sich auf Kräfte, die auf denselben Körper wirken.<\/p>"}, {"num": "05", "title": "Mechanik III – Arbeit, Energie und Impuls", "body": "<p>Arbeit und Leistung Mechanische Arbeit wird verrichtet, wenn eine Kraft entlang eines Weges eine Energieübertragung bewirkt. Bei konstanter Kraft und parallelem Weg gilt:<\/p>\n<ul>\n<li>Bei schrägem Winkel zählt nur die Kraftkomponente in Wegrichtung.<\/li>\n<li>Leistung beschreibt Arbeit pro Zeit.<\/li>\n<li>Wirkungsgrad vergleicht nutzbare mit zugeführter Energie.<\/li>\n<\/ul>\n<div class=\"formula\">W = F·s·cos(α)<\/div>\n<div class=\"formula\">P = W/Δt<\/div>\n<div class=\"formula\">η = E_nutz / E_zugeführt<\/div>\n<p>Energieformen und Energieerhaltung Energie kann übertragen und umgewandelt, aber in einem abgeschlossenen System nicht erzeugt oder vernichtet werden. Deine Mitschrift behandelt Energiebilanzen z. B. am Fadenpendel.<\/p>\n<ul>\n<li>Lageenergie hängt von Höhe ab.<\/li>\n<li>Bewegungsenergie hängt quadratisch von der Geschwindigkeit ab.<\/li>\n<li>Federenergie hängt quadratisch von der Auslenkung ab.<\/li>\n<li>Reibung wandelt mechanische Energie typischerweise in innere Energie um.<\/li>\n<\/ul>\n<div class=\"formula\">E_pot = m·g·h<\/div>\n<div class=\"formula\">E_kin = ½m·v²<\/div>\n<div class=\"formula\">E_Feder = ½D·x²<\/div>\n<div class=\"formula\">E_ges = E_pot + E_kin + E_Feder = konstant (ohne Verluste)<\/div>\n<p>Impuls und Kraftstoß Der Impuls ist eine vektorielle Bewegungsgröße. Eine Kraft verändert den Impuls. Bei einem abgeschlossenen System bleibt der Gesamtimpuls erhalten.<\/p>\n<ul>\n<li>Impulsrichtung entspricht der Bewegungsrichtung.<\/li>\n<li>Kraftstoß ist die Impulsänderung.<\/li>\n<li>Elastischer Stoß: Impuls und kinetische Energie bleiben erhalten.<\/li>\n<li>Unelastischer Stoß: Impuls bleibt erhalten, kinetische Energie wird teilweise in andere Energieformen<\/li>\n<\/ul>\n<p>umgewandelt.<\/p>\n<div class=\"formula\">p = m·v<\/div>\n<div class=\"formula\">F·Δt = Δp<\/div>\n<div class=\"formula\">Σp_vor = Σp_nach<\/div>\n<p>Stoßaufgaben lösen Wähle eine positive Richtung, notiere alle Anfangs- und Endgeschwindigkeiten mit Vorzeichen und stelle die Impulserhaltung auf.<\/p>\n<ul>\n<li>Bei vollständig unelastischem Stoß bewegen sich beide Körper danach gemeinsam.<\/li>\n<li>Bei elastischem Stoß zusätzlich Energieerhaltung der kinetischen Energie nutzen.<\/li>\n<li>Kontrolliere, ob die Ergebnisse zu Masse und Bewegungsrichtung passen.<\/li>\n<\/ul>\n<div class=\"formula\">m₁v₁ + m₂v₂ = m₁v₁&#x27; + m₂v₂&#x27;<\/div>"}, {"num": "06", "title": "Mechanik IV – Kreisbewegung und Gravitation", "body": "<p>Gleichförmige Kreisbewegung Bei einer Kreisbewegung ändert sich die Richtung des Geschwindigkeitsvektors fortlaufend. Deshalb liegt auch bei konstantem Geschwindigkeitsbetrag eine Beschleunigung vor.<\/p>\n<ul>\n<li>Bahngeschwindigkeit ist tangential zur Kreisbahn.<\/li>\n<li>Zentripetalbeschleunigung zeigt zum Mittelpunkt.<\/li>\n<li>Zentripetalkraft ist keine zusätzliche Kraftart, sondern die resultierende nach innen gerichtete Kraft.<\/li>\n<\/ul>\n<div class=\"formula\">v = 2πr/T = 2πr·f<\/div>\n<div class=\"formula\">a_z = v²/r = ω²r<\/div>\n<div class=\"formula\">F_z = m·v²/r = m·ω²r<\/div>\n<div class=\"formula\">ω = 2πf<\/div>\n<p>Gravitation Jede Masse zieht jede andere Masse an. Die Gravitationskraft nimmt mit dem Quadrat des Abstands ab.<\/p>\n<ul>\n<li>Bei kugelsymmetrischen Körpern kann die Masse näherungsweise im Mittelpunkt konzentriert gedacht<\/li>\n<\/ul>\n<p>werden.<\/p>\n<ul>\n<li>Kreisbahnen entstehen, wenn die Gravitationskraft die notwendige Zentripetalkraft liefert.<\/li>\n<li>Gravitationsfeldstärke beschreibt die Kraft pro Masse.<\/li>\n<\/ul>\n<div class=\"formula\">F_G = G·m₁·m₂/r²<\/div>\n<div class=\"formula\">g(r) = G·M/r²<\/div>\n<div class=\"formula\">Bei Kreisbahn: G·M·m/r² = m·v²/r<\/div>\n<p>Satelliten und Umlaufbahnen Für einen Satelliten auf Kreisbahn liefert die Gravitation die Zentripetalkraft. Größerer Bahnradius bedeutet kleinere Umlaufgeschwindigkeit und längere Umlaufzeit.<\/p>\n<ul>\n<li>Die Masse des Satelliten kürzt sich aus der Gleichung heraus.<\/li>\n<li>Geostationär bedeutet: Umlauf in Erdrotationsrichtung, gleiche Umlaufzeit wie Erdrotation und über<\/li>\n<\/ul>\n<p>dem Äquator.<\/p>\n<ul>\n<li>Unterscheide Höhe über der Oberfläche und Abstand vom Erdmittelpunkt.<\/li>\n<\/ul>\n<div class=\"formula\">v = √(G·M/r)<\/div>\n<div class=\"formula\">T² = 4π²r³/(G·M)<\/div>"}, {"num": "07", "title": "Elektrische Felder und Kondensatoren", "body": "<p>Deine Unterlagen enthalten elektrische Ladungen, Kräfte im Feld, Kondensatoren und Elektronenbewegungen. Dieser Bereich ist für die offiziellen zentralen Bildungsstandards besonders wichtig.<\/p>\n<p>Elektrische Ladung und Coulomb-Kraft Ladungen treten positiv und negativ auf. Gleichnamige Ladungen stoßen sich ab, ungleichnamige ziehen sich an. Ladung wird in Coulomb gemessen.<\/p>\n<ul>\n<li>Ladung ist erhalten und tritt in Elementarladungsportionen auf.<\/li>\n<li>Elektronen tragen −e, Protonen +e.<\/li>\n<li>Das Coulomb-Gesetz beschreibt die Kraft zwischen zwei punktförmigen Ladungen im Vakuum.<\/li>\n<\/ul>\n<div class=\"formula\">F_C = (1/(4πε₀))·|q₁q₂|/r²<\/div>\n<div class=\"formula\">e = 1,602·10⁻¹⁹ C<\/div>\n<p>Elektrische Feldstärke und Feldlinien Ein elektrisches Feld beschreibt, welche Kraft auf eine positive Probeladung an einem Ort wirkt.<\/p>\n<ul>\n<li>Feldlinien beginnen an positiven und enden an negativen Ladungen.<\/li>\n<li>Die Feldlinienrichtung entspricht der Kraft auf eine positive Probeladung.<\/li>\n<li>Im homogenen Feld sind Feldlinien parallel und gleich dicht.<\/li>\n<\/ul>\n<div class=\"formula\">E = F/q<\/div>\n<div class=\"formula\">Im homogenen Plattenkondensator: E = U/d<\/div>\n<p>Spannung, Potential und Energie Die Spannung ist die Potentialdifferenz und gibt die übertragene Energie pro Ladung an.<\/p>\n<ul>\n<li>Eine Ladung q gewinnt oder verliert bei einer Spannung U die Energie |ΔE| = |q|U.<\/li>\n<li>Elektronen bewegen sich entgegen der Richtung des elektrischen Feldes.<\/li>\n<li>Bei Aufgaben mit Elektronenbeschleunigung Energieansatz und Bewegungsgleichungen kombinieren.<\/li>\n<\/ul>\n<div class=\"formula\">U = ΔE/q<\/div>\n<div class=\"formula\">E_el = q·U<\/div>\n<div class=\"formula\">Bei Beschleunigung aus Ruhe: |q|U = ½m·v²<\/div>\n<p>Kondensator als Energiespeicher Ein Kondensator speichert Ladung und elektrische Energie. Seine Kapazität hängt von Geometrie und Dielektrikum ab.<\/p>\n<ul>\n<li>Kapazität: Verhältnis von gespeicherter Ladung zu Spannung.<\/li>\n<li>Beim Plattenkondensator steigt C mit Plattenfläche und Permittivität und sinkt mit Plattenabstand.<\/li>\n<li>Energie ist im elektrischen Feld gespeichert.<\/li>\n<\/ul>\n<div class=\"formula\">C = Q/U<\/div>\n<div class=\"formula\">C = ε₀εᵣ·A/d<\/div>\n<div class=\"formula\">E_C = ½C·U² = ½Q·U = Q²/(2C)<\/div>\n<p>Bewegung geladener Teilchen im Feld<\/p>\n<div class=\"formula\">Ein geladenes Teilchen erfährt die elektrische Kraft F = qE. In einem homogenen Feld ist die<\/div>\n<p>Beschleunigung konstant, solange die Feldstärke konstant bleibt.<\/p>\n<ul>\n<li>Vorzeichen der Ladung bestimmt die Kraftrichtung.<\/li>\n<li>Bei quer zur Anfangsbewegung wirkendem Feld entsteht eine parabelförmige Bahn.<\/li>\n<li>Aufgaben können Beschleunigung, Flugzeit, Ablenkung und Endgeschwindigkeit verbinden.<\/li>\n<\/ul>\n<div class=\"formula\">F_el = q·E = m·a<\/div>\n<div class=\"formula\">a = qE/m<\/div>\n<div class=\"formula\">ΔE_kin = q·U (mit Vorzeichen bzw. Betrag sorgfältig interpretieren)<\/div>\n<p>Abitur-Check: Erkläre das Feldmodell, zeichne Feldlinien korrekt, berechne E, F, C und gespeicherte Energie und begründe die Bahn geladener Teilchen im homogenen Feld.<\/p>"}, {"num": "08", "title": "Magnetische Felder und Induktion", "body": "<p>Magnetfeld und magnetische Flussdichte Magnetfelder wirken auf Magnete, Ströme und bewegte Ladungen. Die magnetische Flussdichte B wird in Tesla gemessen.<\/p>\n<ul>\n<li>Feldlinien bilden geschlossene Linien; außerhalb eines Stabmagneten verlaufen sie von Nord nach Süd.<\/li>\n<li>Bei geradem stromdurchflossenen Leiter verlaufen Feldlinien kreisförmig um den Leiter.<\/li>\n<li>Die Rechte-Hand-Regel hilft, die Richtung des Magnetfeldes zu bestimmen.<\/li>\n<\/ul>\n<p>B (Einheit Tesla, T)<\/p>\n<p>Lorentzkraft Auf eine bewegte Ladung im Magnetfeld wirkt eine Kraft senkrecht zu Bewegungsrichtung und Magnetfeld. Sie verrichtet keine Arbeit und ändert daher nicht den Betrag der Geschwindigkeit, sondern deren Richtung.<\/p>\n<ul>\n<li>Bei v parallel zu B ist die Lorentzkraft null.<\/li>\n<li>Bei v senkrecht zu B entsteht eine Kreisbahn.<\/li>\n<li>Das Vorzeichen der Ladung kehrt die Kraftrichtung um.<\/li>\n<\/ul>\n<div class=\"formula\">F_L = |q|·v·B·sin(α)<\/div>\n<div class=\"formula\">Bei v       B: r = m·v/(|q|B)<\/div>\n<p>Kraft auf stromdurchflossene Leiter Ein Leiter mit Strom in einem Magnetfeld erfährt eine Kraft. Richtung aus Stromrichtung und Magnetfeld bestimmen.<\/p>\n<ul>\n<li>Die Kraft wächst mit Stromstärke, Leiterlänge im Feld und B.<\/li>\n<li>Bei paralleler Ausrichtung zum Feld ist die Kraft null.<\/li>\n<\/ul>\n<div class=\"formula\">F = B·I·l·sin(α)<\/div>\n<p>Elektromagnetische Induktion Eine Spannung wird induziert, wenn sich der magnetische Fluss durch eine Leiterschleife oder Spule ändert. Das kann durch Bewegung, Änderung des Magnetfeldes oder Änderung der Fläche bzw. Orientierung geschehen.<\/p>\n<ul>\n<li>Je schneller die Flussänderung, desto größer die Induktionsspannung.<\/li>\n<li>Mehr Windungen erhöhen die Spannung.<\/li>\n<li>Die Lenzsche Regel: Der Induktionsstrom wirkt seiner Ursache entgegen.<\/li>\n<li>Bewegungsinduktion: Leiter bewegt sich quer zu Feldlinien und schneidet Feldlinien.<\/li>\n<\/ul>\n<div class=\"formula\">Φ = B·A·cos(α)<\/div>\n<div class=\"formula\">U_ind = −N·dΦ/dt<\/div>\n<div class=\"formula\">Bei einfacher Bewegungsinduktion: U_ind = B·l·v (bei senkrechter Bewegung)<\/div>\n<p>Spule und Induktivität Eine Spule erzeugt bei Stromfluss ein Magnetfeld. Bei Änderung des Stroms entsteht eine Selbstinduktionsspannung, die der Stromänderung entgegenwirkt.<\/p>\n<ul>\n<li>Induktivität L wird in Henry gemessen.<\/li>\n<li>Eine Spule widersetzt sich schnellen Stromänderungen.<\/li>\n<li>Magnetische Energie kann im Spulenfeld gespeichert werden.<\/li>\n<\/ul>\n<div class=\"formula\">U_ind = −L·dI/dt<\/div>\n<div class=\"formula\">E_mag = ½L·I²<\/div>"}, {"num": "09", "title": "Schwingungen", "body": "<p>Grundgrößen einer harmonischen Schwingung Eine Schwingung ist eine zeitlich periodische Bewegung um eine Gleichgewichtslage. Harmonische Schwingungen lassen sich sinusförmig beschreiben.<\/p>\n<ul>\n<li>Auslenkung y: momentaner Abstand von der Ruhelage.<\/li>\n<li>Amplitude A: maximale Auslenkung.<\/li>\n<li>Periodendauer T: Zeit einer vollständigen Schwingung.<\/li>\n<li>Frequenz f: Schwingungen pro Sekunde; Kreisfrequenz ω.<\/li>\n<\/ul>\n<div class=\"formula\">f = 1/T<\/div>\n<div class=\"formula\">ω = 2πf<\/div>\n<div class=\"formula\">y(t) = A·sin(ωt + φ₀)<\/div>\n<p>Federpendel und Fadenpendel Beim Federpendel wirkt die rücktreibende Federkraft proportional zur Auslenkung. Beim Fadenpendel ist die Bewegung für kleine Auslenkungen näherungsweise harmonisch.<\/p>\n<ul>\n<li>Federpendel: größere Masse → längere Periodendauer; größere Federhärte → kürzere Periodendauer.<\/li>\n<li>Fadenpendel: Periodendauer hängt bei kleinen Winkeln von Länge und Ortsfaktor g ab, nicht von der<\/li>\n<\/ul>\n<p>Masse.<\/p>\n<div class=\"formula\">T_Feder = 2π√(m/D)<\/div>\n<div class=\"formula\">T_Pendel = 2π√(l/g) (kleine Auslenkung)<\/div>\n<p>Energie, Dämpfung und Resonanz Während einer idealen Schwingung wird Energie zwischen Bewegungs- und potentieller Energie umgewandelt. Reibung führt zur Dämpfung. Eine periodische äußere Anregung kann Resonanz erzeugen.<\/p>\n<ul>\n<li>Bei Dämpfung nimmt die Amplitude mit der Zeit ab.<\/li>\n<li>Bei Resonanz ist die Erregerfrequenz nahe der Eigenfrequenz; die Amplitude kann groß werden.<\/li>\n<li>Resonanz ist abhängig von Dämpfung und Anregung.<\/li>\n<\/ul>\n<div class=\"formula\">E_ges = E_kin + E_pot (ideal konstant)<\/div>\n<p>Elektromagnetische Schwingungen im LC-Kreis Im idealen LC-Schwingkreis pendelt Energie zwischen elektrischem Feld des Kondensators und magnetischem Feld der Spule.<\/p>\n<ul>\n<li>Geladener Kondensator entlädt sich über die Spule.<\/li>\n<li>Stromstärke und Kondensatorladung ändern sich periodisch.<\/li>\n<li>Widerstand führt zu gedämpften Schwingungen.<\/li>\n<\/ul>\n<div class=\"formula\">T = 2π√(L·C)<\/div>\n<div class=\"formula\">f = 1/(2π√(LC))<\/div>"}, {"num": "10", "title": "Wellen, Interferenz und Doppler-Effekt", "body": "<p>Wellenbegriffe Eine Welle breitet eine Schwingung bzw. Störung aus und transportiert Energie, aber im Allgemeinen keine Materie dauerhaft mit.<\/p>\n<ul>\n<li>Transversalwelle: Schwingung senkrecht zur Ausbreitungsrichtung.<\/li>\n<li>Longitudinalwelle: Schwingung parallel zur Ausbreitungsrichtung.<\/li>\n<li>Wellenlänge λ: Abstand zweier benachbarter Punkte gleicher Phase.<\/li>\n<li>Frequenz f und Periodendauer T beschreiben die zeitliche Schwingung.<\/li>\n<\/ul>\n<div class=\"formula\">c = λ·f<\/div>\n<div class=\"formula\">T = 1/f<\/div>\n<div class=\"formula\">ω = 2πf<\/div>\n<p>Wellengleichung Die Wellengleichung beschreibt die Auslenkung in Abhängigkeit von Ort und Zeit. Sie verbindet die Schwingung des Erregers mit der Ausbreitung.<\/p>\n<ul>\n<li>Die Orts- und Zeitdiagramme zeigen unterschiedliche Schnitte durch dieselbe Welle.<\/li>\n<li>Gleiche Phase wiederholt sich nach T in der Zeit und nach λ im Raum.<\/li>\n<li>Die Phase entscheidet über die momentane Auslenkung.<\/li>\n<\/ul>\n<div class=\"formula\">y(x,t) = A·sin(ωt − kx + φ₀)<\/div>\n<div class=\"formula\">k = 2π/λ<\/div>\n<div class=\"formula\">c = ω/k = λf<\/div>\n<p>Überlagerung, Interferenz und stehende Wellen Treffen Wellen zusammen, addieren sich ihre Auslenkungen (Superpositionsprinzip). Je nach Phasenlage verstärken oder schwächen sie sich.<\/p>\n<ul>\n<li>Konstruktive Interferenz: Gangunterschied Δs = mλ.<\/li>\n<li>Destruktive Interferenz: Δs = (m + ½)λ.<\/li>\n<li>Stehende Wellen entstehen durch Überlagerung gegenläufiger Wellen gleicher Frequenz.<\/li>\n<li>Knoten schwingen nicht; Bäuche besitzen maximale Amplitude.<\/li>\n<\/ul>\n<div class=\"formula\">Δs = m·λ (Maximum)<\/div>\n<div class=\"formula\">Δs = (m + ½)·λ (Minimum)<\/div>\n<p>Doppelspalt, Einzelspalt und Interferometer Beim Doppelspalt entstehen durch zwei kohärente Teilwellen Interferenzstreifen. Beim Einzelspalt führt Beugung zu einem breiten Hauptmaximum und Nebenmaxima.<\/p>\n<ul>\n<li>Für kleine Winkel beim Doppelspalt: Abstand der Maxima hängt von λ, Schirmabstand und<\/li>\n<\/ul>\n<p>Spaltabstand ab.<\/p>\n<ul>\n<li>Längere Wellenlänge vergrößert den Streifenabstand.<\/li>\n<li>Ein Interferometer nutzt Überlagerung zur präzisen Messung kleiner Weg- oder Längenänderungen.<\/li>\n<\/ul>\n<div class=\"formula\">d·sin(α) = m·λ (Doppelspalt-Maxima)<\/div>\n<p>Bei kleinem Winkel: Δy ≈ L·λ/d<\/p>\n<p>Doppler-Effekt Die beobachtete Frequenz ändert sich durch Relativbewegung zwischen Quelle und Beobachter. Bei Annäherung wird die Frequenz höher, bei Entfernung niedriger.<\/p>\n<ul>\n<li>Bewegte Quelle: Wellenfronten werden vor der Quelle zusammengedrängt und dahinter gedehnt.<\/li>\n<li>Bewegter Beobachter: Er trifft pro Zeit mehr bzw. weniger Wellenfronten.<\/li>\n<li>Vorzeichen und Bezugssystem sorgfältig festlegen.<\/li>\n<\/ul>\n<div class=\"formula\">Für ruhenden Beobachter und bewegte Quelle: f&#x27; = f·c/(c ∓ v_Q) (Annäherung: Minus im<\/div>\n<p>Nenner)<\/p>"}, {"num": "11", "title": "Quantenphysik und Materie", "body": "<p>Deine Unterlagen enthalten Interferenz von Licht, Photoeffekt, Photonenergie und -impuls, Atommodelle, Energieniveaus, Halbleiter und Kernzerfall. Die offiziellen Standards verlangen außerdem die quantenphysikalische Deutung.<\/p>\n<p>Photonen und Wellen-Teilchen-Dualismus Licht zeigt sowohl Welleneigenschaften (Interferenz/Beugung) als auch Teilcheneigenschaften. Energie wird in Quanten, den Photonen, übertragen.<\/p>\n<ul>\n<li>Photonenergie ist proportional zur Frequenz.<\/li>\n<li>Höhere Frequenz bedeutet höhere Photonenergie; größere Wellenlänge bedeutet geringere Energie.<\/li>\n<li>Die Lichtgeschwindigkeit im Vakuum ist c.<\/li>\n<\/ul>\n<div class=\"formula\">E_γ = h·f = h·c/λ<\/div>\n<div class=\"formula\">p_γ = h/λ = E_γ/c<\/div>\n<div class=\"formula\">h = 6,626·10⁻³⁴ J·s<\/div>\n<p>Photoelektrischer Effekt Licht kann Elektronen aus einer Metalloberfläche lösen, wenn die Frequenz hoch genug ist. Die maximale kinetische Energie der Elektronen hängt von der Frequenz, nicht von der Intensität ab.<\/p>\n<ul>\n<li>Grenzfrequenz: unterhalb davon treten keine Photoelektronen aus.<\/li>\n<li>Intensität beeinflusst bei geeigneter Frequenz die Anzahl der Photonen und damit die Zahl ausgelöster<\/li>\n<\/ul>\n<p>Elektronen.<\/p>\n<ul>\n<li>Die Austrittsarbeit W_A ist materialabhängig.<\/li>\n<\/ul>\n<div class=\"formula\">E_kin,max = h·f − W_A<\/div>\n<div class=\"formula\">f_G = W_A/h<\/div>\n<div class=\"formula\">e·U_G = E_kin,max<\/div>\n<p>Quantenobjekte und Wahrscheinlichkeitsdeutung Quantenobjekte werden nicht wie klassische Teilchen mit gleichzeitig exakt festgelegten Eigenschaften beschrieben. Messergebnisse sind stochastisch, aber die Wahrscheinlichkeitsverteilung ist reproduzierbar.<\/p>\n<ul>\n<li>Superposition: Ein Zustand kann als Überlagerung möglicher Zustände beschrieben werden.<\/li>\n<li>Komplementarität: Je nach Versuchsanordnung treten unterschiedliche, nicht gleichzeitig vollständig<\/li>\n<\/ul>\n<p>zugängliche Aspekte hervor.<\/p>\n<ul>\n<li>Bornsche Deutung: Das Betragsquadrat der Wellenfunktion liefert eine Wahrscheinlichkeitsdichte.<\/li>\n<li>Ort und Impuls sind nicht beliebig gleichzeitig genau bestimmbar.<\/li>\n<\/ul>\n<div class=\"formula\">Δx·Δp ≥ ħ/2<\/div>\n<p>P(x) ∝ |ψ(x)|²<\/p>\n<p>ħ = h/(2π)<\/p>\n<p>Atommodelle und Spektren Atome besitzen diskrete Energieniveaus. Beim Übergang zwischen Niveaus wird ein Photon absorbiert oder emittiert, dessen Energie der Energiedifferenz entspricht.<\/p>\n<ul>\n<li>Emission: Übergang auf niedrigeres Energieniveau; Photon wird ausgesendet.<\/li>\n<li>Absorption: Photon wird aufgenommen; Übergang auf höheres Niveau.<\/li>\n<li>Diskrete Energieniveaus erklären Linienspektren.<\/li>\n<li>Das quantenmechanische Atommodell beschreibt Zustände über Wellenfunktionen statt klassischer<\/li>\n<\/ul>\n<p>Kreisbahnen.<\/p>\n<div class=\"formula\">ΔE = h·f = h·c/λ<\/div>\n<p>Eindimensionaler Potenzialtopf Das Modell eines Teilchens im eindimensionalen Potenzialtopf zeigt, dass nur bestimmte stehende Materiewellen und damit diskrete Energien möglich sind.<\/p>\n<ul>\n<li>Randbedingungen führen zu erlaubten Wellenlängen.<\/li>\n<li>Kleinere Topfbreite führt zu größeren Energieabständen.<\/li>\n<li>Das Modell ist idealisiert und bildet reale Atome nur eingeschränkt ab.<\/li>\n<\/ul>\n<div class=\"formula\">λ_n = 2L/n<\/div>\n<div class=\"formula\">E_n = n²h²/(8mL²) (unendlich hoher 1D-Potenzialtopf)<\/div>\n<p>Radioaktivität und Kernzerfall Instabile Atomkerne wandeln sich spontan um. Dabei wird ionisierende Strahlung ausgesendet.<\/p>\n<ul>\n<li>α-Strahlung: Heliumkerne; Ordnungszahl −2, Massenzahl −4.<\/li>\n<li>β⁻-Zerfall: Neutron wird zu Proton; Ordnungszahl +1, Massenzahl unverändert.<\/li>\n<li>γ-Strahlung: energiereiche elektromagnetische Strahlung; Kern verliert Energie, A und Z bleiben gleich.<\/li>\n<li>Halbwertszeit: Zeit, nach der die Hälfte der noch nicht zerfallenen Kerne zerfallen ist.<\/li>\n<\/ul>\n<div class=\"formula\">N(t) = N₀·(1/2)^(t/T₁/₂)<\/div>\n<div class=\"formula\">A(t) = λ·N(t)<\/div>\n<div class=\"formula\">λ = ln(2)/T₁/₂<\/div>\n<p>Halbleiter und Dotierung Halbleiter besitzen eine elektrische Leitfähigkeit zwischen Leitern und Isolatoren. Ihre Leitfähigkeit kann durch Temperatur, Licht und gezielte Dotierung verändert werden.<\/p>\n<ul>\n<li>Eigenleitung: thermisch angeregte Elektronen und Löcher tragen zum Strom bei.<\/li>\n<li>n-Dotierung: Donatoren liefern zusätzliche Elektronen.<\/li>\n<li>p-Dotierung: Akzeptoren erzeugen Löcher als bewegliche positive Ladungsträger.<\/li>\n<li>pn-Übergang: Raumladungszone und Sperrschicht; Grundlage der Diode.<\/li>\n<\/ul>"}, {"num": "12", "title": "Abitur-Methoden und typische Fehler", "body": "<p>Rechenaufgaben – Musterstruktur Nutze bei jeder quantitativen Aufgabe dieselbe klare Darstellung.<\/p>\n<ul>\n<li>1. Gegeben/Gesucht mit Symbolen und Einheiten.<\/li>\n<li>2. Skizze und Wahl des Modells (z. B. reibungsfrei, homogenes Feld, konstante Beschleunigung).<\/li>\n<li>3. Passendes Gesetz in Symbolen aufschreiben.<\/li>\n<li>4. Nach der gesuchten Größe umstellen.<\/li>\n<li>5. Werte mit Einheiten einsetzen.<\/li>\n<li>6. Ergebnis mit Einheit, sinnvoller Rundung und kurzem Antwortsatz.<\/li>\n<\/ul>\n<p>Diagramme auswerten Beschreibe zuerst Achsen, Größen und Verlauf; nenne anschließend quantitative Werte und deute sie physikalisch.<\/p>\n<ul>\n<li>s-t: Steigung = v.<\/li>\n<li>v-t: Steigung = a; Fläche = Ortsänderung.<\/li>\n<li>F-x: Fläche = Arbeit.<\/li>\n<li>Messpunkte nicht einfach verbinden, wenn eine Ausgleichsgerade sinnvoller ist.<\/li>\n<\/ul>\n<p>Bewerten und diskutieren Eine gute Bewertung verwendet Kriterien und wägt Argumente ab.<\/p>\n<ul>\n<li>Formuliere eine klare Aussage zur Fragestellung.<\/li>\n<li>Belege sie mit physikalischen Gesetzen, Daten oder Diagrammen.<\/li>\n<li>Nenne Grenzen des Modells und mögliche Messunsicherheiten.<\/li>\n<li>Ziehe ein begründetes Fazit.<\/li>\n<\/ul>\n<p>Prüfe besonders: Einheiten, Vorzeichen, Vektorrichtungen, Modellannahmen, sinnvolle signifikante Stellen und ob das Ergebnis zur beschriebenen Situation passt.<\/p>"}, {"num": "13", "title": "Experimente und Transfer aus deinen", "body": "<p>Unterlagen Schreibstreifen-Zeitmessung bei beschleunigter Bewegung In deinem Material wird ein Schreiber mit 50 Hz verwendet. Er markiert daher 50 Punkte pro Sekunde; der Zeitabstand zwischen zwei Punkten beträgt 0,02 s.<\/p>\n<ul>\n<li>Zeitintervalle aus der Punktzahl bestimmen: Δt = Anzahl der Intervalle / 50 Hz.<\/li>\n<li>Strecken zwischen Marken messen und mittlere Intervallgeschwindigkeiten berechnen.<\/li>\n<li>Wenn die Abstände pro gleichem Zeitintervall zunehmen, deutet das auf Beschleunigung hin.<\/li>\n<li>Messfehler diskutieren: Reibung, schiefer Aufbau, ungenaue Markierung/Ablesung, Startverzögerung<\/li>\n<\/ul>\n<p>und Messunsicherheit.<\/p>\n<div class=\"formula\">Δt zwischen zwei aufeinanderfolgenden Marken = 1/f = 0,02 s<\/div>\n<p>Freier Fall – Modell und Messung Ein Fallversuch prüft, ob der Weg bei vernachlässigbarem Luftwiderstand quadratisch mit der Zeit wächst.<\/p>\n<ul>\n<li>Aus Messwerten s(t) und t² kann geprüft werden, ob s proportional zu t² ist.<\/li>\n<li>Die Steigung im s-t²-Diagramm entspricht bei Start aus Ruhe g/2.<\/li>\n<li>Abweichungen entstehen z. B. durch Luftwiderstand, Auslöseverzögerung und begrenzte<\/li>\n<\/ul>\n<p>Messauflösung.<\/p>\n<div class=\"formula\">s = ½g·t²<\/div>\n<p>Photoeffekt – Versuchsauswertung Beim Photoeffekt wird die Gegenspannung bestimmt, bei der die schnellsten ausgelösten Elektronen gerade gestoppt werden.<\/p>\n<ul>\n<li>Trage maximale kinetische Energie gegen Lichtfrequenz auf.<\/li>\n<li>Eine lineare Beziehung stützt Einsteins Photonmodell.<\/li>\n<li>Die Steigung entspricht h; der Achsenabschnitt enthält die materialabhängige Austrittsarbeit.<\/li>\n<\/ul>\n<div class=\"formula\">e·U_G = h·f − W_A<\/div>\n<p>Wellenversuche und stehende Wellen Bei Wellenversuchen werden Frequenz, Wellenlänge und Ausbreitungsgeschwindigkeit miteinander verknüpft.<\/p>\n<ul>\n<li>Frequenz aus Schwingungen pro Zeit bestimmen.<\/li>\n<li>Wellenlänge als Abstand gleicher Phase messen.<\/li>\n<li>Stehende Wellen anhand von Knoten und Bäuchen identifizieren; Randbedingungen beachten.<\/li>\n<\/ul>\n<div class=\"formula\">c = λ·f<\/div>"}]}, "erdkunde": {"name": "Erdkunde LK", "emoji": "🌍", "intro": "WICHTIG – Prüfungsrahmen RLP 2027: Erdkunde ist eine materialgebundene Problemerörterung mit\nRaumbezug. Es werden drei Aufgabenvorschläge aus unterschiedlichen Lernfeldern erstellt; mindestens\neiner muss einen Schwerpunkt aus Lernfeld 9 oder 10.1–10.4 enthalten und in MSS 13 (G9) unterrichtet\nworden sein. Die Aufgaben müssen AFB I–III abdecken, mit Schwerpunkt AFB II.\n\nDeine 296-seitige Datei enthält physische Geographie (Tektonik, Klima, Verwitterung, Landwirtschaft)\nund Humangeographie (Wirtschaft, Stadt, Entwicklung, Migration, Tourismus, Globalisierung sowie\nMeer/Vulnerabilität). Dieses Skript bündelt diese Inhalte und ordnet sie an die offiziellen Lernfelder an. Es\nkann nicht feststellen, welche Wahlpflichtfelder eure Klasse tatsächlich behandelt hat.\n\nArbeite bei jedem Raumbeispiel mit demselben Raster: Lage – Naturraum – Bevölkerung – Wirtschaft –\nProblem – Ursachen – Folgen – Akteure – Lösungsansätze – Urteil.\n\n\n\n\nInhaltsübersicht", "chapters": [{"num": "01", "title": "Prüfungslogik und geographisches Denken", "body": "<p>Was in Erdkunde geprüft wird Die schriftliche Prüfung ist materialgebunden: Texte, Karten, Statistiken, Diagramme, Bilder oder Karikaturen werden zu einem zusammenhängenden Raumproblem ausgewertet. Das zentrale Anliegen ist die Wechselbeziehung zwischen Natur und Gesellschaft in konkreten Räumen.<\/p>\n<ul>\n<li>Nicht bloß Länderwissen aufzählen: Raum als Mensch-Umwelt-System analysieren.<\/li>\n<li>Materialbelege mit Fachwissen verknüpfen und daraus Ursachen, Folgen und Handlungsmöglichkeiten<\/li>\n<\/ul>\n<p>ableiten.<\/p>\n<ul>\n<li>Eine abschließende Erörterung greift die Leitfrage bzw. Leitthese wieder auf.<\/li>\n<\/ul>\n<p>Die Anforderungsbereiche AFB I: Sachverhalte wiedergeben und beschreiben. AFB II: Material analysieren, Zusammenhänge erklären und übertragen. AFB III: beurteilen, erörtern, bewerten und begründet Stellung nehmen.<\/p>\n<ul>\n<li>Sehr gute Antworten verbinden alle drei Bereiche.<\/li>\n<li>Im schriftlichen Abitur Erdkunde liegt der Schwerpunkt laut RLP-Vorgabe auf AFB II; AFB I und III<\/li>\n<\/ul>\n<p>müssen ebenfalls vorkommen.<\/p>\n<ul>\n<li>Fachbegriffe präzise verwenden und Aussagen immer mit Materialdaten stützen.<\/li>\n<\/ul>\n<p>PRÜFUNGSRELEVANT: Das RLP-Rundschreiben 2027 fordert drei Aufgabenvorschläge aus unterschiedlichen Lernfeldern. Mindestens ein Vorschlag muss aus Lernfeld 9 oder 10.1–10.4 stammen und in MSS 13 (G9) unterrichtet worden sein. Deshalb ist dein Unterricht in der letzten Jahrgangsstufe besonders wichtig. Die konkreten Lernfelder, die dein Kurs tatsächlich behandelt hat, musst du mit der Lehrkraft abgleichen.<\/p>"}, {"num": "02", "title": "Karten-, Klima- und Raumanalyse", "body": "<p>Geographische Lage bestimmen Lagebeschreibung beginnt mit Kontinent, Großraum, Nachbarstaaten, Küsten-/Binnenlage und Koordinaten. Danach folgen Höhenlage, Relief, Gewässer und Verkehrsbeziehungen.<\/p>\n<ul>\n<li>Koordinaten: Breitenkreise N/S, Längenkreise E/W; zuerst Breite, dann Länge.<\/li>\n<li>Relative Lage: Bezug zu Nachbarregionen, Meeren, Gebirgen, Verkehrsachsen und Wirtschaftsräumen.<\/li>\n<li>Relief und Höhenlage beeinflussen Klima, Erreichbarkeit, Gefahren und Nutzung.<\/li>\n<\/ul>\n<p>Wetter, Witterung und Klima Wetter ist der momentane Zustand der Atmosphäre; Witterung beschreibt den Wetterverlauf über einen kürzeren Zeitraum; Klima beschreibt statistische Mittel und Schwankungen über einen langen Zeitraum (typischerweise 30 Jahre).<\/p>\n<ul>\n<li>Klimaelemente: Temperatur, Niederschlag, Luftdruck, Wind, Luftfeuchtigkeit, Bewölkung und<\/li>\n<\/ul>\n<p>Sonnenscheindauer.<\/p>\n<ul>\n<li>Klimafaktoren: geographische Breite, Höhenlage, Relief, Meeresnähe/Kontinentalität,<\/li>\n<\/ul>\n<p>Meeresströmungen und Exposition.<\/p>\n<ul>\n<li>Messgeräte aus deinen Notizen: Thermometer, Barometer, Hygrometer, Anemometer, Pyranometer<\/li>\n<\/ul>\n<p>und Ombrometer.<\/p>\n<p>Klimadiagramm auswerten Beschreibe zuerst Ort, Höhe, Jahresmitteltemperatur und Jahresniederschlag. Danach Temperaturgang, Niederschlagsverteilung, humide/aride Monate und Vegetationsperiode bestimmen.<\/p>\n<ul>\n<li>Temperaturamplitude = Temperatur des wärmsten Monats minus Temperatur des kältesten Monats.<\/li>\n<li>Humid: Niederschlag übersteigt die potenzielle Verdunstung; arid: potenzielle Verdunstung übersteigt<\/li>\n<\/ul>\n<p>Niederschlag.<\/p>\n<ul>\n<li>Erkläre die Ursachen mit Breitenlage, Höhenlage, Relief, Luftmassen und jahreszeitlicher Zirkulation.<\/li>\n<li>Leite Folgen für Böden, Vegetation, Wasserverfügbarkeit und Landwirtschaft ab.<\/li>\n<\/ul>\n<p>Strahlungshaushalt und Temperatur Die Erde erhält kurzwellige Sonnenstrahlung und gibt langwellige Wärmestrahlung ab. Ein Teil der Strahlung wird reflektiert (Albedo), ein Teil absorbiert.<\/p>\n<ul>\n<li>Einfallswinkel: Je steiler die Einstrahlung, desto stärker konzentriert sich die Energie auf eine Fläche.<\/li>\n<li>Tages- und Jahreszeiten entstehen durch Erdrotation bzw. Achsenneigung und Umlauf um die Sonne.<\/li>\n<li>Natürlicher Treibhauseffekt: Treibhausgase absorbieren und emittieren langwellige Wärmestrahlung;<\/li>\n<\/ul>\n<p>der anthropogene Treibhauseffekt verstärkt die Erwärmung.<\/p>\n<p>Atmosphäre und globale Windsysteme Die Atmosphäre ist vertikal gegliedert (Troposphäre, Stratosphäre, Mesosphäre, Thermosphäre). Wettergeschehen findet überwiegend in der Troposphäre statt.<\/p>\n<ul>\n<li>Luft strömt grundsätzlich von Hochdruck- zu Tiefdruckgebieten; Druckgradientkraft setzt Luft in<\/li>\n<\/ul>\n<p>Bewegung.<\/p>\n<ul>\n<li>Corioliskraft lenkt Bewegungen auf der Nordhalbkugel nach rechts, auf der Südhalbkugel nach links ab.<\/li>\n<li>Globale Zirkulation: Hadley-, Ferrel- und Polarzelle; Passate, Westwinde und polare Ostwinde.<\/li>\n<li>ITC: äquatoriale Tiefdruckrinne, in der feuchtwarme Luft aufsteigt; jahreszeitliche Verlagerung<\/li>\n<\/ul>\n<p>beeinflusst Monsune.<\/p>\n<p>Lokale Windsysteme: Land-See-Wind und Föhn Land und Wasser erwärmen bzw. kühlen unterschiedlich schnell. Dadurch entstehen lokale Druckunterschiede.<\/p>\n<ul>\n<li>Tagsüber erwärmt sich Land schneller: Bodentief über Land, Seewind vom Meer zum Land.<\/li>\n<li>Nachts kühlt Land schneller ab: Bodenhoch über Land, Landwind vom Land zum Meer.<\/li>\n<li>Föhn: Feuchte Luft steigt an der Luvseite auf, kühlt zunächst feuchtadiabatisch ab und regnet sich aus;<\/li>\n<\/ul>\n<p>auf der Leeseite sinkt trockenere Luft ab und erwärmt sich trockenadiabatisch. Diagramm-Tipp: Beschreibe nicht nur den Verlauf. Erkläre, warum er so aussieht, und leite ab, was dies für Menschen, Ökosysteme und wirtschaftliche Nutzung bedeutet.<\/p>"}, {"num": "03", "title": "Endogene Prozesse – Plattentektonik,", "body": "<p>Vulkanismus und Erdbeben Aufbau der Erde Die Erde besteht aus Kruste, Mantel und Kern. Die starre Lithosphäre (Erdkruste plus oberster Mantel) ist in Platten gegliedert und bewegt sich auf der zähplastischen Asthenosphäre.<\/p>\n<ul>\n<li>Kontinentale Kruste ist im Allgemeinen dicker und weniger dicht als ozeanische Kruste.<\/li>\n<li>Im Mantel findet langsame Konvektion statt; Plattenbewegungen werden durch mehrere Kräfte<\/li>\n<\/ul>\n<p>angetrieben (u. a. slab pull und ridge push).<\/p>\n<ul>\n<li>Alfred Wegener formulierte die Kontinentaldrift; spätere Meeresbodenforschung lieferte wichtige<\/li>\n<\/ul>\n<p>Belege.<\/p>\n<p>Drei Arten von Plattengrenzen Platten bewegen sich konvergent, divergent oder konservativ aneinander vorbei.<\/p>\n<ul>\n<li>Konvergent Ozean-Kontinent: dichtere ozeanische Platte taucht ab (Subduktion); Tiefseegraben,<\/li>\n<\/ul>\n<p>Vulkanismus, Erdbeben und Gebirgsbildung.<\/p>\n<ul>\n<li>Konvergent Kontinent-Kontinent: Kollision, Stauchung und Faltung; Beispiel Himalaya durch<\/li>\n<\/ul>\n<p>Indisch-Australische und Eurasische Platte.<\/p>\n<ul>\n<li>Divergent: Platten driften auseinander; Magma steigt auf, erstarrt und bildet neue Kruste<\/li>\n<\/ul>\n<p>(Seafloor-Spreading, mittelozeanische Rücken, Riftzonen).<\/p>\n<ul>\n<li>Konservativ: Platten gleiten seitlich aneinander vorbei; Verhakung und ruckartige Verschiebung können<\/li>\n<\/ul>\n<p>Erdbeben auslösen (z. B. San-Andreas-Verwerfung).<\/p>\n<p>Belege und Folgen der Plattentektonik Typische Hinweise sind die Verteilung von Erdbeben, Vulkanen, Tiefseegräben, Inselbögen und Faltengebirgen sowie symmetrische Magnetstreifen am Meeresboden.<\/p>\n<ul>\n<li>Pangäa zerbrach in Laurasia und Gondwana; die Kontinente drifteten weiter auseinander.<\/li>\n<li>Mittelatlantischer Rücken: divergente Grenze und Neubildung ozeanischer Kruste.<\/li>\n<li>Anden: Subduktion der Nazca-Platte unter die Südamerikanische Platte.<\/li>\n<li>Himalaya: Kollision zweier kontinentaler Platten.<\/li>\n<\/ul>\n<p>Vulkanismus Magma ist Gesteinsschmelze im Erdinneren; Lava ist an der Oberfläche ausgetretenes Magma. Die Eigenschaften des Magmas beeinflussen den Eruptionstyp.<\/p>\n<ul>\n<li>Basisches, SiO₂-ärmeres Magma ist meist dünnflüssiger und kann eher effusiv ausfließen.<\/li>\n<li>SiO₂-reicheres, zähflüssigeres Magma hält Gase stärker zurück; Druckaufbau begünstigt explosive<\/li>\n<\/ul>\n<p>Eruptionen.<\/p>\n<ul>\n<li>Vulkanformen: Schildvulkan, Schichtvulkan, Spaltenvulkan und Caldera.<\/li>\n<li>Gefahren: Lava, Asche, pyroklastische Ströme, Lahare, Gase und Folgeeffekte; Risiko hängt auch von<\/li>\n<\/ul>\n<p>Exposition und Vulnerabilität ab.<\/p>\n<p>Erdbeben Erdbeben entstehen, wenn sich entlang einer Störung aufgestaute Spannung plötzlich löst. Der Herd liegt im Erdinneren, das Epizentrum senkrecht darüber an der Oberfläche.<\/p>\n<ul>\n<li>Magnitude beschreibt die Stärke des Bebens als Maß für freigesetzte Energie; Intensität beschreibt<\/li>\n<\/ul>\n<p>beobachtete Auswirkungen an einem Ort.<\/p>\n<ul>\n<li>Folgen: Gebäudeschäden, Hangrutsche, Bodenverflüssigung, Tsunamis und Infrastrukturversagen.<\/li>\n<li>Risikominderung: Bauvorschriften, Frühwarnung, Raumplanung, Bildung und Notfallpläne.<\/li>\n<\/ul>"}, {"num": "04", "title": "Exogene Prozesse – Verwitterung, Erosion und", "body": "<p>Gesteinskreislauf Verwitterung Verwitterung ist die Zerkleinerung oder chemische Veränderung von Gestein am Ort. Sie bereitet Material für Abtragung und Transport vor.<\/p>\n<ul>\n<li>Physikalisch: Frostsprengung, Temperaturverwitterung, Salzsprengung und Druckentlastung.<\/li>\n<li>Chemisch: Lösung, Kohlensäureverwitterung, Hydrolyse und Oxidation.<\/li>\n<li>Biologisch: Wurzelsprengung und organische Säuren.<\/li>\n<\/ul>\n<p>Erosion, Transport und Sedimentation Erosion trägt Material ab; Wasser, Wind, Eis und Schwerkraft transportieren es. Bei sinkender Transportkraft wird Material abgelagert (Sedimentation).<\/p>\n<ul>\n<li>Fluviale Prozesse: Talbildung, Mäander, Auen und Deltas.<\/li>\n<li>Glaziale Prozesse: Gletscher formen Trogtäler, Kare, Moränen und Urstromtäler.<\/li>\n<li>Äolische Prozesse: Deflation und Ablagerung von Dünen und Löss.<\/li>\n<\/ul>\n<p>Gesteinskreislauf Magmatische Gesteine entstehen durch Erstarren von Magma/Lava; Sedimentgesteine durch Ablagerung und Verfestigung; metamorphe Gesteine durch Umwandlung unter Druck und Temperatur.<\/p>\n<ul>\n<li>Magma erstarrt → magmatisches Gestein.<\/li>\n<li>Verwitterung, Transport und Ablagerung → Sediment → Diagenese → Sedimentgestein.<\/li>\n<li>Druck/Temperatur ohne vollständiges Aufschmelzen → Metamorphit.<\/li>\n<li>Aufschmelzen → Magma; der Kreislauf ist kein linearer Ablauf.<\/li>\n<\/ul>\n<p>Orogenese und Bau der Kontinente Orogenese bezeichnet Gebirgsbildung, vor allem durch Plattenbewegungen. Deine Mitschrift unterscheidet kaledonische, variszische und alpidische Gebirgsbildung.<\/p>\n<ul>\n<li>Kaledonische Gebirgsbildung: ältere Gebirgsbildungsphase, u. a. Skandinavien und Teile Nordamerikas.<\/li>\n<li>Variszische Gebirgsbildung: u. a. Mittelgebirge in Mitteleuropa.<\/li>\n<li>Alpidische Gebirgsbildung: junge Hochgebirge wie Alpen und Himalaya sowie Anden in tektonisch<\/li>\n<\/ul>\n<p>unterschiedlichen Zusammenhängen.<\/p>\n<ul>\n<li>Gebirge werden durch Verwitterung und Erosion langfristig abgetragen; junge Hebung und Abtragung<\/li>\n<\/ul>\n<p>wirken gleichzeitig.<\/p>"}, {"num": "05", "title": "Klima- und Vegetationszonen, Böden und", "body": "<p>Landwirtschaft Klima- und Vegetationszonen Klimazonen werden vor allem durch Temperatur- und Niederschlagsverhältnisse bestimmt. Vegetationszonen spiegeln die langfristigen Standortbedingungen wider.<\/p>\n<ul>\n<li>Tropen: ganzjährig hohe Temperaturen; je nach Niederschlagsverteilung Regenwald, Feucht-, Trocken-<\/li>\n<\/ul>\n<p>und Dornsavanne.<\/p>\n<ul>\n<li>Subtropen: häufig ausgeprägte Trockenzeiten; Wüsten und winterfeuchte Hartlaubvegetation<\/li>\n<\/ul>\n<p>(Mittelmeerklima).<\/p>\n<ul>\n<li>Gemäßigte Zone: ausgeprägte Jahreszeiten; Laub- und Mischwälder sowie Grasländer.<\/li>\n<li>Kalte Zone: kurze Vegetationsperiode; borealer Nadelwald, Tundra und Eiswüste.<\/li>\n<\/ul>\n<p>Bodenbildung und Bodenzonen Böden entstehen aus Ausgangsgestein, Klima, Relief, Organismen, Zeit und menschlicher Nutzung. Bodenprofile zeigen Horizonte.<\/p>\n<ul>\n<li>Humus verbessert Nährstoff- und Wasserspeicherung.<\/li>\n<li>Starke Niederschläge können Auswaschung fördern; Trockenheit kann Versalzung begünstigen.<\/li>\n<li>Bodenerosion entsteht, wenn Wind oder Wasser ungeschützten Boden abtragen.<\/li>\n<\/ul>\n<p>Landwirtschaftliche Nutzungsformen Landwirtschaft hängt von Klima, Boden, Relief, Wasser, Kapital, Technik, Arbeitskräften, Markt und Infrastruktur ab.<\/p>\n<ul>\n<li>Subsistenzwirtschaft: überwiegend Eigenversorgung; häufig geringe Kapital- und Technikausstattung.<\/li>\n<li>Marktorientierte Landwirtschaft: Produktion für Verkauf und Export; Spezialisierung und<\/li>\n<\/ul>\n<p>Mechanisierung möglich.<\/p>\n<ul>\n<li>Plantagenwirtschaft: großflächige, spezialisierte Cash-Crop-Produktion, oft exportorientiert.<\/li>\n<li>Intensive Tierhaltung und agrarindustrielle Verflechtungen: hohe Betriebsmittel- und Kapitalintensität,<\/li>\n<\/ul>\n<p>Spezialisierung und Umweltbelastungen.<\/p>\n<p>Landwirtschaftlicher Strukturwandel Technisierung und Spezialisierung steigern Produktivität, verändern aber Betriebsstrukturen und Beschäftigung.<\/p>\n<ul>\n<li>Weniger Arbeitskräfte, größere Betriebe und höhere Produktivität.<\/li>\n<li>Spezialisierung und Konzentration von Verarbeitung/Handel erhöhen Abhängigkeiten von Märkten.<\/li>\n<li>Ökologische Folgen: Nährstoffüberschüsse, Nitrat, Pestizide, Bodenverdichtung, Biodiversitätsverlust<\/li>\n<\/ul>\n<p>und hoher Wasserbedarf.<\/p>\n<ul>\n<li>Bewertung nachhaltiger Landwirtschaft: ökologisch tragfähig, ökonomisch rentabel und sozial gerecht.<\/li>\n<\/ul>"}, {"num": "06", "title": "Wirtschaftsstruktur, Industrialisierung und", "body": "<p>Globalisierung Wirtschaftssektoren und Strukturwandel Der primäre Sektor gewinnt Rohstoffe und produziert Agrargüter; der sekundäre Sektor verarbeitet Rohstoffe; der tertiäre Sektor erbringt Dienstleistungen. Teilweise wird ein quartärer Sektor für wissensintensive Tätigkeiten unterschieden.<\/p>\n<ul>\n<li>Strukturwandel: Verschiebung der Beschäftigung und Wertschöpfung zwischen Sektoren.<\/li>\n<li>Technischer Fortschritt kann Produktivität erhöhen und Arbeitsplätze verlagern.<\/li>\n<li>Deindustrialisierung kann mit Tertiarisierung und räumlicher Verlagerung von Produktion einhergehen.<\/li>\n<\/ul>\n<p>Standortfaktoren der Industrie Unternehmen wählen Standorte nach Kosten, Erreichbarkeit und Absatzchancen.<\/p>\n<ul>\n<li>Harte Faktoren: Verkehr, Energie, Rohstoffe, Arbeitskosten, Steuern, Flächen, Absatzmarkt.<\/li>\n<li>Weiche Faktoren: Image, Lebensqualität, Forschungsnähe, Fachkräfte und politische Stabilität.<\/li>\n<li>Globalisierung ermöglicht internationale Arbeitsteilung, Outsourcing und globale<\/li>\n<\/ul>\n<p>Wertschöpfungsketten.<\/p>\n<p>Global Player und globale Verflechtungen Global Player organisieren Produktion, Beschaffung, Vertrieb und Dienstleistungen über Ländergrenzen hinweg. Digitale Plattformen verstärken die Vernetzung.<\/p>\n<ul>\n<li>Vorteile: Zugang zu Märkten, Skaleneffekte, Investitionen, Arbeitsplätze und Wissenstransfer.<\/li>\n<li>Probleme: Steuervermeidung, Marktmacht, prekäre Arbeitsbedingungen, Abhängigkeit,<\/li>\n<\/ul>\n<p>Umweltbelastung und ungleiche Wertschöpfung.<\/p>\n<ul>\n<li>Theorie fragmentierter Entwicklung: globale Steuerungszentren, ausführende Standorte und neue<\/li>\n<\/ul>\n<p>Peripherien profitieren unterschiedlich.<\/p>\n<p>Entwicklungsunterschiede und Indikatoren Entwicklung ist mehrdimensional. Einkommen allein reicht nicht aus, um Lebensqualität und Teilhabe zu erfassen.<\/p>\n<ul>\n<li>BIP/BNE pro Kopf: wirtschaftliche Leistung bzw. Einkommen im Durchschnitt; sagt wenig über<\/li>\n<\/ul>\n<p>Verteilung.<\/p>\n<ul>\n<li>HDI: Lebenserwartung, Bildung und Einkommen.<\/li>\n<li>Weitere Indikatoren: Kindersterblichkeit, Alphabetisierung, Zugang zu Wasser, Energie und<\/li>\n<\/ul>\n<p>medizinischer Versorgung, Gender-Ungleichheit.<\/p>\n<ul>\n<li>Disparitäten können innerhalb eines Landes und zwischen Regionen auftreten.<\/li>\n<\/ul>\n<p>Entwicklungszusammenarbeit Entwicklungszusammenarbeit soll Lebensbedingungen verbessern und Disparitäten verringern. Ansätze haben sich historisch verändert.<\/p>\n<ul>\n<li>Wachstumsorientierung: Ausbau von Landwirtschaft und Industrie.<\/li>\n<li>Grundbedürfnis- und Armutsorientierung: Versorgung, Bildung und Gesundheit.<\/li>\n<li>Strukturanpassung: Marktöffnung, Privatisierung und Kürzung öffentlicher Ausgaben – mit umstrittenen<\/li>\n<\/ul>\n<p>sozialen Folgen.<\/p>\n<ul>\n<li>Partizipation: lokale Bevölkerung beteiligt sich an Planung und Umsetzung.<\/li>\n<li>Nachhaltigkeit und Empowerment: langfristige, ökologisch und sozial tragfähige Entwicklung.<\/li>\n<\/ul>"}, {"num": "07", "title": "Bevölkerung, Migration und Nepal als", "body": "<p>Raumbeispiel Bevölkerungsentwicklung Bevölkerungsentwicklung wird durch Geburten, Sterbefälle und Wanderungen beeinflusst.<\/p>\n<ul>\n<li>Natürliche Bevölkerungsentwicklung = Geburten minus Sterbefälle.<\/li>\n<li>Gesamtentwicklung zusätzlich durch Zu- und Abwanderung.<\/li>\n<li>Demographischer Übergang: Wandel von hohen Geburten- und Sterberaten zu niedrigen Raten; Verlauf<\/li>\n<\/ul>\n<p>und Tempo unterscheiden sich räumlich.<\/p>\n<ul>\n<li>Altersstruktur beeinflusst Arbeitsmarkt, Versorgungssysteme und Infrastruktur.<\/li>\n<\/ul>\n<p>Migration und Push-Pull-Modell Migration ist eine räumliche Verlagerung des Lebensmittelpunkts. Entscheidungen entstehen aus einem Zusammenspiel von Herkunfts- und Zielbedingungen.<\/p>\n<ul>\n<li>Push: Arbeitslosigkeit, Armut, Konflikte, Verfolgung, Umweltgefahren, fehlende Bildung/Versorgung.<\/li>\n<li>Pull: Arbeitsplätze, Einkommen, Sicherheit, Bildung, medizinische Versorgung, Infrastruktur und<\/li>\n<\/ul>\n<p>Netzwerke.<\/p>\n<ul>\n<li>Migrationsentscheidungen werden auch durch Kosten, Grenzen, Agenturen, Politik und bestehende<\/li>\n<\/ul>\n<p>Migrationsnetzwerke beeinflusst.<\/p>\n<ul>\n<li>Folgen: Rücküberweisungen, Fachkräfteverlust, Brain Drain/Brain Gain, soziale Veränderungen und<\/li>\n<\/ul>\n<p>neue Abhängigkeiten.<\/p>\n<p>Nepal – Naturraum und Gefährdung Nepal liegt in Südasien zwischen Indien und China im Himalaya. Der starke Höhenunterschied prägt Klima, Erreichbarkeit, Landwirtschaft und Naturgefahren.<\/p>\n<ul>\n<li>Himalaya: Kollision der Indisch-Australischen und Eurasischen Platte; hohe Erdbebengefahr.<\/li>\n<li>Steile Hänge begünstigen Erdrutsche; Sommermonsun kann Hochwasser und Überschwemmungen<\/li>\n<\/ul>\n<p>auslösen.<\/p>\n<ul>\n<li>Höhenstufen: subtropischer Süden, gemäßigte mittlere Lagen, alpine Hochlagen im Norden.<\/li>\n<li>Infrastruktur ist in vielen Gebirgsräumen schwierig auszubauen.<\/li>\n<\/ul>\n<p>Nepal – Wirtschaft, Entwicklung und Migration Deine Kursunterlagen behandeln Nepal als Fallbeispiel für Entwicklungsstand, Naturraum, Landwirtschaft und Arbeitsmigration.<\/p>\n<ul>\n<li>Landwirtschaft: Reisanbau im Süden/Südwesten; Tee im Südosten; kleinbäuerliche und teils<\/li>\n<\/ul>\n<p>subsistenzorientierte Strukturen.<\/p>\n<ul>\n<li>Wasserkraft bietet Potenzial, ist aber von Infrastruktur, Investitionen und naturräumlichen Bedingungen<\/li>\n<\/ul>\n<p>abhängig.<\/p>\n<ul>\n<li>Arbeitsmigration in Golfstaaten und andere Zielräume kann Einkommen und Rücküberweisungen<\/li>\n<\/ul>\n<p>sichern, führt aber auch zu Trennung von Familien und Abhängigkeiten.<\/p>\n<ul>\n<li>Bewerte Maßnahmen nach Wirksamkeit, Beteiligung lokaler Bevölkerung, langfristiger Tragfähigkeit<\/li>\n<\/ul>\n<p>und Verteilung der Vorteile. Raumbeispiel sauber aufbauen: Lage → Naturraum → Bevölkerung → Wirtschaftsstruktur → Problem/Ursachen → Folgen → Akteure und Interessen → Lösungsansätze → begründetes Urteil.<\/p>"}, {"num": "08", "title": "Stadtentwicklung und räumliche Disparitäten", "body": "<p>Stadt und Zentralität Städte sind durch hohe Bevölkerungs- und Nutzungsdichte, funktionale Vielfalt und eine ausgeprägte Arbeitsteilung gekennzeichnet.<\/p>\n<ul>\n<li>Zentrale Orte versorgen ihr Umland mit Gütern und Dienstleistungen unterschiedlicher Reichweite.<\/li>\n<li>Hierarchie: Oberzentrum, Mittelzentrum, Unter-/Kleinzentrum.<\/li>\n<li>Innenstadt/City: hohe Bodenpreise, starke Konzentration von Dienstleistungen, Einzelhandel und<\/li>\n<\/ul>\n<p>Verwaltung.<\/p>\n<p>Suburbanisierung und Stadt-Umland-Prozesse Suburbanisierung ist die Verlagerung von Bevölkerung, Einzelhandel oder Gewerbe aus der Kernstadt in das Umland.<\/p>\n<ul>\n<li>Ursachen: günstigere Flächen, größere Wohnungen, Autoverfügbarkeit, neue Gewerbegebiete und<\/li>\n<\/ul>\n<p>Einkaufszentren.<\/p>\n<ul>\n<li>Folgen: Flächenverbrauch, Pendelverkehr, Zersiedelung und Funktionsverluste der Innenstadt.<\/li>\n<li>Reurbanisierung: erneute Attraktivität innerstädtischer Wohn- und Arbeitsstandorte.<\/li>\n<li>Gentrifizierung: Aufwertung eines Viertels mit steigenden Mieten und möglicher Verdrängung<\/li>\n<\/ul>\n<p>einkommensschwächerer Gruppen.<\/p>\n<p>Stadtmodelle und Stadtstruktur Stadtmodelle vereinfachen typische räumliche Muster; sie sind keine exakten Abbilder jeder Stadt.<\/p>\n<ul>\n<li>Nutzungszonen und Bodenpreise hängen mit Erreichbarkeit, Konkurrenz und Zentralität zusammen.<\/li>\n<li>Innenstadt, Wohngebiete, Industrie-/Gewerbezonen und suburbane Räume unterscheiden sich in<\/li>\n<\/ul>\n<p>Funktion und Dichte.<\/p>\n<ul>\n<li>Bei Materialanalysen immer prüfen, ob das Modell auf die konkrete Stadt übertragbar ist.<\/li>\n<\/ul>\n<p>Stadtplanung und nachhaltige Stadtentwicklung Ziel ist eine sozial gerechte, wirtschaftlich tragfähige und ökologisch verträgliche Stadt.<\/p>\n<ul>\n<li>Innenentwicklung vor Außenentwicklung, Nutzungsmischung und kurze Wege.<\/li>\n<li>ÖPNV, Rad- und Fußverkehr stärken; Flächenversiegelung und Hitzeinseln reduzieren.<\/li>\n<li>Bezahlbarer Wohnraum, Grünflächen, Klimaanpassung und Beteiligung der Bevölkerung<\/li>\n<\/ul>\n<p>berücksichtigen.<\/p>"}, {"num": "09", "title": "Tourismus, Mobilität und Meere", "body": "<p>Tourismus als raumprägender Faktor Tourismus schafft Einkommen und Arbeitsplätze, verändert aber Landschaft, Infrastruktur, Kultur und Wohnungsmarkt.<\/p>\n<ul>\n<li>Positive Effekte: Arbeitsplätze, Einkommen, Steuereinnahmen, Infrastruktur und internationale<\/li>\n<\/ul>\n<p>Kontakte.<\/p>\n<ul>\n<li>Negative Effekte: Flächenverbrauch, Wasserverbrauch, Abfall, Verkehr, Saisonalität, steigende Preise<\/li>\n<\/ul>\n<p>und Abhängigkeit.<\/p>\n<ul>\n<li>Massentourismus kann zu Überlastung führen; nachhaltiger Tourismus versucht ökologische,<\/li>\n<\/ul>\n<p>ökonomische und soziale Ziele auszubalancieren.<\/p>\n<p>Destinationslebenszyklus nach Butler Tourismusdestinationen durchlaufen idealtypisch Phasen: Erkundung, Beteiligung, Entwicklung, Konsolidierung, Stagnation und Erneuerung oder Niedergang.<\/p>\n<ul>\n<li>Mit wachsender Bekanntheit steigen Investitionen, Besucherzahlen und Belastungen.<\/li>\n<li>In der Stagnation verschärft sich die Konkurrenz; die Destination benötigt Erneuerung oder neue<\/li>\n<\/ul>\n<p>Strategien.<\/p>\n<ul>\n<li>Das Modell ist eine Vereinfachung; reale Destinationen können anders verlaufen.<\/li>\n<\/ul>\n<p>Mobilität und Verkehr Verkehr verbindet Räume, ermöglicht Arbeitsteilung und Tourismus, verursacht aber Emissionen, Lärm und Flächenverbrauch.<\/p>\n<ul>\n<li>Verkehrsträger nach Geschwindigkeit, Kapazität, Kosten, Flexibilität und Umweltwirkung vergleichen.<\/li>\n<li>Verkehrsverlagerung auf Bahn/ÖPNV, Vermeidung unnötiger Wege und effizientere Technik sind<\/li>\n<\/ul>\n<p>mögliche Strategien.<\/p>\n<ul>\n<li>Infrastruktur beeinflusst Standortgunst und regionale Entwicklung.<\/li>\n<\/ul>\n<p>Bedeutung und Belastung der Meere Meere sind Verkehrs- und Handelsräume, Rohstoff- und Nahrungsquelle, Klimaregulator und Ökosystem.<\/p>\n<ul>\n<li>Nutzungen: Schifffahrt, Fischerei, Tourismus, Offshore-Energie, Rohstoffgewinnung und<\/li>\n<\/ul>\n<p>Kabel-/Pipelinesysteme.<\/p>\n<ul>\n<li>Belastungen: Überfischung, Beifang, Lärm, Öl-/Chemikalieneinträge, Plastik, Eutrophierung und<\/li>\n<\/ul>\n<p>Flächenkonflikte.<\/p>\n<ul>\n<li>Kreuzfahrttourismus: lokale Einnahmen und Arbeitsplätze stehen Emissionen, Abfall, Wasserverbrauch<\/li>\n<\/ul>\n<p>und Belastung von Hafenstädten gegenüber.<\/p>\n<ul>\n<li>Nachhaltige Steuerung: Schutzgebiete, Fangquoten, internationale Abkommen, Landstrom und<\/li>\n<\/ul>\n<p>umweltfreundlichere Antriebe.<\/p>\n<p>Vulnerable Räume und Nachhaltigkeit Vulnerable Räume reagieren besonders empfindlich auf natürliche und anthropogene Belastungen. Resilienz beschreibt die Fähigkeit, Störungen zu verkraften und sich anzupassen.<\/p>\n<ul>\n<li>Vulnerabilität hängt von Exposition, Empfindlichkeit und Anpassungskapazität ab.<\/li>\n<li>Raumnutzungskonflikte entstehen, wenn wirtschaftliche Interessen, Siedlung, Rohstoffgewinnung und<\/li>\n<\/ul>\n<p>Naturschutz konkurrieren.<\/p>\n<ul>\n<li>Beispiele aus dem RLP-Lernfeld 10.4: Arktis/Antarktis, Hochgebirge, boreale Wälder, Trockenräume und<\/li>\n<\/ul>\n<p>tropischer Regenwald.<\/p>\n<ul>\n<li>Bewerte Nutzung nach Tragfähigkeit, Langzeitfolgen, Verteilungsgerechtigkeit und Schutz der<\/li>\n<\/ul>\n<p>Ökosysteme.<\/p>"}, {"num": "10", "title": "Materialanalyse und Abitur-Schreibtechnik", "body": "<p>Karte analysieren Beschreibe Thema, Raum, Maßstab, Legende und auffällige räumliche Muster. Verknüpfe Verteilungsmuster mit Lagefaktoren und Prozessen.<\/p>\n<ul>\n<li>Nenne konkrete Orte/Regionen und Richtungen.<\/li>\n<li>Vergleiche Kernräume, Randräume und Übergangszonen.<\/li>\n<li>Leite aus dem Muster eine begründete Erklärung ab.<\/li>\n<\/ul>\n<p>Statistik und Diagramm auswerten Nenne Thema, Zeitraum, Raum, Einheit und Quelle. Beschreibe Trends, Extremwerte, Unterschiede und Brüche.<\/p>\n<ul>\n<li>Zahlen gezielt als Belege verwenden; nicht jede Zahl abschreiben.<\/li>\n<li>Relative und absolute Werte unterscheiden.<\/li>\n<li>Korrelation nicht automatisch als Ursache deuten.<\/li>\n<\/ul>\n<p>Materialgestützte Problemerörterung Eine starke Antwort baut eine Argumentationskette auf: Befund → Erklärung → Folge → Bewertung.<\/p>\n<ul>\n<li>Einleitung: Raum, Problem und Leitfrage präzisieren.<\/li>\n<li>Analyse: Materialbefunde systematisch beschreiben und mit Fachwissen erklären.<\/li>\n<li>Vernetzung: Naturraum, Gesellschaft, Wirtschaft und Politik verbinden.<\/li>\n<li>Bewertung: Kriterien nennen (Nachhaltigkeit, Gerechtigkeit, Effizienz, Tragfähigkeit, Resilienz).<\/li>\n<li>Fazit: Leitfrage eindeutig und differenziert beantworten.<\/li>\n<\/ul>\n<p>Operatoren sicher unterscheiden Operatoren geben vor, welche Denkleistung erwartet wird.<\/p>\n<ul>\n<li>Beschreiben: geordnete, sachliche Wiedergabe beobachtbarer Merkmale.<\/li>\n<li>Erläutern/Erklären: Zusammenhänge und Ursachen mit Fachwissen verständlich machen.<\/li>\n<li>Analysieren: Material systematisch untersuchen und Befunde herausarbeiten.<\/li>\n<li>Beurteilen: anhand fachlicher Kriterien ein Sachurteil bilden.<\/li>\n<li>Bewerten/Erörtern: zusätzlich Werte und Perspektiven abwägen und ein begründetes Urteil<\/li>\n<\/ul>\n<p>formulieren. Punktesprung zum sehr guten Ergebnis: Nicht bei der Beschreibung stehen bleiben. Jeder wichtige Materialbefund sollte erklärt werden; jede Bewertung braucht klare Kriterien, Gegenargumente und ein abgewogenes Schlussurteil.<\/p>"}, {"num": "11", "title": "Fallbeispiele aus deinen Unterlagen – gezielt", "body": "<p>vernetzen Nepal: Naturgefahr, Entwicklung und Migration Nepal verbindet mehrere Themenfelder: Himalaya-Tektonik, Relief und Monsun, Erdbeben- und Rutschungsrisiko, Landwirtschaft, Entwicklungsstand und Arbeitsmigration.<\/p>\n<ul>\n<li>Kausalkette: Plattenkollision → Gebirgshebung/steiles Relief → hohe Naturgefahren und schwierige<\/li>\n<\/ul>\n<p>Erreichbarkeit → hohe Anforderungen an Infrastruktur und Katastrophenvorsorge.<\/p>\n<ul>\n<li>Monsun: saisonale Niederschläge sind für Landwirtschaft wichtig, können aber Überschwemmungen<\/li>\n<\/ul>\n<p>und Hangrutschungen verstärken.<\/p>\n<ul>\n<li>Arbeitsmigration und Rücküberweisungen können Haushaltseinkommen stabilisieren, erzeugen aber<\/li>\n<\/ul>\n<p>soziale Kosten und Abhängigkeiten.<\/p>\n<p>Japan/Tokio: Megacity und globaler Wirtschaftsraum Deine Unterlagen nennen Tokio als wichtigstes Wirtschafts- und Finanzzentrum Japans mit hoher internationaler Bedeutung.<\/p>\n<ul>\n<li>Zentralität: Unternehmenszentralen, politische Steuerungsfunktionen, Finanzdienstleistungen und<\/li>\n<\/ul>\n<p>globale Vernetzung konzentrieren sich in Tokio.<\/p>\n<ul>\n<li>Standortvorteile: leistungsfähige Infrastruktur, qualifizierte Arbeitskräfte, hohe Erreichbarkeit und<\/li>\n<\/ul>\n<p>Agglomerationsvorteile.<\/p>\n<ul>\n<li>Herausforderungen: hohe Lebenshaltungskosten, Flächenknappheit,<\/li>\n<\/ul>\n<p>Überbevölkerung/Verkehrsbelastung und Erdbebenrisiko.<\/p>\n<ul>\n<li>Bewertung: wirtschaftliche Wettbewerbsfähigkeit gegen soziale und ökologische Belastungen abwägen.<\/li>\n<\/ul>\n<p>Venedig/Kreuzfahrttourismus: Nutzungskonflikt Das Material zu Venedig zeigt den Konflikt zwischen touristischen Einnahmen und Belastungen für Umwelt, Stadtbild und Bevölkerung.<\/p>\n<ul>\n<li>Nutzen: Ausgaben der Gäste, Hafengebühren, Beschäftigung und internationale Sichtbarkeit.<\/li>\n<li>Belastungen: Emissionen, Abfall- und Wasserverbrauch, Lärm, Belastung des Stadtraums und<\/li>\n<\/ul>\n<p>Konkurrenz um Wohnraum bzw. lokale Angebote.<\/p>\n<ul>\n<li>Akteure: Stadtverwaltung, Hafenwirtschaft, Reedereien, Beschäftigte, Bewohner, Touristen und<\/li>\n<\/ul>\n<p>Umweltinitiativen.<\/p>\n<ul>\n<li>Urteil: Einnahmen allein reichen nicht als Erfolgsmaß; externe Kosten und Lebensqualität der<\/li>\n<\/ul>\n<p>Bevölkerung einbeziehen.<\/p>\n<p>Kaunertal: Tourismus und Erreichbarkeit Die Unterlagen zeigen, wie Straßenbau und touristische Infrastruktur das zuvor schwer erreichbare Tal für Gäste erschlossen haben.<\/p>\n<ul>\n<li>Ausbau der Verkehrswege erleichterte Anreise und Versorgung; Gletscher- und Ganzjahresangebote<\/li>\n<\/ul>\n<p>schufen zusätzliche Nachfrage.<\/p>\n<ul>\n<li>Positive Folgen: Einkommen, Arbeitsplätze und neue Erwerbsmöglichkeiten für die lokale Bevölkerung.<\/li>\n<li>Risiken: Abhängigkeit von Gästen, saisonale Beschäftigung, externe Krisen und Klimawandel-bedingte<\/li>\n<\/ul>\n<p>Veränderungen im Gletschertourismus.<\/p>\n<ul>\n<li>Nachhaltigkeitsfrage: Wie kann die Region ihr Angebot diversifizieren und zugleich Naturraum und<\/li>\n<\/ul>\n<p>lokale Interessen schützen?<\/p>\n<p>Amazon: Global Player und fragmentierte Entwicklung Die Unterlagen behandeln Amazon als Onlinehändler und Plattformunternehmen mit internationalen Märkten und Logistikstandorten.<\/p>\n<ul>\n<li>Globales Netzwerk aus Unternehmenszentrale, Logistik, Zulieferern, Plattformanbietern und<\/li>\n<\/ul>\n<p>Kundschaft.<\/p>\n<ul>\n<li>Vorteile: große Auswahl, schnelle Distribution, Arbeitsplätze, Marktzugang für Drittanbieter.<\/li>\n<li>Kritik: Marktmacht, Arbeitsbedingungen, Steuerpraxis, Wettbewerbsdruck auf stationären Einzelhandel<\/li>\n<\/ul>\n<p>und Verkehrs-/Flächenwirkungen.<\/p>\n<ul>\n<li>Mit fragmentierter Entwicklung untersuchen: Wo liegen Steuerung und Gewinne, wo Ausführung und<\/li>\n<\/ul>\n<p>Belastungen?<\/p>\n<p>Stadtaufwertung: Spandauer Vorstadt und Suburbanisierung Deine Materialien zur Spandauer Vorstadt zeigen bauliche Aufwertung, veränderte Einzelhandelsstruktur und steigende Mieten.<\/p>\n<ul>\n<li>Sanierung und neue Dienstleistungen können Attraktivität und Wohnqualität steigern.<\/li>\n<li>Steigende Mieten und veränderte Angebotsstruktur können einkommensschwächere Bewohner<\/li>\n<\/ul>\n<p>verdrängen (Gentrifizierung).<\/p>\n<ul>\n<li>Suburbanisierung des Einzelhandels verlagert großflächige Geschäfte an den Stadtrand: mehr<\/li>\n<\/ul>\n<p>Fläche/Parkplätze, aber mögliche Funktionsverluste der City.<\/p>\n<ul>\n<li>Bewerte, wer von der Aufwertung profitiert und wer Kosten trägt.<\/li>\n<\/ul>"}]}};
+let current="physik", activeChapter=null;
+const $=id=>document.getElementById(id);
+let done=JSON.parse(localStorage.getItem("abi27_done")||"{}");
+function key(){return current+"-"+activeChapter}
+function updateProgress(){
+ let all=Object.entries(DATA).flatMap(([s,d])=>d.chapters.map(c=>s+"-"+c.num));
+ let count=all.filter(k=>done[k]).length;
+ $("progressText").textContent=count+" / "+all.length;
+ $("progressBar").style.width=(all.length?count/all.length*100:0)+"%";
+}
+function render(){
+ const d=DATA[current];
+ $("subjectEyebrow").textContent=d.name.toUpperCase();
+ $("subjectTitle").textContent="Deine Themenübersicht";
+ $("subjectSub").textContent=d.chapters.length+" Lernbereiche · öffne ein Thema für den vollständigen Lernzettel";
+ $("intro").textContent=d.intro;
+ const q=$("search").value.toLowerCase();
+ const found=d.chapters.filter(c=>(c.num+" "+c.title+" "+c.body.replace(/<[^>]+>/g," ")).toLowerCase().includes(q));
+ $("cards").innerHTML=found.map(c=>`<div class="chapter" data-num="${c.num}"><div class="num">THEMA ${c.num}</div><h3>${c.title}</h3><div class="chapter-foot"><span>${done[current+"-"+c.num]?"✓ Gelernt":"Lernzettel öffnen"}</span><span>→</span></div></div>`).join("")||'<div class="empty">Keine passenden Themen gefunden.</div>';
+ document.querySelectorAll(".chapter").forEach(el=>el.addEventListener("click",()=>openChapter(el.dataset.num)));
+ updateProgress();
+}
+function openChapter(num){
+ activeChapter=num;const c=DATA[current].chapters.find(x=>x.num===num);
+ $("overview").style.display="none";$("detail").classList.add("show");
+ $("detailNum").textContent=DATA[current].name.toUpperCase()+" · THEMA "+num;
+ $("detailTitle").textContent=c.title;$("detailBody").innerHTML=c.body;
+ const isDone=!!done[key()];$("doneBtn").classList.toggle("done",isDone);$("doneBtn").textContent=isDone?"✓ Als gelernt markiert":"○ Als gelernt markieren";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function back(){ $("detail").classList.remove("show");$("overview").style.display="block";activeChapter=null;render();window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll(".subject").forEach(b=>b.addEventListener("click",()=>{current=b.dataset.subject;document.querySelectorAll(".subject").forEach(x=>x.classList.toggle("active",x===b));$("search").value="";back();}));
+$("back").addEventListener("click",back);
+$("search").addEventListener("input",render);
+$("doneBtn").addEventListener("click",()=>{done[key()]=!done[key()];localStorage.setItem("abi27_done",JSON.stringify(done));openChapter(activeChapter);updateProgress();});
+render();
+</script>
+<script>
+/* Interaktive Aufgaben und lokales Sternesystem */
+(() => {
+ const TASKS = {
+  physik: {
+   "01": {q:"Welche Reihenfolge ist beim Lösen einer unbekannten Physikaufgabe am sinnvollsten?",o:["Formel einsetzen, danach Größen suchen","Situation modellieren, Größen notieren, Gesetz auswählen, rechnen und Ergebnis prüfen","Zuerst das Ergebnis schätzen und ohne Einheiten rechnen"],a:1,e:"Eine saubere Lösung beginnt mit dem physikalischen Modell und den gegebenen/gesuchten Größen. Danach folgt die passende Beziehung; am Ende werden Einheit und Größenordnung geprüft."},
+   "02": {q:"Ein Fahrzeug fährt 72 km/h. Wie groß ist die Geschwindigkeit in m/s?",type:"number",a:20,tol:0.1,unit:"m/s",e:"72 km/h ÷ 3,6 = 20 m/s. Für die Umrechnung von km/h in m/s teilst du durch 3,6."},
+   "03": {q:"Ein Körper startet aus der Ruhe und wird 3 s lang gleichmäßig mit 2 m/s² beschleunigt. Welche Geschwindigkeit erreicht er?",type:"number",a:6,tol:0.05,unit:"m/s",e:"Bei gleichmäßiger Beschleunigung gilt v = v₀ + a·t. Also v = 0 + 2·3 = 6 m/s."},
+   "04": {q:"Auf einen Körper wirken horizontal 12 N nach rechts und 5 N nach links. Wie groß ist die resultierende Kraft?",o:["17 N nach rechts","7 N nach rechts","7 N nach links"],a:1,e:"Entgegengesetzte Kräfte werden voneinander abgezogen: 12 N − 5 N = 7 N nach rechts."},
+   "05": {q:"Ein Körper der Masse 4 kg wird mit 3 m/s² beschleunigt. Welche resultierende Kraft wirkt?",type:"number",a:12,tol:0.1,unit:"N",e:"Nach F = m·a gilt F = 4 kg · 3 m/s² = 12 N."},
+   "06": {q:"Welche Aussage beschreibt die Zentripetalkraft bei einer gleichförmigen Kreisbewegung?",o:["Sie zeigt tangential in Bewegungsrichtung","Sie zeigt zum Mittelpunkt der Kreisbahn","Sie zeigt immer senkrecht nach oben"],a:1,e:"Die resultierende Zentripetalkraft ist zum Kreismittelpunkt gerichtet und bewirkt die Richtungsänderung der Geschwindigkeit."},
+   "07": {q:"Zwei Kondensatorplatten tragen entgegengesetzte Ladungen. Was beschreibt die elektrische Feldstärke?",o:["Kraft pro Ladung","Energie pro Zeit","Ladung pro Masse"],a:0,e:"Die elektrische Feldstärke ist definiert als E = F/q, also Kraft pro positiver Probeladung."},
+   "08": {q:"Was entsteht, wenn sich der magnetische Fluss durch eine Leiterschleife ändert?",o:["Eine Induktionsspannung","Eine konstante elektrische Ladung","Eine Gewichtskraft"],a:0,e:"Eine Änderung des magnetischen Flusses führt zu einer Induktionsspannung. Ihre Richtung wird durch die Lenzsche Regel beschrieben."},
+   "09": {q:"Ein Federpendel schwingt mit einer Periodendauer von 0,5 s. Wie groß ist seine Frequenz?",type:"number",a:2,tol:0.05,unit:"Hz",e:"Es gilt f = 1/T. Bei T = 0,5 s ist f = 2 Hz."},
+   "10": {q:"Was passiert mit der Wellenlänge, wenn sich die Ausbreitungsgeschwindigkeit nicht ändert und die Frequenz größer wird?",o:["Die Wellenlänge wird größer","Die Wellenlänge wird kleiner","Die Wellenlänge bleibt gleich"],a:1,e:"Aus v = λ·f folgt λ = v/f. Bei konstanter Geschwindigkeit sinkt die Wellenlänge, wenn die Frequenz steigt."},
+   "11": {q:"Welche Aussage beschreibt den photoelektrischen Effekt nach Einstein richtig?",o:["Lichtenergie wird kontinuierlich und beliebig verteilt","Licht überträgt Energie in Quanten; die Photonenenergie hängt von der Frequenz ab","Die Photonenenergie hängt nur von der Helligkeit ab"],a:1,e:"Die Photonenenergie ist E = h·f. Die Frequenz bestimmt die Energie eines einzelnen Photons; die Intensität hängt mit der Zahl der Photonen zusammen."},
+   "12": {q:"In einer Abituraufgabe sollst du Messwerte auswerten und ein Modell beurteilen. Was gehört zu einer starken Lösung?",o:["Nur das Endergebnis nennen","Messwerte beschreiben, Modellbezug herstellen und Grenzen/Abweichungen begründen","Ausschließlich die Formel abschreiben"],a:1,e:"Eine überzeugende Auswertung verbindet Daten, physikalisches Modell und eine begründete Beurteilung möglicher Abweichungen."},
+   "13": {q:"Warum ist bei einem Experiment eine Kontrollvariable wichtig?",o:["Damit mehrere Einflussgrößen gleichzeitig verändert werden","Damit der Einfluss einer untersuchten Größe isoliert werden kann","Damit Messwerte automatisch genauer werden"],a:1,e:"Wenn andere Einflussgrößen konstant gehalten werden, lässt sich die Wirkung der gezielt veränderten Größe besser untersuchen."}
+  },
+  erdkunde: {
+   "01": {q:"Was unterscheidet eine Bewertung von einer reinen Beschreibung?",o:["Eine Bewertung wägt anhand transparenter Kriterien ab und formuliert ein begründetes Urteil","Eine Bewertung listet nur sichtbare Merkmale auf","Eine Bewertung verzichtet auf Materialbelege"],a:0,e:"Für eine Bewertung brauchst du Kriterien, unterschiedliche Perspektiven und ein nachvollziehbares Schlussurteil."},
+   "02": {q:"Welche Angaben solltest du bei der Analyse einer thematischen Karte zuerst klären?",o:["Nur die Farben","Thema, Raum, Maßstab, Legende und Quelle","Nur den Titel des Atlas"],a:1,e:"Diese Angaben bilden die Grundlage, um räumliche Muster korrekt zu beschreiben und einzuordnen."},
+   "03": {q:"Warum treten in Japan häufig Erdbeben und Vulkane auf?",o:["Japan liegt weit entfernt von Plattengrenzen","Mehrere tektonische Platten treffen in der Region aufeinander","Der Monsun verschiebt die Erdplatten"],a:1,e:"Japan liegt an aktiven Plattengrenzen. Subduktion und Plattenbewegungen verursachen Erdbeben und begünstigen Vulkanismus."},
+   "04": {q:"Welche Aussage beschreibt den Unterschied zwischen Verwitterung und Erosion?",o:["Verwitterung zerkleinert/verändert Gestein am Ort; Erosion trägt Material ab und transportiert es","Beide Begriffe bedeuten ausschließlich Ablagerung","Erosion findet nur durch Wind statt"],a:0,e:"Verwitterung ist die Zerstörung oder Veränderung von Gestein am Ausgangsort. Erosion umfasst Abtragung und häufig den Transport des Materials."},
+   "05": {q:"Warum ist die Vegetation in Gebirgsräumen oft höhenabhängig gestuft?",o:["Mit der Höhe ändern sich unter anderem Temperatur und Vegetationsperiode","Die Sonneneinstrahlung ist überall identisch","Böden und Klima spielen keine Rolle"],a:0,e:"Mit zunehmender Höhe sinkt meist die Temperatur; dadurch verändern sich Wachstumsbedingungen und Vegetationszonen."},
+   "06": {q:"Was kennzeichnet Globalisierung im Zusammenhang mit multinationalen Unternehmen?",o:["Wirtschaftliche Verflechtungen und Produktions-/Entscheidungsnetzwerke über Staatsgrenzen hinweg","Ausschließlich lokale Produktion ohne Außenhandel","Die vollständige Gleichheit aller Regionen"],a:0,e:"Multinationale Unternehmen organisieren Produktion, Zulieferung, Absatz und Steuerung über mehrere Länder hinweg."},
+   "07": {q:"Welche Kombination beschreibt Push- und Pull-Faktoren richtig?",o:["Push = Anziehung im Zielgebiet; Pull = Probleme im Herkunftsgebiet","Push = Wegzugsdruck im Herkunftsgebiet; Pull = Anziehung im Zielgebiet","Beide Begriffe beschreiben ausschließlich Naturgefahren"],a:1,e:"Push-Faktoren erhöhen den Druck, einen Ort zu verlassen; Pull-Faktoren machen einen Zielort attraktiv."},
+   "08": {q:"Welche Entwicklung ist typisch für Gentrifizierung?",o:["Aufwertung eines Stadtviertels mit steigenden Mieten und möglicher Verdrängung bisheriger Bewohner","Ausschließlich die Ausweitung landwirtschaftlicher Nutzflächen","Der vollständige Rückgang aller Dienstleistungen"],a:0,e:"Bauliche und soziale Aufwertung kann die Attraktivität erhöhen, aber durch steigende Mieten einkommensschwächere Haushalte verdrängen."},
+   "09": {q:"Wie lässt sich ein touristischer Nutzungskonflikt sachgerecht bewerten?",o:["Nur die Zahl der Gäste betrachten","Ökonomische Vorteile, ökologische Folgen und Interessen der Bevölkerung gegeneinander abwägen","Tourismus grundsätzlich als positiv oder negativ einstufen"],a:1,e:"Eine differenzierte Bewertung berücksichtigt mehrere Akteure und die wirtschaftlichen, sozialen und ökologischen Folgen."},
+   "10": {q:"Welche Argumentationskette eignet sich besonders für eine materialgestützte Problemerörterung?",o:["Befund → Erklärung → Folge → Bewertung","Meinung → Wiederholung → Schluss","Überschrift → Zahlenliste → Behauptung"],a:0,e:"Die Kette verbindet Materialbelege mit Fachwissen und führt zu einer nachvollziehbaren Bewertung."},
+   "11": {q:"Welche Fallstudien-Verknüpfung passt zu Nepal?",o:["Himalaya-Tektonik, Monsun, Naturgefahren, Entwicklungsstand und Migration","Ausschließlich tropischer Regenwald und Erdölindustrie","Ausschließlich Kreuzfahrttourismus und Hafenwirtschaft"],a:0,e:"Nepal verknüpft in deinen Unterlagen Gebirgsraum, Plattentektonik, Monsun, Naturgefahren, Wirtschaftsstruktur und Migration."}
+  }
+ };
+ const STORAGE="abi27_stars_v1", ATTEMPTS="abi27_attempts_v1";
+ let stars=JSON.parse(localStorage.getItem(STORAGE)||"{}");
+ let attempts=JSON.parse(localStorage.getItem(ATTEMPTS)||"{}");
+ let selected=null, answered=false;
+ const oldOpen=window.openChapter;
+ function total(){return Object.values(stars).reduce((a,b)=>a+(b||0),0)}
+ function refreshStars(){
+   const n=total(), max=72;
+   ["totalStars","heroStars"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=n});
+   const bar=document.getElementById("starBar");if(bar)bar.style.width=Math.min(100,n/max*100)+"%";
+   document.querySelectorAll(".chapter").forEach(card=>{
+     const num=card.dataset.num, val=stars[current+"-"+num]||0;
+     let mini=card.querySelector(".star-mini");
+     if(!mini){mini=document.createElement("span");mini.className="star-mini";card.appendChild(mini)}
+     mini.textContent="★".repeat(val)+"☆".repeat(3-val);
+   });
+ }
+ function createPanel(){
+   let panel=document.getElementById("exercisePanel");
+   if(!panel){
+    panel=document.createElement("section");panel.id="exercisePanel";panel.className="exercise-wrap";
+    const note=document.querySelector("#detail .note");
+    note.parentNode.insertBefore(panel,note);
+   }
+   const task=TASKS[current]?.[activeChapter];
+   if(!task){panel.innerHTML='<div class="exercise-head"><h3>Übungsbereich</h3><p>Für dieses Kapitel wird der passende Aufgabenblock vorbereitet.</p></div>';return}
+   selected=null;answered=false;
+   const val=stars[current+"-"+activeChapter]||0;
+   panel.innerHTML=`<div class="exercise-head"><h3>⭐ Übungsaufgabe</h3><p>Bearbeite die Aufgabe und sammle bis zu drei Sterne für dieses Thema.</p></div>
+    <div class="exercise-body"><div class="task-progress"><span>THEMA ${activeChapter} · ${current==="physik"?"PHYSIK LK":"ERDKUNDE LK"}</span><b class="star-icons">${"★".repeat(val)}${"☆".repeat(3-val)}</b></div>
+    <div class="task-question">${task.q}</div>
+    ${task.type==="number"?`<input id="numberAnswer" class="numeric-answer" type="number" step="any" placeholder="Dein Ergebnis in ${task.unit}">`:
+    `<div class="answer-list">${task.o.map((o,i)=>`<button class="answer-option" data-answer="${i}"><span class="option-letter">${String.fromCharCode(65+i)}</span><span>${o}</span></button>`).join("")}</div>`}
+    <div class="task-actions"><button class="primary-task" id="checkAnswer" disabled>Antwort prüfen</button><button class="secondary-task" id="resetAnswer">Zurücksetzen</button></div>
+    <div id="taskFeedback" class="feedback"></div><div class="exercise-footer">Sterne: 1 für den ersten erfolgreichen Abschluss, 2 bei sicherer Lösung und 3 bei fehlerfreier Lösung im ersten Versuch.</div></div>`;
+   const opts=panel.querySelectorAll(".answer-option");
+   opts.forEach(b=>b.addEventListener("click",()=>{if(answered)return;selected=Number(b.dataset.answer);opts.forEach(x=>x.classList.toggle("selected",x===b));document.getElementById("checkAnswer").disabled=false}));
+   const num=document.getElementById("numberAnswer");if(num)num.addEventListener("input",()=>{document.getElementById("checkAnswer").disabled=num.value.trim()===""});
+   document.getElementById("checkAnswer").addEventListener("click",()=>{
+     if(answered)return;
+     const correct=task.type==="number"?Math.abs(Number(num.value)-task.a)<=task.tol:selected===task.a;
+     answered=true;
+     const fb=document.getElementById("taskFeedback");fb.className="feedback show "+(correct?"good":"bad");
+     fb.innerHTML=(correct?"<b>Richtig! Gut gemacht.</b> ":"<b>Noch nicht ganz.</b> ")+task.e;
+     if(task.type!=="number")opts.forEach((b,i)=>{if(i===task.a)b.classList.add("correct");else if(i===selected)b.classList.add("wrong")});
+     const k=current+"-"+activeChapter;
+     attempts[k]=(attempts[k]||0)+1;localStorage.setItem(ATTEMPTS,JSON.stringify(attempts));
+     if(correct){
+       const old=stars[k]||0;
+       const earned=attempts[k]===1?3:(attempts[k]===2?2:1);
+       const awarded=Math.max(old,earned);
+       stars[k]=awarded;localStorage.setItem(STORAGE,JSON.stringify(stars));
+       fb.innerHTML+=`<div class="reward">⭐ ${awarded>old?`${awarded} von 3 Sternen erreicht – ${attempts[k]===1?"direkt beim ersten Versuch!":attempts[k]===2?"beim zweiten Versuch.":"mit Übung geschafft."}`:"Dein bisheriger Sternestand bleibt erhalten."}</div>`;
+       refreshStars();
+     } else {
+       fb.innerHTML+='<div class="reward" style="color:#805b25">Lies die Erklärung und versuche es erneut. Beim nächsten richtigen Versuch kannst du noch Sterne verdienen.</div>';
+     }
+     document.getElementById("checkAnswer").disabled=true;
+   });
+   document.getElementById("resetAnswer").addEventListener("click",createPanel);
+ }
+ window.openChapter=function(num){oldOpen(num);createPanel();};
+ const oldRender=window.render;
+ if(typeof oldRender==="function")window.render=function(){oldRender();refreshStars()};
+ document.addEventListener("click",e=>{if(e.target.closest("#back"))setTimeout(refreshStars,20)});
+ refreshStars();
+})();
+</script>
+
+
+<script>
+/* Adaptive Lernplanung, Mathematik-LK und Wissensdiagnose */
+(() => {
+ const STORE="abi27_coach_v2";
+ const defaults={
+  exams:[],ratings:{},settings:{minutes:90,days:5,start:new Date().toISOString().slice(0,10),end:""},
+  mathTopics:[
+   {num:"A1",title:"Geometrische Folgen",body:"Geometrische Folgen erkennen und beschreiben: Der Quotient aufeinanderfolgender Folgenglieder ist konstant. Übe das Bestimmen des Quotienten, das Fortsetzen von Folgen und das Aufstellen der Folgegleichung."},
+   {num:"A2",title:"Ganzrationale Funktionen und Funktionstypen",body:"Definition und Grad ganzrationaler Funktionen; Koeffizienten; lineare und quadratische Funktionen; Potenzfunktionen; Definitions- und Wertebereich sowie grundlegende Graphenmerkmale."},
+   {num:"A3",title:"Eigenschaften ganzrationaler Funktionen",body:"Globalverhalten im Unendlichen anhand von Grad und Leitkoeffizient; Achsen- und Punktsymmetrie; Monotonieintervalle; lokale und globale Hoch- und Tiefpunkte."},
+   {num:"A4",title:"Nullstellen ganzrationaler Funktionen",body:"Nullstellen durch Gleichsetzen mit null bestimmen; pq-Formel, Vieta, Wurzelziehen und Ausklammern; Substitution und Gradreduktion; faktorisierte Form und Vielfachheit von Nullstellen."},
+   {num:"A5",title:"Ableitung und Differenzierbarkeit",body:"Ableitung als Grenzwert des Differenzenquotienten; Bedeutung der Tangentensteigung und momentanen Änderungsrate; Ableitungsfunktion und Ableitungsregeln, insbesondere bei Potenzfunktionen."},
+   {num:"A6",title:"Stetigkeit und Differenzierbarkeit",body:"Stetigkeit und Differenzierbarkeit abschnittsweise definierter Funktionen untersuchen; Grenzwerte und Funktionswerte an Übergangsstellen vergleichen."},
+   {num:"A7",title:"Extremwerte und Monotonie untersuchen",body:"Notwendige Bedingung f'(x)=0; Kandidaten bestimmen und mit geeigneten Kriterien klassifizieren; Hoch- und Tiefpunkte berechnen und Monotonieintervalle angeben."},
+   {num:"A8",title:"Funktionsgleichungen rekonstruieren",body:"Eigenschaften aus Texten in mathematische Bedingungen übersetzen, z. B. Grad, Nullstellen, Extrempunkte, Symmetrie oder Steigung. Daraus ein Gleichungssystem für unbekannte Koeffizienten aufstellen."},
+   {num:"G1",title:"Dreidimensionales Koordinatensystem und Vektoren",body:"Punkte im Raum; Koordinaten und Achsen; Vektoren als Verschiebungen; Nullvektor, Ortsvektor und Verbindungsvektor; Länge und Richtung eines Vektors."},
+   {num:"G2",title:"Rechnen mit Vektoren und Linearkombinationen",body:"Vektoren addieren und subtrahieren, mit Skalaren multiplizieren; Linearkombinationen bilden und Ortsvektoren bzw. Verbindungsvektoren darstellen."},
+   {num:"G3",title:"Skalarprodukt und Orthogonalität",body:"Skalarprodukt berechnen und geometrisch deuten; Orthogonalität prüfen; Winkel zwischen Vektoren mithilfe des Skalarprodukts bestimmen."},
+   {num:"G4",title:"Lineare Gleichungssysteme",body:"Lineare Gleichungssysteme systematisch lösen; Zeilenstufenform und Gauß-Verfahren; Lösbarkeit, über- und unterbestimmte Systeme sowie Gleichungssysteme mit Parametern."},
+   {num:"G5",title:"Geraden im Raum",body:"Geraden in Parameterform aufstellen; Stütz- und Richtungsvektor bestimmen; Punkte einsetzen und prüfen; Spurpunkte und besondere Lagen im Koordinatensystem untersuchen."},
+   {num:"G6",title:"Lagebeziehungen zweier Geraden",body:"Untersuchen, ob Geraden identisch, parallel, windschief oder sich schneidend sind; dazu die zugehörigen Gleichungssysteme aufstellen und lösen."},
+   {num:"G7",title:"Ebenen in Parameterform",body:"Ebenen aus drei Punkten, aus einer Geraden und einem Punkt sowie aus zwei sich schneidenden oder parallelen Geraden aufstellen; Stütz- und Spannvektoren bestimmen."},
+   {num:"G8",title:"Kreuzprodukt und Normalenvektor",body:"Kreuzprodukt zweier Vektoren berechnen; den resultierenden Vektor als Normalenvektor interpretieren und damit Ebenengleichungen in Koordinatenform aufstellen."},
+   {num:"G9",title:"Lagebeziehung Gerade–Ebene",body:"Prüfen, ob eine Gerade in einer Ebene liegt, parallel zu ihr ist oder sie in einem Punkt schneidet; Einsetzen und entstehende Gleichungssysteme auswerten."},
+   {num:"G10",title:"Winkel zwischen Vektoren und geometrische Anwendungen",body:"Winkel zwischen zwei Vektoren mithilfe des Skalarprodukts berechnen; Ergebnisse geometrisch interpretieren und auf Aufgaben im Raum übertragen."},
+   {num:"S1",title:"Mehrstufige Zufallsexperimente und Baumdiagramme",body:"Ergebnisse mehrstufiger Zufallsexperimente als Pfade darstellen; Pfadregel anwenden: entlang eines Pfades multiplizieren, passende Pfade addieren."},
+   {num:"S2",title:"Vierfeldertafeln und Baumdiagramme",body:"Zwei Merkmale in Vierfeldertafeln darstellen; absolute und relative Häufigkeiten sowie Wahrscheinlichkeiten ablesen; passende Baumdiagramme aus einer Vierfeldertafel entwickeln."},
+   {num:"S3",title:"Kombinatorik und Fakultät",body:"Fakultät berechnen und Zählprobleme unterscheiden: Reihenfolge relevant oder irrelevant, mit oder ohne Zurücklegen; Variationen und Kombinationen."},
+   {num:"S4",title:"Bedingte Wahrscheinlichkeit",body:"Bedingte Wahrscheinlichkeiten aus Baumdiagrammen und Vierfeldertafeln bestimmen; Bedeutung der Bedingung verstehen und Wahrscheinlichkeiten korrekt berechnen."},
+   {num:"S5",title:"Daten auswerten: Lage- und Streumaße",body:"Arithmetisches Mittel, Median und Modalwert; Spannweite, Varianz und Standardabweichung; Daten auch mithilfe relativer Häufigkeiten auswerten."},
+   {num:"S6",title:"Zufallsgrößen und Wahrscheinlichkeitsverteilungen",body:"Zufallsgrößen als Zuordnung von Ergebnissen zu Zahlen; Wahrscheinlichkeitsverteilungen in Tabellen oder Histogrammen darstellen und interpretieren."},
+   {num:"S7",title:"Erwartungswert und Standardabweichung",body:"Erwartungswert als langfristiger Durchschnitt; Standardabweichung als Maß der Streuung um den Erwartungswert; Kenngrößen berechnen und deuten."},
+   {num:"S8",title:"Binomialkoeffizienten und Bernoulli-Experimente",body:"Binomialkoeffizienten als Anzahl von Auswahlmöglichkeiten; Bernoulli-Experiment mit Treffer/Nichttreffer; Bernoulli-Kette mit konstanter Trefferwahrscheinlichkeit."},
+   {num:"S9",title:"Bernoulli-Formel und Binomialverteilung",body:"Wahrscheinlichkeit für genau k Treffer berechnen; Binomialverteilung tabellarisch und grafisch darstellen; Einzelwahrscheinlichkeiten und kumulierte Wahrscheinlichkeiten bestimmen."},
+   {num:"S10",title:"Binomialverteilung und Galtonbrett",body:"Binomialverteilungen im Histogramm interpretieren; Erwartungswert und Streuung einordnen; Zusammenhang zwischen Galtonbrett und Bernoulli-Kette erklären; Auswirkungen von p und n untersuchen."}
+  ]
+ };
+ let state={...defaults,...JSON.parse(localStorage.getItem(STORE)||"{}")};
+ state.notes=state.notes||{};
+ // Use the newly uploaded personal math materials as the authoritative topic structure.
+ if(state.mathTopicsVersion!==2){
+  const old=Array.isArray(state.mathTopics)?state.mathTopics:[];
+  const oldByNum=Object.fromEntries(old.map(t=>[t.num,t]));
+  state.mathTopics=defaults.mathTopics.map(t=>({...t,body:oldByNum[t.num]?.body||t.body}));
+  state.mathTopicsVersion=2;
+  localStorage.setItem(STORE,JSON.stringify(state));
+ }
+ state.settings={...defaults.settings,...(state.settings||{})};
+ state.ratings=state.ratings||{};state.exams=state.exams||[];
+ let diagSubject="physik";
+ const save=()=>localStorage.setItem(STORE,JSON.stringify(state));
+ const el=id=>document.getElementById(id);
+ const today=()=>new Date(new Date().toDateString());
+ const plusDays=(d,n)=>{let x=new Date(d);x.setDate(x.getDate()+n);return x};
+ const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"});
+ const subjectNames={physik:"Physik LK",erdkunde:"Erdkunde LK",mathe:"Mathematik LK"};
+ const topicsFor=sub=>sub==="mathe"?state.mathTopics:(DATA[sub]?.chapters||[]);
+ const topicKey=(sub,t)=>sub+"-"+t.num;
+ function addMathButton(){
+  const aside=document.querySelector("aside");
+  if(!aside.querySelector('[data-subject="mathe"]')){
+   const b=document.createElement("button");b.className="subject";b.dataset.subject="mathe";b.innerHTML="<span>📐</span> Mathematik LK";
+   const first=aside.querySelector('[data-subject="erdkunde"]');first.after(b);
+   b.addEventListener("click",()=>selectSubject("mathe"));
+  }
+ }
+ function selectSubject(sub){
+  current=sub;
+  document.querySelectorAll(".subject").forEach(x=>x.classList.toggle("active",x.dataset.subject===sub));
+  if(sub==="mathe"){
+   $("overview").style.display="block";$("detail").classList.remove("show");
+   $("subjectEyebrow").textContent="MATHEMATIK LK";
+   $("subjectTitle").textContent="Deine Mathematik-Themen";
+   $("subjectSub").textContent="Grundstruktur für Analysis, analytische Geometrie und Stochastik – bitte mit deinem Kurs abgleichen.";
+   $("intro").textContent="Für Mathematik liegen mir noch keine eigenen Kursunterlagen vor. Diese drei Themenfelder sind eine vorläufige Grundstruktur, keine bestätigte vollständige Abitur-Themenliste. Öffne ein Thema, um deine Unterrichtsschwerpunkte zu ergänzen.";
+   $("search").value="";
+   renderMathCards();
+  }else{
+   $("search").value="";back();
+  }
+ }
+ function renderMathCards(){
+  const q=$("search").value.toLowerCase();
+  $("cards").innerHTML=state.mathTopics.filter(t=>(t.title+" "+t.body).toLowerCase().includes(q)).map(t=>`<div class="chapter" data-num="${t.num}"><div class="num">THEMA ${t.num}</div><h3>${t.title}</h3><div class="chapter-foot"><span>Öffnen &amp; ergänzen</span><span>→</span></div></div>`).join("");
+  document.querySelectorAll("#cards .chapter").forEach(c=>c.addEventListener("click",()=>openMathTopic(c.dataset.num)));
+  updateProgress();
+ }
+ function openMathTopic(num){
+  const t=state.mathTopics.find(x=>x.num===num);activeChapter=num;
+  $("overview").style.display="none";$("detail").classList.add("show");
+  $("detailNum").textContent="MATHEMATIK LK · THEMA "+num;$("detailTitle").textContent=t.title;
+  $("detailBody").innerHTML=`<p><b>Vorläufige Themenstruktur</b></p><p>${t.body}</p><p>Ergänze hier die genaue Themenliste deiner Lehrkraft oder die Inhalte aus deinen Mitschriften.</p><label style="display:block;margin:14px 0 6px;font-weight:700">Deine konkreten Unterrichtsinhalte</label><textarea id="mathTopicEdit" style="width:100%;min-height:110px;padding:12px;border:1px solid #d8deea;border-radius:10px;font:inherit">${t.body.replace(/</g,"&lt;")}</textarea><button class="coach-btn" id="saveMathTopic" style="margin-top:10px">Inhalte speichern</button>`;
+  $("saveMathTopic").addEventListener("click",()=>{t.body=$("mathTopicEdit").value;save();});
+  $("doneBtn").style.display="none";
+ }
+ // Replace subject/search handlers to support the new third course.
+ document.querySelectorAll(".subject").forEach(b=>b.addEventListener("click",()=>selectSubject(b.dataset.subject)));
+ $("search").addEventListener("input",()=>{if(current==="mathe")renderMathCards()});
+ addMathButton();
+ // Tabs switch the central workspace; returning to Lernpfade restores current course.
+ document.querySelectorAll(".coach-nav button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".coach-nav button").forEach(x=>x.classList.toggle("active",x===b));
+  document.querySelectorAll(".coach-view").forEach(x=>x.classList.toggle("active",x.id==="coach-"+b.dataset.view));
+  const learning=b.dataset.view==="learn";
+  $("overview").style.display=learning?"block":"none";
+  if(!learning)$("detail").classList.remove("show");
+  if(learning){$("doneBtn").style.display="";if(current==="mathe")renderMathCards();else render();}
+ }));
+ function ratingLabel(n){return ["","Noch gar nicht","Unsicher","Teilweise sicher","Ziemlich sicher","Kann ich sicher erklären"][n]||"Noch nicht eingeschätzt"}
+ function renderDiagnostic(){
+  const subjects=["physik","erdkunde","mathe"];
+  $("diagSubjects").innerHTML=subjects.map(s=>`<button data-diag="${s}" class="${s===diagSubject?"active":""}">${subjectNames[s]}</button>`).join("");
+  $("diagSubjects").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{diagSubject=b.dataset.diag;renderDiagnostic()}));
+  $("diagHeading").textContent=subjectNames[diagSubject]+" · Selbsteinschätzung";
+  $("diagnosticList").innerHTML=topicsFor(diagSubject).map(t=>{
+   const k=topicKey(diagSubject,t),v=state.ratings[k]||0;
+   return `<div class="topic-assess"><div><b>${t.num}. ${t.title}</b><div class="coach-muted">${v?ratingLabel(v):"Noch nicht eingeschätzt"}</div><details style="margin-top:8px"><summary style="cursor:pointer;color:#4e5e8a;font-size:12px;font-weight:750">Mini-Abfrage: Wissen ohne Unterlagen abrufen</summary><p class="coach-muted">Erkläre die wichtigsten Begriffe, Zusammenhänge und ein typisches Beispiel zu diesem Thema aus dem Gedächtnis. Vergleiche danach mit deinem Lernzettel.</p><textarea data-note="${k}" style="width:100%;min-height:75px;padding:9px;border:1px solid #d8deea;border-radius:9px;font:inherit" placeholder="Deine Antwort / Stichpunkte …">${(state.notes[k]||"").replace(/</g,"&lt;")}</textarea><button class="coach-btn light" data-save-note="${k}" style="margin-top:6px">Antwort speichern</button></details></div><div class="rating" aria-label="Wissensstand">${[1,2,3,4,5].map(n=>`<button data-key="${k}" data-rating="${n}" class="${v===n?"active":""}" title="${ratingLabel(n)}">${n}</button>`).join("")}</div></div>`;
+  }).join("");
+  $("diagnosticList").querySelectorAll("[data-rating]").forEach(b=>b.addEventListener("click",()=>{
+   state.ratings[b.dataset.key]=Number(b.dataset.rating);save();renderDiagnostic();
+  }));
+  $("diagnosticList").querySelectorAll("[data-save-note]").forEach(b=>b.addEventListener("click",()=>{
+   const k=b.dataset.saveNote,field=$("diagnosticList").querySelector(`[data-note="${k}"]`);
+   state.notes[k]=field.value;save();b.textContent="Gespeichert ✓";
+  }));
+  const total=topicsFor(diagSubject).length,doneCount=topicsFor(diagSubject).filter(t=>state.ratings[topicKey(diagSubject,t)]).length;
+  $("diagSaved").textContent=`${doneCount} von ${total} Themen eingeschätzt · Änderungen werden automatisch gespeichert.`;
+ }
+ $("saveDiagnostic").addEventListener("click",()=>{save();$("diagSaved").textContent="Wissensstand gespeichert – dein Lernplan kann jetzt angepasst werden."});
+ function renderExams(){
+  $("examList").innerHTML=state.exams.length?state.exams.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(x=>`<div class="plan-item"><div class="plan-date">${fmt(x.date)}</div><div><div class="plan-title">${subjectNames[x.subject]} · ${x.name||"Prüfung"}</div><div class="plan-desc">${x.priority>1?"Hohe Priorität":"Normale Priorität"}</div></div><button class="coach-btn light" data-delete="${x.id}">Entfernen</button></div>`).join(""):'<p class="coach-muted">Noch keine Prüfungen eingetragen.</p>';
+  $("examList").querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>{state.exams=state.exams.filter(x=>x.id!==b.dataset.delete);save();renderExams();}));
+ }
+ $("addExam").addEventListener("click",()=>{
+  const subject=$("examSubject").value,date=$("examDate").value;
+  if(!date){$("examDate").focus();return}
+  if(date<today().toISOString().slice(0,10)){alert("Bitte wähle ein zukünftiges Datum.");return}
+  state.exams.push({id:String(Date.now()),subject,date,name:$("examName").value.trim()||"Klausur",priority:Number($("examPriority").value)});
+  save();renderExams();$("examName").value="";$("examDate").value="";
+ });
+ $("saveSettings").addEventListener("click",()=>{
+  state.settings={minutes:Math.max(15,Math.min(480,Number($("studyMinutes").value)||90)),days:Number($("studyDays").value)||5,start:$("planStart").value||today().toISOString().slice(0,10),end:$("planEnd").value||""};
+  save();$("settingsSaved").textContent="Einstellungen gespeichert.";
+ });
+ function updateSettingsUI(){
+  $("studyMinutes").value=state.settings.minutes;$("studyDays").value=String(state.settings.days);
+  $("planStart").value=state.settings.start;
+  $("planEnd").value=state.settings.end;
+ }
+ function ratingFor(sub,t){return state.ratings[topicKey(sub,t)]||0}
+ function buildPlan(){
+  const now=today(),future=state.exams.filter(x=>new Date(x.date+"T23:59:59")>=now).sort((a,b)=>a.date.localeCompare(b.date));
+  if(!future.length){$("planOutput").innerHTML='<div class="empty-state">Bitte füge zuerst mindestens eine zukünftige Klausur oder Prüfung hinzu. Danach kann ich rückwärts planen.</div>';return}
+  const pool=[];
+  future.forEach(ex=>{
+   const days=Math.max(1,Math.ceil((new Date(ex.date+"T12:00:00")-now)/86400000));
+   const topics=topicsFor(ex.subject);
+   topics.forEach(t=>{
+    const rating=ratingFor(ex.subject,t);
+    const knowledge=rating===0?1.15:(6-rating)/5;
+    const urgency=1+Math.max(0,21-days)/21;
+    const score=knowledge*urgency*ex.priority;
+    pool.push({subject:ex.subject,title:t.title,num:t.num,exam:ex,days,score,rating});
+   });
+  });
+  pool.sort((a,b)=>b.score-a.score);
+  const settings=state.settings,limit=Math.min(14,Math.max(1,Math.ceil(settings.minutes/35)));
+  const start=new Date(Math.max(now.getTime(),new Date((settings.start||now.toISOString().slice(0,10))+"T12:00:00").getTime()));
+  let sessions=[];
+  for(let d=0;d<28;d++){
+   const date=plusDays(start,d);
+   if(date.getDay()===0 && settings.days<7)continue;
+   const weekdayIndex=(date.getDay()+6)%7;
+   const activeDays=[0,1,2,3,4,5,6].slice(0,settings.days);
+   if(settings.days<7 && !activeDays.includes(weekdayIndex))continue;
+   if(settings.end && date>new Date(settings.end+"T23:59:59"))break;
+   const exs=future.filter(e=>new Date(e.date+"T23:59:59")>=date);
+   if(!exs.length)continue;
+   const chosen=pool.filter(x=>exs.some(e=>e.id===x.exam.id)).sort((a,b)=>b.score-a.score).slice(0,limit);
+   if(chosen.length)sessions.push({date,items:chosen});
+   if(sessions.length>=7)break;
+  }
+  if(!sessions.length){$("planOutput").innerHTML='<div class="empty-state">Im gewählten Zeitraum liegen keine Lerntage vor. Passe Start, Ende oder Lerntage an.</div>';return}
+  $("planOutput").innerHTML=`<div class="coach-muted" style="margin:12px 0">Vorschau der nächsten ${sessions.length} Lerntage · ca. ${settings.minutes} Minuten pro Tag. Der Plan ist eine Empfehlung und wird nach jeder Wissensstandsänderung neu berechnet.</div>`+sessions.map((day,i)=>`<div style="padding:12px 0;border-bottom:1px solid #edf0f5"><div class="coach-row"><b>${["Mo","Di","Mi","Do","Fr","Sa","So"][((day.date.getDay()+6)%7)]}, ${day.date.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"})}</b><span class="tag">${settings.minutes} Min. Lernzeit</span></div>${day.items.map((t,j)=>`<div class="plan-item"><div class="plan-date">${j===0?"Start":"Danach"}</div><div><div class="plan-title">${subjectNames[t.subject]} · ${t.title}</div><div class="plan-desc">${t.rating?ratingLabel(t.rating):"Diagnose fehlt – zuerst Wissenscheck"} · Prüfung: ${t.exam.name} am ${fmt(t.exam.date)}</div></div><span class="tag ${t.days<=7?"urgent":""}">${t.days} Tage</span></div>`).join("")}</div>`).join("");
+ }
+ $("generatePlan").addEventListener("click",buildPlan);
+ // Add an obvious maths course navigation item without changing the existing content data.
+ renderDiagnostic();renderExams();updateSettingsUI();
+})();
+</script>
+
+
+<section class="content" id="appTools" style="margin:22px auto;max-width:1160px">
+ <div class="section-head"><div><div class="eyebrow">DEINE LERNAPP</div><h2>Fortschritt & interaktive Modelle</h2><div class="muted">Deine Daten bleiben lokal auf dem Gerät. Sichere sie regelmäßig als Datei.</div></div></div>
+ <div class="coach-grid" style="margin-top:16px">
+  <div class="coach-card">
+   <h3>☁️ Fortschritt sichern und übertragen</h3>
+   <p class="coach-muted">Die Sicherung enthält Lernstatus, Sterne, Aufgabenversuche, Wissensbewertungen, Notizen, Prüfungen und deine Lernplaneinstellungen.</p>
+   <div class="coach-row" style="margin-top:12px">
+    <button class="coach-btn" id="exportProgress">Sicherung herunterladen</button>
+    <label class="coach-btn light" for="importProgress" style="cursor:pointer">Sicherung importieren</label>
+    <input id="importProgress" type="file" accept=".json,application/json" style="display:none">
+   </div>
+   <p class="coach-muted" id="backupStatus" aria-live="polite" style="margin-top:10px">Letzte lokale Speicherung: automatisch. Exportiere eine Datei, bevor du das Gerät wechselst.</p>
+  </div>
+  <div class="coach-card">
+   <h3>📲 App installieren</h3>
+   <p class="coach-muted">Nach dem Bereitstellen unter einer HTTPS-Adresse kannst du das Lernportal offline öffnen und auf dem Startbildschirm ablegen.</p>
+   <ol class="coach-muted" style="padding-left:20px">
+    <li><b>Mac:</b> in Chrome/Edge das Installieren-Symbol in der Adressleiste wählen oder in Safari „Zum Dock hinzufügen“ nutzen, sofern angeboten.</li>
+    <li><b>iPad:</b> in Safari auf „Teilen“ → „Zum Home-Bildschirm“ tippen.</li>
+    <li><b>Gerätewechsel:</b> Sicherung auf dem ersten Gerät exportieren und auf dem zweiten importieren.</li>
+   </ol>
+   <p class="coach-muted">Hinweis: Eine lokale HTML-Datei allein lässt sich nicht als vollwertige PWA installieren. Dafür muss der App-Ordner über HTTPS erreichbar sein.</p>
+  </div>
+ </div>
+ <div class="coach-nav" id="modelTabs" style="margin-top:24px">
+  <button class="active" data-model="physics">⚛️ Physik: Bewegung</button>
+  <button data-model="vectors">📐 Mathe: Vektoren</button>
+  <button data-model="binomial">🎲 Mathe: Binomialverteilung</button>
+  <button data-model="climate">🌍 Erdkunde: Klimadiagramm</button>
+ </div>
+ <div class="coach-card model-pane" id="model-physics">
+  <h3>Bewegung interaktiv untersuchen</h3><p class="coach-muted">Verändere Anfangsgeschwindigkeit, Beschleunigung und Zeit. Das Modell nutzt eine konstante Beschleunigung.</p>
+  <div class="coach-form">
+   <label>Anfangsgeschwindigkeit v₀ (m/s)<input id="simV0" type="range" min="-10" max="20" value="4" step="0.5"><output id="simV0Out">4</output></label>
+   <label>Beschleunigung a (m/s²)<input id="simA" type="range" min="-5" max="5" value="1" step="0.25"><output id="simAOut">1</output></label>
+   <label>Zeit t (s)<input id="simT" type="range" min="0" max="12" value="5" step="0.5"><output id="simTOut">5</output></label>
+  </div>
+  <div class="coach-grid" style="margin-top:12px">
+   <div class="note"><b>Geschwindigkeit</b><div id="simVelocity" style="font-size:24px;font-weight:800">9,0 m/s</div></div>
+   <div class="note"><b>Ortsänderung</b><div id="simDistance" style="font-size:24px;font-weight:800">32,5 m</div></div>
+  </div>
+  <canvas id="motionCanvas" width="850" height="250" style="width:100%;height:auto;background:#fbfcff;border:1px solid #e3e7ef;border-radius:12px"></canvas>
+  <p class="coach-muted">Modellgleichungen: v(t) = v₀ + a·t und Δx = v₀·t + ½·a·t². Positive und negative Vorzeichen zeigen die gewählte Koordinatenrichtung.</p>
+ </div>
+ <div class="coach-card model-pane" id="model-vectors" style="display:none">
+  <h3>Vektoren im Raum</h3><p class="coach-muted">Stelle zwei Vektoren ein und untersuche Betrag, Skalarprodukt und den Winkel zwischen ihnen.</p>
+  <div class="coach-form">
+   <label>Vektor a · x<input id="ax" type="range" min="-5" max="5" value="2"><output id="axOut">2</output></label>
+   <label>Vektor a · y<input id="ay" type="range" min="-5" max="5" value="1"><output id="ayOut">1</output></label>
+   <label>Vektor a · z<input id="az" type="range" min="-5" max="5" value="2"><output id="azOut">2</output></label>
+   <label>Vektor b · x<input id="bx" type="range" min="-5" max="5" value="1"><output id="bxOut">1</output></label>
+   <label>Vektor b · y<input id="by" type="range" min="-5" max="5" value="3"><output id="byOut">3</output></label>
+   <label>Vektor b · z<input id="bz" type="range" min="-5" max="5" value="0"><output id="bzOut">0</output></label>
+  </div>
+  <div class="note" id="vectorResults"></div>
+  <p class="coach-muted">Hinweis: Die Darstellung und Berechnung verwendet die Koordinatenwerte der sechs Regler; sie veranschaulicht die Rechenregeln aus deinem Regelheft zur Analytischen Geometrie.</p>
+ </div>
+ <div class="coach-card model-pane" id="model-binomial" style="display:none">
+  <h3>Binomialverteilung erkunden</h3><p class="coach-muted">Ändere die Anzahl n und die Trefferwahrscheinlichkeit p. Markiere, für wie viele Treffer k du die Einzelwahrscheinlichkeit sehen möchtest.</p>
+  <div class="coach-form">
+   <label>Anzahl Versuche n<input id="binN" type="range" min="1" max="40" value="20"><output id="binNOut">20</output></label>
+   <label>Trefferwahrscheinlichkeit p<input id="binP" type="range" min="0.05" max="0.95" value="0.4" step="0.05"><output id="binPOut">0,40</output></label>
+   <label>Trefferzahl k<input id="binK" type="range" min="0" max="20" value="8"><output id="binKOut">8</output></label>
+  </div>
+  <div class="note" id="binResults"></div>
+  <canvas id="binCanvas" width="850" height="280" style="width:100%;height:auto;background:#fbfcff;border:1px solid #e3e7ef;border-radius:12px"></canvas>
+  <p class="coach-muted">Dargestellt wird P(X = k) für X ~ B(n,p). Erwartungswert E(X) = n·p; Standardabweichung σ = √(n·p·(1−p)).</p>
+ </div>
+ <div class="coach-card model-pane" id="model-climate" style="display:none">
+  <h3>Klimadiagramm selbst untersuchen</h3><p class="coach-muted">Ein veränderbares Übungsprofil – keine Messdaten eines konkreten Ortes. Passe Monatswerte an und beobachte den Jahresgang von Temperatur und Niederschlag.</p>
+  <div class="coach-form">
+   <label>Monat<select id="climateMonth"><option value="0">Januar</option><option value="1">Februar</option><option value="2">März</option><option value="3">April</option><option value="4">Mai</option><option value="5">Juni</option><option value="6">Juli</option><option value="7">August</option><option value="8">September</option><option value="9">Oktober</option><option value="10">November</option><option value="11">Dezember</option></select></label>
+   <label>Temperatur (°C)<input id="climateTemp" type="range" min="-10" max="35" value="2"><output id="climateTempOut">2 °C</output></label>
+   <label>Niederschlag (mm)<input id="climateRain" type="range" min="0" max="250" value="55" step="5"><output id="climateRainOut">55 mm</output></label>
+  </div>
+  <canvas id="climateCanvas" width="850" height="300" style="width:100%;height:auto;background:#fbfcff;border:1px solid #e3e7ef;border-radius:12px"></canvas>
+  <div class="note" id="climateSummary"></div>
+  <button class="coach-btn light" id="resetClimate">Beispielwerte zurücksetzen</button>
+ </div>
+</section>
+
+<script>
+(() => {
+ const $ = id => document.getElementById(id);
+ const KEYS = ["abi27_done","abi27_stars_v1","abi27_attempts_v1","abi27_coach_v2","abi27_coach_v1","abi27_app_preferences_v1","abi27_daily_plan_v1"];
+ const BACKUP_VERSION = 1;
+ function collectBackup(){
+  const data={}; KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)data[k]=JSON.parse(v)});
+  return {app:"Abitur 2027 Lernportal",backupVersion:BACKUP_VERSION,createdAt:new Date().toISOString(),data};
+ }
+ function saveStatus(msg){const el=$("backupStatus");if(el)el.textContent=msg;}
+
+ // Cross-tab and page-exit persistence reminder: application modules already save each change to localStorage.
+ window.addEventListener("pagehide",()=>{try{localStorage.setItem("abi27_last_opened",new Date().toISOString())}catch(e){}});
+ // Model tab navigation.
+ document.querySelectorAll("#modelTabs button").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll("#modelTabs button").forEach(b=>b.classList.toggle("active",b===btn));
+  document.querySelectorAll(".model-pane").forEach(p=>p.style.display=p.id==="model-"+btn.dataset.model?"block":"none");
+  if(btn.dataset.model==="physics")drawMotion();
+  if(btn.dataset.model==="binomial")drawBinomial();
+  if(btn.dataset.model==="climate")drawClimate();
+ }));
+ const fmt=(n,d=2)=>Number(n).toLocaleString("de-DE",{maximumFractionDigits:d});
+ function drawMotion(){
+  const v0=+$("simV0").value,a=+$("simA").value,t=+$("simT").value;
+  $("simV0Out").textContent=fmt(v0,1);$("simAOut").textContent=fmt(a,2);$("simTOut").textContent=fmt(t,1);
+  $("simVelocity").textContent=fmt(v0+a*t,2)+" m/s";
+  $("simDistance").textContent=fmt(v0*t+.5*a*t*t,2)+" m";
+  const c=$("motionCanvas"),ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle="#d9dfeb";ctx.lineWidth=1;for(let i=0;i<6;i++){let y=25+i*39;ctx.beginPath();ctx.moveTo(45,y);ctx.lineTo(w-20,y);ctx.stroke()}
+  const maxT=12, vals=Array.from({length:61},(_,i)=>v0*(i/5)+.5*a*(i/5)**2),max=Math.max(10,...vals.map(Math.abs));
+  ctx.strokeStyle="#3659d9";ctx.lineWidth=3;ctx.beginPath();
+  vals.forEach((y,i)=>{const x=45+i*(w-75)/60,py=h/2-y/max*(h/2-25);i?ctx.lineTo(x,py):ctx.moveTo(x,py)});ctx.stroke();
+  ctx.fillStyle="#172033";ctx.font="14px sans-serif";ctx.fillText("Ortsänderung Δx (m)",50,18);ctx.fillText("Zeit (s)",w-85,h-10);
+  const px=45+t/maxT*(w-75),py=h/2-(v0*t+.5*a*t*t)/max*(h/2-25);ctx.fillStyle="#e5a817";ctx.beginPath();ctx.arc(px,py,6,0,Math.PI*2);ctx.fill();
+ }
+ ["simV0","simA","simT"].forEach(id=>$(id).addEventListener("input",drawMotion));
+ const fact=n=>{let r=1;for(let i=2;i<=n;i++)r*=i;return r};
+ const choose=(n,k)=>fact(n)/(fact(k)*fact(n-k));
+ function drawBinomial(){
+  const n=+$("binN").value,p=+$("binP").value,k=+$("binK").value;
+  $("binK").max=n;if(k>n)$("binK").value=n;
+  const kk=+$("binK").value,prob=choose(n,kk)*p**kk*(1-p)**(n-kk);
+  $("binNOut").textContent=n;$("binPOut").textContent=fmt(p,2);$("binKOut").textContent=kk;
+  $("binResults").innerHTML="<b>P(X = "+kk+") = "+fmt(prob*100,3)+" %</b><br>Erwartungswert E(X) = "+fmt(n*p,2)+"<br>Standardabweichung σ = "+fmt(Math.sqrt(n*p*(1-p)),2);
+  const c=$("binCanvas"),ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);
+  const probs=Array.from({length:n+1},(_,i)=>choose(n,i)*p**i*(1-p)**(n-i)),mx=Math.max(...probs);
+  const left=35,right=20,base=h-35,plotH=h-65,bw=(w-left-right)/(n+1);
+  probs.forEach((v,i)=>{ctx.fillStyle=i===kk?"#e5a817":"#5574d8";const bh=v/mx*plotH;ctx.fillRect(left+i*bw,base-bh,Math.max(2,bw-2),bh)});
+  ctx.fillStyle="#172033";ctx.font="13px sans-serif";ctx.fillText("Wahrscheinlichkeit P(X = k)",left,18);ctx.fillText("Trefferzahl k",w-110,h-8);
+ }
+ ["binN","binP","binK"].forEach(id=>$(id).addEventListener("input",drawBinomial));
+ const months=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
+ const climateDefault={t:[2,3,7,11,16,19,21,20,16,11,6,3],r:[55,48,52,48,62,70,68,65,55,58,58,60]};
+ const climate={t:[...climateDefault.t],r:[...climateDefault.r]};
+ function climateEdit(){
+  const i=+$("climateMonth").value; $("climateTemp").value=climate.t[i];$("climateRain").value=climate.r[i];
+  $("climateTempOut").textContent=climate.t[i]+" °C";$("climateRainOut").textContent=climate.r[i]+" mm";drawClimate();
+ }
+ function drawClimate(){
+  const i=+$("climateMonth").value;climate.t[i]=+$("climateTemp").value;climate.r[i]=+$("climateRain").value;
+  $("climateTempOut").textContent=climate.t[i]+" °C";$("climateRainOut").textContent=climate.r[i]+" mm";
+  const c=$("climateCanvas"),ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);
+  const left=45,base=h-38,top=28,plotH=base-top,bw=(w-left-25)/12;
+  for(let m=0;m<12;m++){
+   const x=left+m*bw,bar=climate.r[m]/250*plotH;
+   ctx.fillStyle="#9bb5ee";ctx.fillRect(x+bw*.2,base-bar,bw*.55,bar);
+   const ty=base-(climate.t[m]+10)/45*plotH;
+   ctx.fillStyle="#c65b43";ctx.beginPath();ctx.arc(x+bw*.48,ty,5,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle="#39445b";ctx.font="12px sans-serif";ctx.fillText(months[m],x+bw*.18,h-14);
+  }
+  ctx.fillStyle="#172033";ctx.font="13px sans-serif";ctx.fillText("Niederschlag (Balken) · Temperatur (Punkte)",left,18);
+  const avg=climate.t.reduce((a,b)=>a+b,0)/12,sum=climate.r.reduce((a,b)=>a+b,0);
+  $("climateSummary").innerHTML="Jahresmitteltemperatur: <b>"+fmt(avg,1)+" °C</b><br>Jahresniederschlag: <b>"+fmt(sum,0)+" mm</b><br>Wärmster Monat: <b>"+months[climate.t.indexOf(Math.max(...climate.t))]+"</b> · Niederschlagsreichster Monat: <b>"+months[climate.r.indexOf(Math.max(...climate.r))]+"</b>";
+ }
+ $("climateMonth").addEventListener("change",climateEdit);
+ $("climateTemp").addEventListener("input",drawClimate);$("climateRain").addEventListener("input",drawClimate);
+ $("resetClimate").addEventListener("click",()=>{climate.t=[...climateDefault.t];climate.r=[...climateDefault.r];climateEdit()});
+ function drawVectors(){
+  const ids=["ax","ay","az","bx","by","bz"],v=ids.map(id=>+$(id).value);
+  ids.forEach((id,i)=>$(id+"Out").textContent=v[i]);
+  const [ax,ay,az,bx,by,bz]=v,ma=Math.hypot(ax,ay,az),mb=Math.hypot(bx,by,bz),dot=ax*bx+ay*by+az*bz;
+  const angle=(ma&&mb)?Math.acos(Math.max(-1,Math.min(1,dot/(ma*mb))))*180/Math.PI:null;
+  $("vectorResults").innerHTML="<b>|a| = "+fmt(ma)+"</b> · <b>|b| = "+fmt(mb)+"</b><br>Skalarprodukt a · b = <b>"+fmt(dot)+"</b><br>Winkel zwischen a und b = <b>"+(angle===null?"nicht definiert":fmt(angle)+"°")+"</b><br>"+(dot===0?"Die Vektoren stehen orthogonal zueinander.":dot>0?"Das Skalarprodukt ist positiv.":"Das Skalarprodukt ist negativ.");
+ }
+ ["ax","ay","az","bx","by","bz"].forEach(id=>$(id).addEventListener("input",drawVectors));
+ drawMotion();drawVectors();drawBinomial();climateEdit();
+ // Register the offline worker only when served from a secure origin.
+ if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+ }
+})();
+</script>
+
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ const PREFKEY="abi27_app_preferences_v1";
+ const palettes={blue:"#3659d9",purple:"#7054c8",green:"#14856b",orange:"#c56a24"};
+ const readPrefs=()=>{try{return {...{theme:"light",accent:"blue",font:"normal",subject:"physik",compact:false,motion:false},...JSON.parse(localStorage.getItem(PREFKEY)||"{}")}}catch(e){return {theme:"light",accent:"blue",font:"normal",subject:"physik",compact:false,motion:false}}};
+ let prefs=readPrefs();
+ function applyPrefs(){
+  const dark=prefs.theme==="dark"||(prefs.theme==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);
+  document.body.classList.toggle("dark",dark);
+  document.body.classList.toggle("compact",!!prefs.compact);
+  document.body.classList.toggle("reduce-motion",!!prefs.motion);
+  document.documentElement.style.setProperty("--blue",palettes[prefs.accent]||palettes.blue);
+  document.documentElement.style.fontSize=({small:"14px",normal:"15px",large:"17px",xlarge:"19px"})[prefs.font]||"15px";
+ }
+ function fillPrefs(){
+  $("prefTheme").value=prefs.theme;$("prefAccent").value=prefs.accent;$("prefFont").value=prefs.font;$("prefSubject").value=prefs.subject;
+  $("prefCompact").checked=!!prefs.compact;$("prefMotion").checked=!!prefs.motion;
+ }
+ function savePrefs(){
+  prefs={theme:$("prefTheme").value,accent:$("prefAccent").value,font:$("prefFont").value,subject:$("prefSubject").value,compact:$("prefCompact").checked,motion:$("prefMotion").checked};
+  localStorage.setItem(PREFKEY,JSON.stringify(prefs));applyPrefs();
+  $("prefsStatus").textContent="Gespeichert ✓ Die Darstellung wurde angepasst.";
+ }
+ $("saveAppPrefs")?.addEventListener("click",savePrefs);
+ $("resetPrefs")?.addEventListener("click",()=>{prefs={theme:"light",accent:"blue",font:"normal",subject:"physik",compact:false,motion:false};localStorage.setItem(PREFKEY,JSON.stringify(prefs));fillPrefs();applyPrefs();
+ document.querySelector(`.subject[data-subject="${prefs.subject}"]`)?.click();$("prefsStatus").textContent="Standardeinstellungen wiederhergestellt."});
+ fillPrefs();applyPrefs();
+
+ // A set of original, schematic teaching sketches. Labels are tied to the uploaded course topics.
+ const svgWrap=(title,caption,svg,legend="")=>`<figure class="lesson-visual"><h4>Anschauliche Skizze · ${title}</h4>${svg}<figcaption><p>${caption}</p>${legend?`<div class="legend">${legend}</div>`:""}</figcaption></figure>`;
+ const line=(x1,y1,x2,y2,color="#3659d9",width=3)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${width}" stroke-linecap="round"/>`;
+ function physicsVisual(title){
+  const t=title.toLowerCase();
+  if(/kinematik|bewegung|geschwindigkeit/.test(t))return svgWrap("Bewegung und Diagramme","Im s-t-Diagramm entspricht die Steigung der Geschwindigkeit; im v-t-Diagramm entspricht die Steigung der Beschleunigung.",`<svg viewBox="0 0 640 220" role="img" aria-label="Schematische Bewegungsdiagramme"><path d="M55 15 V180 H300 M355 15 V180 H610" fill="none" stroke="#64748b" stroke-width="2"/><path d="M60 160 L275 35" fill="none" stroke="#3659d9" stroke-width="4"/><path d="M360 160 L585 65" fill="none" stroke="#14856b" stroke-width="4"/><text x="65" y="18" fill="#334155" font-size="15">s(t)</text><text x="370" y="18" fill="#334155" font-size="15">v(t)</text><text x="185" y="205" fill="#64748b" font-size="13">Zeit t</text><text x="490" y="205" fill="#64748b" font-size="13">Zeit t</text><text x="90" y="85" fill="#3659d9" font-size="14">Steigung = v</text><text x="400" y="100" fill="#14856b" font-size="14">Steigung = a</text></svg>`);
+  if(/kraft|newton|arbeit|energie|impuls/.test(t))return svgWrap("Kräfte und Bewegung","Kräfte werden als gerichtete Pfeile eingezeichnet. Die resultierende Kraft bestimmt die Beschleunigung.",`<svg viewBox="0 0 640 190" role="img" aria-label="Kraftpfeile an einem Körper"><rect x="260" y="70" width="100" height="65" rx="10" fill="#dbe5ff" stroke="#3659d9" stroke-width="2"/><text x="310" y="108" text-anchor="middle" fill="#243b75" font-size="16">m</text>${line(260,100,100,100,"#3659d9",5)}${line(360,100,520,100,"#14856b",5)}<path d="M100 100 l15 -9 v18 z" fill="#3659d9"/><path d="M520 100 l-15 -9 v18 z" fill="#14856b"/><text x="110" y="80" fill="#3659d9" font-size="15">F₁</text><text x="470" y="80" fill="#14856b" font-size="15">F₂</text><text x="310" y="165" text-anchor="middle" fill="#64748b" font-size="13">Körper · Kräfte als Vektoren</text></svg>`);
+  if(/elektr|kondensator|feld/.test(t))return svgWrap("Homogenes elektrisches Feld","Zwischen idealisierten parallelen Platten verlaufen Feldlinien im Inneren näherungsweise parallel. Die Richtung ist die Kraftwirkung auf eine positive Probeladung.",`<svg viewBox="0 0 640 205" role="img" aria-label="Plattenkondensator mit Feldlinien"><rect x="105" y="25" width="16" height="150" rx="4" fill="#d65b5b"/><rect x="520" y="25" width="16" height="150" rx="4" fill="#4d70ce"/><text x="112" y="17" text-anchor="middle" fill="#b33b3b" font-size="14">+</text><text x="528" y="17" text-anchor="middle" fill="#3659a8" font-size="14">−</text>${[55,85,115,145].map(y=>`${line(145,y,495,y,"#d69a32",2)}<path d="M495 ${y} l-10 -6 v12 z" fill="#d69a32"/>`).join("")}<text x="320" y="195" text-anchor="middle" fill="#64748b" font-size="13">Feldrichtung: von + nach −</text></svg>`);
+  if(/magnet|induktion|lorentz/.test(t))return svgWrap("Magnetfeld und Induktion","Feldlinien sind geschlossen. Bei Induktion ist eine Änderung des magnetischen Flusses entscheidend.",`<svg viewBox="0 0 640 210" role="img" aria-label="Spule und Magnet als Induktionsskizze"><rect x="85" y="65" width="150" height="80" rx="8" fill="#dce6fa" stroke="#4d70ce" stroke-width="2"/><text x="160" y="110" text-anchor="middle" fill="#263b79" font-size="16">Spule</text><rect x="395" y="82" width="145" height="45" rx="6" fill="#e9edf4" stroke="#64748b"/><rect x="395" y="82" width="72" height="45" rx="6" fill="#d65b5b"/><rect x="467" y="82" width="73" height="45" rx="6" fill="#4d70ce"/><text x="431" y="110" text-anchor="middle" fill="white" font-size="14">N</text><text x="503" y="110" text-anchor="middle" fill="white" font-size="14">S</text>${line(250,105,380,105,"#d69a32",3)}<path d="M380 105 l-12 -7 v14 z" fill="#d69a32"/><text x="315" y="88" text-anchor="middle" fill="#9a6b16" font-size="13">Bewegung</text><text x="320" y="180" text-anchor="middle" fill="#64748b" font-size="13">Änderung des magnetischen Flusses → Induktionsspannung</text></svg>`);
+  if(/schwing|welle|interferenz|doppler/.test(t))return svgWrap("Schwingung als Sinuskurve","Amplitude A ist die maximale Auslenkung; Periodendauer T ist die Zeit für eine vollständige Schwingung.",`<svg viewBox="0 0 640 210" role="img" aria-label="Sinusförmige Schwingung"><path d="M40 105 H610 M55 20 V185" stroke="#64748b" stroke-width="2" fill="none"/><path d="M55 105 C95 10 135 10 175 105 S255 200 295 105 S375 10 415 105 S495 200 535 105 S575 55 595 70" fill="none" stroke="#3659d9" stroke-width="4"/>${line(175,105,175,25,"#d69a32",2)}<text x="185" y="45" fill="#9a6b16" font-size="14">A</text>${line(55,185,295,185,"#14856b",2)}<text x="175" y="203" text-anchor="middle" fill="#14856b" font-size="14">T</text><text x="575" y="95" fill="#64748b" font-size="13">t</text></svg>`);
+  if(/quant|photo|materie|atom/.test(t))return svgWrap("Energieniveaus","Das Modell zeigt diskrete Energieniveaus. Ein Übergang zwischen zwei Niveaus ist mit Aufnahme oder Abgabe eines Photons verbunden.",`<svg viewBox="0 0 640 200" role="img" aria-label="Diskrete Energieniveaus"><path d="M110 160 H530" stroke="#64748b" stroke-width="2"/><path d="M170 145 H420 M170 95 H420 M170 45 H420" stroke="#3659d9" stroke-width="4"/><text x="95" y="150" fill="#334155" font-size="14">E₁</text><text x="95" y="100" fill="#334155" font-size="14">E₂</text><text x="95" y="50" fill="#334155" font-size="14">E₃</text>${line(470,48,470,140,"#d69a32",3)}<path d="M470 140 l-7 -12 h14 z" fill="#d69a32"/><text x="485" y="92" fill="#9a6b16" font-size="14">Photon</text></svg>`);
+  return svgWrap("Physikalisches Modell","Skizze zur Orientierung: Zeichne zunächst Größen, Richtungen und Systemgrenzen ein und verknüpfe sie danach mit dem passenden Gesetz.",`<svg viewBox="0 0 640 170"><rect x="210" y="35" width="220" height="90" rx="14" fill="#eaf0ff" stroke="#3659d9" stroke-width="2"/><text x="320" y="73" text-anchor="middle" fill="#263b79" font-size="17">System / Körper</text><text x="320" y="98" text-anchor="middle" fill="#64748b" font-size="13">Größen · Kräfte · Energie</text>${line(210,80,85,80,"#14856b",3)}${line(430,80,555,80,"#d69a32",3)}<text x="85" y="60" fill="#14856b" font-size="13">Einwirkung</text><text x="475" y="60" fill="#9a6b16" font-size="13">Wirkung</text></svg>`);
+ }
+ function geographyVisual(title){
+  const t=title.toLowerCase();
+  if(/tekton|vulkan|erdbeben|platt/.test(t))return svgWrap("Plattengrenze – Konvergenz","Bei einer konvergenten Plattengrenze bewegt sich eine Platte auf eine andere zu; je nach Plattentyp kann Subduktion und Gebirgsbildung auftreten.",`<svg viewBox="0 0 640 230" role="img" aria-label="Schematische Subduktion"><path d="M30 90 L285 90 L355 115 L600 180 L600 205 L350 145 L275 120 L30 120 Z" fill="#d8c4a4" stroke="#9c7d54" stroke-width="2"/><path d="M30 120 L275 120 L355 145 L600 205 L600 225 L350 165 L270 140 L30 140 Z" fill="#9eb4d8" stroke="#5b79ae" stroke-width="2"/><path d="M285 90 L340 38 L395 90" fill="#b7a18a" stroke="#8a6c52" stroke-width="2"/><text x="105" y="70" fill="#334155" font-size="14">Kontinentalplatte</text><text x="430" y="190" fill="#334155" font-size="14">ozeanische Platte</text>${line(170,55,265,55,"#14856b",4)}<path d="M265 55 l-12 -7 v14 z" fill="#14856b"/><text x="355" y="25" fill="#9a4f27" font-size="13">Gebirgsbildung</text></svg>`);
+  if(/verwitter|erosion|gesteinskreislauf/.test(t))return svgWrap("Gesteinskreislauf","Gesteine werden durch Verwitterung, Transport, Ablagerung, Druck und Temperatur langfristig umgewandelt.",`<svg viewBox="0 0 640 230" role="img" aria-label="Gesteinskreislauf als Kreislauf"><g fill="#edf2ff" stroke="#5571c7" stroke-width="2"><rect x="230" y="15" width="180" height="48" rx="12"/><rect x="430" y="92" width="180" height="48" rx="12"/><rect x="230" y="170" width="180" height="48" rx="12"/><rect x="30" y="92" width="180" height="48" rx="12"/></g><g fill="#243b75" font-size="14" text-anchor="middle"><text x="320" y="44">Verwitterung</text><text x="520" y="121">Sedimente</text><text x="320" y="199">Sedimentgestein</text><text x="120" y="121">Magma / Erstarrung</text></g><path d="M410 40 Q490 40 520 90 M520 140 Q490 185 410 192 M230 192 Q145 185 120 140 M120 90 Q145 40 230 40" fill="none" stroke="#14856b" stroke-width="3"/></svg>`);
+  if(/klima|vegetation|landwirtschaft|boden/.test(t))return svgWrap("Klima beeinflusst Vegetation und Nutzung","Temperatur und Niederschlag prägen Wasserverfügbarkeit, Vegetation, Bodenbildung und landwirtschaftliche Nutzung.",`<svg viewBox="0 0 640 190" role="img" aria-label="Wirkungsgefüge Klima und Nutzung"><g fill="#eef3ff" stroke="#6b82c9" stroke-width="2"><rect x="20" y="55" width="130" height="65" rx="12"/><rect x="185" y="55" width="130" height="65" rx="12"/><rect x="350" y="55" width="130" height="65" rx="12"/><rect x="515" y="55" width="110" height="65" rx="12"/></g><g fill="#243b75" font-size="13" text-anchor="middle"><text x="85" y="83">Klima</text><text x="85" y="101">T · P</text><text x="250" y="92">Wasserhaushalt</text><text x="415" y="92">Vegetation</text><text x="570" y="92">Nutzung</text></g>${line(150,88,182,88,"#14856b",3)}${line(315,88,347,88,"#14856b",3)}${line(480,88,512,88,"#14856b",3)}</svg>`);
+  if(/migration|bevölkerung|nepal|entwicklung/.test(t))return svgWrap("Push- und Pull-Faktoren","Migration wird häufig durch das Zusammenwirken von Faktoren im Herkunftsraum und Anziehungskräften im Zielraum beeinflusst.",`<svg viewBox="0 0 640 190"><rect x="25" y="35" width="220" height="120" rx="12" fill="#fff1e9" stroke="#d88b60" stroke-width="2"/><rect x="395" y="35" width="220" height="120" rx="12" fill="#eaf5ef" stroke="#5b9b7e" stroke-width="2"/><text x="135" y="62" text-anchor="middle" fill="#9a4f27" font-size="16">Herkunftsraum</text><text x="135" y="92" text-anchor="middle" fill="#5f6470" font-size="13">Push-Faktoren</text><text x="135" y="114" text-anchor="middle" fill="#5f6470" font-size="12">z. B. geringe Chancen</text><text x="505" y="62" text-anchor="middle" fill="#276b4f" font-size="16">Zielraum</text><text x="505" y="92" text-anchor="middle" fill="#5f6470" font-size="13">Pull-Faktoren</text><text x="505" y="114" text-anchor="middle" fill="#5f6470" font-size="12">z. B. Arbeitsplätze</text>${line(250,95,390,95,"#3659d9",4)}<path d="M390 95 l-13 -8 v16 z" fill="#3659d9"/><text x="320" y="80" text-anchor="middle" fill="#3659d9" font-size="12">Migration</text></svg>`);
+  if(/stadt|urban|gentr|suburban|disparität/.test(t))return svgWrap("Stadtentwicklung und Nutzungskonflikte","Aufwertung kann Investitionen und Wohnqualität fördern, zugleich aber Mieten erhöhen und Verdrängung auslösen.",`<svg viewBox="0 0 640 190"><path d="M25 155 V80 H95 V155 M110 155 V45 H190 V155 M205 155 V95 H275 V155 M315 155 V65 H385 V155 M400 155 V30 H485 V155 M500 155 V90 H610 V155" fill="#dce5f7" stroke="#6279b6" stroke-width="2"/><path d="M25 155 H610" stroke="#64748b" stroke-width="2"/><text x="320" y="180" text-anchor="middle" fill="#64748b" font-size="13">Nutzungswandel · Investitionen · Mietentwicklung</text></svg>`);
+  if(/tourismus|meer|mobilität|venedig|kaunertal/.test(t))return svgWrap("Tourismus: Chancen und Belastungen","Tourismus kann Einkommen und Beschäftigung schaffen, gleichzeitig aber Naturraum, Infrastruktur und Wohnraum belasten.",`<svg viewBox="0 0 640 200"><rect x="20" y="18" width="270" height="155" rx="12" fill="#eaf6ef" stroke="#6da486"/><rect x="350" y="18" width="270" height="155" rx="12" fill="#fff1e9" stroke="#d88b60"/><text x="155" y="48" text-anchor="middle" fill="#276b4f" font-size="17">Chancen</text><text x="155" y="82" text-anchor="middle" fill="#435466" font-size="13">Einkommen</text><text x="155" y="105" text-anchor="middle" fill="#435466" font-size="13">Arbeitsplätze</text><text x="155" y="128" text-anchor="middle" fill="#435466" font-size="13">Infrastruktur</text><text x="485" y="48" text-anchor="middle" fill="#9a4f27" font-size="17">Belastungen</text><text x="485" y="82" text-anchor="middle" fill="#435466" font-size="13">Flächenverbrauch</text><text x="485" y="105" text-anchor="middle" fill="#435466" font-size="13">Emissionen</text><text x="485" y="128" text-anchor="middle" fill="#435466" font-size="13">Nutzungskonflikte</text></svg>`);
+  return svgWrap("Mensch-Umwelt-System","Geographische Prozesse lassen sich als Wechselwirkungen zwischen Naturraum, Bevölkerung, Wirtschaft und politischen Entscheidungen untersuchen.",`<svg viewBox="0 0 640 190"><circle cx="320" cy="95" r="67" fill="#edf2ff" stroke="#5873c8" stroke-width="2"/><g fill="#243b75" font-size="15" text-anchor="middle"><text x="320" y="90">Raum</text><text x="320" y="110">als System</text></g><g fill="#eaf5ef" stroke="#5b9b7e" stroke-width="2"><rect x="25" y="22" width="135" height="48" rx="12"/><rect x="480" y="22" width="135" height="48" rx="12"/><rect x="25" y="122" width="135" height="48" rx="12"/><rect x="480" y="122" width="135" height="48" rx="12"/></g><g fill="#276b4f" font-size="13" text-anchor="middle"><text x="92" y="51">Naturraum</text><text x="547" y="51">Bevölkerung</text><text x="92" y="151">Wirtschaft</text><text x="547" y="151">Politik</text></g><path d="M160 46 L255 75 M480 46 L385 75 M160 146 L255 115 M480 146 L385 115" stroke="#8a9ac4" stroke-width="2" fill="none"/></svg>`);
+ }
+ function mathVisual(title){
+  const t=title.toLowerCase();
+  if(/folge|funktion|ableitung|nullstelle|extrem|stetig|rekonstru/.test(t))return svgWrap("Funktionsgraph lesen","Der Graph macht Eigenschaften sichtbar: Nullstellen liegen auf der x-Achse; Steigung und Extrempunkte beschreiben das Änderungsverhalten.",`<svg viewBox="0 0 640 220"><path d="M45 110 H600 M320 18 V195" stroke="#64748b" stroke-width="2"/><path d="M75 165 C145 165 170 45 255 45 S365 175 425 175 S515 55 580 55" stroke="#3659d9" stroke-width="4" fill="none"/><circle cx="320" cy="110" r="5" fill="#d65b5b"/><text x="330" y="128" fill="#b33b3b" font-size="13">Nullstelle (schematisch)</text><text x="70" y="25" fill="#3659d9" font-size="14">f(x)</text><text x="575" y="132" fill="#64748b" font-size="13">x</text></svg>`);
+  if(/vektor|gerade|ebene|koordinat|skalar|kreuzprodukt|lagebeziehung/.test(t))return svgWrap("Vektoren im dreidimensionalen Raum","Ein Vektor beschreibt Richtung und Länge. Das Skalarprodukt hilft unter anderem, Winkel und Orthogonalität zu untersuchen.",`<svg viewBox="0 0 640 230"><path d="M120 185 L500 185 M120 185 L120 35 M120 185 L35 125" stroke="#64748b" stroke-width="2"/><path d="M120 185 L390 90" stroke="#3659d9" stroke-width="4"/><path d="M390 90 l-14 3 7 11 z" fill="#3659d9"/><path d="M120 185 L330 150" stroke="#14856b" stroke-width="4"/><path d="M330 150 l-14 -4 3 12 z" fill="#14856b"/><text x="395" y="84" fill="#3659d9" font-size="15">a</text><text x="337" y="153" fill="#14856b" font-size="15">b</text><text x="510" y="190" fill="#64748b" font-size="13">x</text><text x="110" y="25" fill="#64748b" font-size="13">z</text><text x="20" y="120" fill="#64748b" font-size="13">y</text></svg>`);
+  if(/baum|zufall|beding|vierfelder|binomial|bernoulli|wahrscheinlichkeit|kombinatorik|galton/.test(t))return svgWrap("Zufallsexperiment als Modell","Ein Baumdiagramm ordnet mögliche Ergebnisse in Stufen. Entlang eines Pfades werden Wahrscheinlichkeiten multipliziert; passende Pfade werden addiert.",`<svg viewBox="0 0 640 210"><circle cx="65" cy="105" r="7" fill="#3659d9"/><circle cx="270" cy="45" r="7" fill="#14856b"/><circle cx="270" cy="165" r="7" fill="#14856b"/><circle cx="510" cy="20" r="7" fill="#d69a32"/><circle cx="510" cy="75" r="7" fill="#d69a32"/><circle cx="510" cy="135" r="7" fill="#d69a32"/><circle cx="510" cy="190" r="7" fill="#d69a32"/>${line(72,102,263,48)}${line(72,108,263,162)}${line(277,43,503,22,"#14856b",2)}${line(277,48,503,73,"#14856b",2)}${line(277,162,503,137,"#14856b",2)}${line(277,166,503,188,"#14856b",2)}<g fill="#334155" font-size="13"><text x="140" y="62">p</text><text x="140" y="153">1−p</text><text x="520" y="25">A</text><text x="520" y="80">nicht A</text><text x="520" y="140">B</text><text x="520" y="195">nicht B</text></g></svg>`);
+  return svgWrap("Mathematische Darstellung","Skizze zur Orientierung: Markiere gegebene Größen, übersetze die Situation in mathematische Bedingungen und überprüfe dein Ergebnis.",`<svg viewBox="0 0 640 160"><rect x="65" y="38" width="190" height="82" rx="12" fill="#edf2ff" stroke="#5571c7" stroke-width="2"/><rect x="385" y="38" width="190" height="82" rx="12" fill="#eaf5ef" stroke="#5b9b7e" stroke-width="2"/><text x="160" y="72" text-anchor="middle" fill="#243b75" font-size="15">Angaben</text><text x="160" y="94" text-anchor="middle" fill="#64748b" font-size="13">Modell</text><text x="480" y="72" text-anchor="middle" fill="#276b4f" font-size="15">Ergebnis</text><text x="480" y="94" text-anchor="middle" fill="#64748b" font-size="13">Deutung</text>${line(260,80,380,80,"#d69a32",3)}<path d="M380 80 l-12 -7 v14 z" fill="#d69a32"/></svg>`);
+ }
+ function addLessonVisual(sub,title,bodyEl){
+  if(!bodyEl||bodyEl.querySelector(".lesson-visual"))return;
+  let fig=sub==="physik"?physicsVisual(title):sub==="erdkunde"?geographyVisual(title):mathVisual(title);
+  bodyEl.insertAdjacentHTML("afterbegin",fig);
+ }
+ const originalOpen=window.openChapter;
+ // The page functions are lexical, so decorate the DOM after each detail render.
+ const observer=new MutationObserver(()=>{
+  const title=$("detailTitle")?.textContent||"";
+  if($("detail")?.classList.contains("show")&&title){
+   const sub=window.currentSubjectForSketch||document.querySelector(".subject.active")?.dataset.subject||"physik";
+   addLessonVisual(sub,title,$("detailBody"));
+  }
+ });
+ observer.observe($("detailBody"),{childList:true,subtree:false});
+ // Math topic opening also updates detailTitle; observer covers it.
+ // Integrate settings tab into existing tab router without disturbing the current learning controls.
+ document.querySelectorAll('.coach-nav button[data-view="settings"]').forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll(".coach-nav button").forEach(x=>x.classList.toggle("active",x===btn));
+  document.querySelectorAll(".coach-view").forEach(x=>x.classList.toggle("active",x.id==="coach-settings"));
+  $("overview").style.display="none";$("detail").classList.remove("show");
+  fillPrefs();
+ }));
+ // Also let other tabs retain their original navigation behavior.
+ const keyList=["abi27_done","abi27_stars_v1","abi27_attempts_v1","abi27_coach_v2","abi27_coach_v1",PREFKEY,"abi27_daily_plan_v1"];
+ function makeBackup(){
+  const data={};keyList.forEach(k=>{const v=localStorage.getItem(k);if(v!==null){try{data[k]=JSON.parse(v)}catch(e){data[k]=v}}});
+  return {app:"Abitur 2027 Lernportal",backupVersion:2,createdAt:new Date().toISOString(),data};
+ }
+ function downloadBackup(){
+  const blob=new Blob([JSON.stringify(makeBackup(),null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="Abitur2027-Gesamtsicherung-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url);
+ }
+ function importBackup(file){
+  const reader=new FileReader();reader.onload=()=>{try{
+   const b=JSON.parse(reader.result);if(b.app!=="Abitur 2027 Lernportal"||!b.data)throw Error("Ungültige Sicherungsdatei.");
+   if(!confirm("Gesamte Sicherung importieren? Bestehende Daten dieses Browsers werden ersetzt."))return;
+   keyList.forEach(k=>localStorage.removeItem(k));Object.entries(b.data).forEach(([k,v])=>{if(keyList.includes(k))localStorage.setItem(k,JSON.stringify(v))});
+   location.reload();
+  }catch(e){alert("Import fehlgeschlagen: "+e.message)}};
+  reader.readAsText(file);
+ }
+ $("settingsExport")?.addEventListener("click",downloadBackup);
+ $("settingsImport")?.addEventListener("change",e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value=""});
+ // Update the earlier backup actions to include preferences and both coach-state key versions.
+ $("exportProgress")?.addEventListener("click",downloadBackup);
+ $("importProgress")?.addEventListener("change",e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value=""});
+})();
+</script>
+
+
+<script>
+/* Abitur 2027 – Physics + Geography edition */
+(function(){
+  const $ = id => document.getElementById(id);
+  const STORE = "abi27_coach_v2";
+  const DAILY = "abi27_daily_plan_v1";
+  const PREF = "abi27_app_preferences_v1";
+  const names = {physik:"Physik LK", erdkunde:"Erdkunde LK"};
+  const todayISO = () => {
+    const d = new Date(); return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  };
+  const dateObj = s => new Date(s+"T12:00:00");
+  const addDays = (d,n) => {const x=new Date(d);x.setDate(x.getDate()+n);return x;};
+  const fmt = s => dateObj(s).toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit"});
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(STORE)||"{}"); } catch(e) {}
+  state.exams = Array.isArray(state.exams) ? state.exams : [];
+  state.ratings = state.ratings || {};
+  state.settings = {...{minutes:90,days:5,start:todayISO(),end:""},...(state.settings||{})};
+  // Keep the user's established dates in the planner: Geography 18 Jan, Physics 27 Jan 2027.
+  const defaults = [
+    {id:"abi-ek-2027",subject:"erdkunde",date:"2027-01-18",name:"Abiturprüfung",priority:1.5},
+    {id:"abi-phy-2027",subject:"physik",date:"2027-01-27",name:"Abiturprüfung",priority:1.5}
+  ];
+  for (const ex of defaults) if (!state.exams.some(x=>x.subject===ex.subject && x.date===ex.date)) state.exams.push(ex);
+  state.exams = state.exams.filter(x=>names[x.subject]);
+  localStorage.setItem(STORE,JSON.stringify(state));
+
+  // Remove legacy Math remnants and browser-install guidance from the visible Mac app.
+  document.querySelectorAll('[data-subject="mathe"],[data-diag="mathe"]').forEach(x=>x.remove());
+  document.querySelectorAll('#modelTabs [data-model="vectors"],#modelTabs [data-model="binomial"],#model-vectors,#model-binomial').forEach(x=>x.remove());
+  document.querySelectorAll('#appTools .coach-card').forEach(card=>{if(card.querySelector('h3')?.textContent.includes('App installieren'))card.remove();});
+  ["examSubject","prefSubject"].forEach(id=>{
+    const el=$(id); if(el) [...el.options].forEach(o=>{if(o.value==="mathe")o.remove();});
+  });
+  document.querySelectorAll("#diagSubjects button").forEach(b=>{if(b.dataset.diag==="mathe")b.remove();});
+  const prefSubject=$("prefSubject");
+  if(prefSubject && prefSubject.value==="mathe") prefSubject.value="physik";
+  document.querySelectorAll(".subject").forEach(b=>b.addEventListener("click",()=>{
+    if(b.dataset.subject==="mathe"){b.remove();return;}
+  }));
+
+  // Ensure the plan uses only the two requested LKs and preserves all earlier saved progress.
+  const topicTitles = {
+    physik: [
+      "Mathematische und experimentelle Grundlagen",
+      "Mechanik: Kinematik und Bewegungsbeschreibung",
+      "Mechanik: Kräfte und Newtonsche Gesetze",
+      "Mechanik: Arbeit, Energie und Impuls",
+      "Kreisbewegung und Gravitation",
+      "Elektrische Felder und Kondensatoren",
+      "Magnetische Felder und Induktion",
+      "Schwingungen",
+      "Wellen, Interferenz und Doppler-Effekt",
+      "Quantenphysik und Materie",
+      "Abituraufgaben und Experimente"
+    ],
+    erdkunde: [
+      "Prüfungslogik und geographisches Denken",
+      "Karten-, Klima- und Raumanalyse",
+      "Endogene Prozesse: Plattentektonik, Vulkanismus und Erdbeben",
+      "Exogene Prozesse: Verwitterung, Erosion und Gesteinskreislauf",
+      "Klima- und Vegetationszonen, Böden und Landwirtschaft",
+      "Wirtschaftsstruktur, Industrialisierung und Globalisierung",
+      "Bevölkerung, Migration und Raumbeispiele",
+      "Stadtentwicklung und räumliche Disparitäten",
+      "Tourismus, Mobilität und Meere",
+      "Materialanalyse und Abitur-Schreibtechnik",
+      "Fallbeispiele vernetzen und beurteilen"
+    ]
+  };
+  const chapters = {};
+  // Read actual topic cards from the app's embedded data; these titles are the plan's source of truth.
+  try {
+    const scriptText = [...document.scripts].map(s=>s.textContent).join("\n");
+    const m = scriptText.match(/const DATA = (\{[\s\S]*?\});\s*\nlet current=/);
+    if(m){const data=Function('"use strict"; return ('+m[1]+')')(); chapters.physik=data.physik.chapters; chapters.erdkunde=data.erdkunde.chapters;}
+  } catch(e) {}
+  const getTopics = sub => {
+    const list=chapters[sub]||[];
+    return list.filter(t=>!/^So arbeitest du|^Prüfungslogik/.test(t.title)).map(t=>({num:t.num,title:t.title}));
+  };
+  const getRating = (sub,t) => Number(state.ratings[sub+"-"+t.num]||0);
+  let daily = {};
+  try {daily=JSON.parse(localStorage.getItem(DAILY)||"{}");}catch(e){}
+  const saveDaily=()=>localStorage.setItem(DAILY,JSON.stringify(daily));
+
+  function buildSmartPlan(){
+    try { const latest=JSON.parse(localStorage.getItem(STORE)||"{}"); state={...state,...latest}; state.exams=Array.isArray(state.exams)?state.exams:[]; state.ratings=state.ratings||{}; state.settings={...{minutes:90,days:5,start:todayISO(),end:""},...(state.settings||{})}; } catch(e) {}
+    const today=dateObj(todayISO());
+    const exams=state.exams.filter(e=>names[e.subject] && dateObj(e.date)>=today).sort((a,b)=>a.date.localeCompare(b.date));
+    if(!exams.length){$("planOutput").innerHTML='<div class="empty-state">Keine zukünftige Prüfung eingetragen.</div>';return;}
+    const start=dateObj(state.settings.start||todayISO());
+    const minutes=Math.max(30,Math.min(240,Number(state.settings.minutes)||90));
+    const daysPerWeek=Math.max(3,Math.min(7,Number(state.settings.days)||5));
+    const end=exams[exams.length-1].date;
+    const plan=[];
+    const cursors={physik:0,erdkunde:0};
+    const topicLists={physik:getTopics("physik"),erdkunde:getTopics("erdkunde")};
+    const seen={physik:new Set(),erdkunde:new Set()};
+    // First pass: cycle through all topics before repeating; weak/unknown topics get earlier slots.
+    for(let d=new Date(start);d<=dateObj(end);d=addDays(d,1)){
+      const weekday=(d.getDay()+6)%7;
+      if(daysPerWeek<7 && weekday>=daysPerWeek) continue;
+      const iso=d.toISOString().slice(0,10);
+      const activeExams=exams.filter(e=>dateObj(e.date)>=d);
+      if(!activeExams.length) continue;
+      const slots=Math.max(1,Math.floor(minutes/45));
+      const items=[];
+      const dueSubjects=[...new Set(activeExams.map(e=>e.subject))];
+      dueSubjects.sort((a,b)=>{
+        const ea=activeExams.find(e=>e.subject===a), eb=activeExams.find(e=>e.subject===b);
+        return dateObj(ea.date)-dateObj(eb.date);
+      });
+      for(let slot=0;slot<slots;slot++){
+        const sub=dueSubjects[slot%dueSubjects.length];
+        const list=topicLists[sub];
+        if(!list.length) continue;
+        let candidates=list.filter(t=>!seen[sub].has(t.num));
+        if(!candidates.length){seen[sub].clear();candidates=list.slice();}
+        candidates.sort((a,b)=>{
+          const ra=getRating(sub,a), rb=getRating(sub,b);
+          const sa=(ra===0?1.35:(6-ra)/5)+(a.num==="01"?0.1:0);
+          const sb=(rb===0?1.35:(6-rb)/5)+(b.num==="01"?0.1:0);
+          return sb-sa;
+        });
+        const topic=candidates[0];
+        seen[sub].add(topic.num);
+        const exam=activeExams.find(e=>e.subject===sub);
+        const rating=getRating(sub,topic);
+        const topicText=topic.title.toLowerCase();
+        let subjectInstruction;
+        if(sub==="physik"){
+          if(/kinematik|bewegung/.test(topicText)) subjectInstruction="Begriffe Ort, Geschwindigkeit und Beschleunigung sichern; s-t- und v-t-Diagramme skizzieren; eine Bewegungsaufgabe inklusive Einheiten rechnen.";
+          else if(/kraft|newton/.test(topicText)) subjectInstruction="Kräftebild zeichnen; Newtons Gesetze in eigenen Worten erklären; resultierende Kraft und Beschleunigung in einer Aufgabe bestimmen.";
+          else if(/arbeit|energie|impuls/.test(topicText)) subjectInstruction="Arbeit, Energie und Impuls unterscheiden; Erhaltungssätze und Gültigkeitsbedingungen notieren; eine Transferaufgabe lösen.";
+          else if(/kreis|gravitation/.test(topicText)) subjectInstruction="Zentripetalkraft und Gravitationsgesetz herleiten bzw. erklären; Richtung der Vektoren skizzieren; eine Kreisbewegungsaufgabe rechnen.";
+          else if(/elektr/.test(topicText)) subjectInstruction="Feldlinien und Kondensator skizzieren; Feldstärke, Spannung und Energie verknüpfen; eine Berechnung mit Einheiten durchführen.";
+          else if(/magnet|induktion/.test(topicText)) subjectInstruction="Magnetfeld und Lorentzkraft skizzieren; magnetischen Fluss und Induktionsgesetz erklären; die Lenzsche Regel auf einen Fall anwenden.";
+          else if(/schwing/.test(topicText)) subjectInstruction="Amplitude, Periodendauer und Frequenz definieren; Sinusdiagramm beschriften; eine Pendel- oder Federaufgabe lösen.";
+          else if(/welle|interferenz|doppler/.test(topicText)) subjectInstruction="Wellenlänge, Frequenz und Ausbreitungsgeschwindigkeit verknüpfen; Interferenzbild zeichnen; einen Doppler- oder Wellenfall erklären.";
+          else if(/quant|materie|experiment/.test(topicText)) subjectInstruction="Zentrale Beobachtung und Modellannahmen erklären; Formeln und ihre Grenzen notieren; eine materialgebundene Abituraufgabe auswerten.";
+          else subjectInstruction="Lernzettel aktiv durcharbeiten; zentrale Begriffe und Formeln ohne Vorlage erklären; eine passende Aufgabe rechnen und den Lösungsweg kontrollieren.";
+        } else {
+          if(/karte|klima|raum/.test(topicText)) subjectInstruction="Lage und Maßstab klären; Klima- oder Kartenmaterial mit konkreten Daten beschreiben; Ursachen der räumlichen Muster erklären.";
+          else if(/tekton|vulkan|erdbeben|endogen/.test(topicText)) subjectInstruction="Plattengrenzen skizzieren; Prozesskette von Ursache bis Naturgefahr erklären; Folgen und Vorsorgemaßnahmen an einem Raumbeispiel beurteilen.";
+          else if(/verwitter|erosion|gestein|exogen/.test(topicText)) subjectInstruction="Verwitterung, Erosion und Sedimentation unterscheiden; den Prozessablauf skizzieren; Auswirkungen auf Relief und Nutzung erläutern.";
+          else if(/vegetation|landwirtschaft|boden/.test(topicText)) subjectInstruction="Klima- und Vegetationsmerkmale ordnen; Standortfaktoren der Landwirtschaft erklären; Nutzung und Nachhaltigkeit an einem Beispiel bewerten.";
+          else if(/wirtschaft|global|industrie/.test(topicText)) subjectInstruction="Akteure und globale Verflechtungen darstellen; Standortfaktoren und Wertschöpfung erklären; Gewinner und Verlierer begründet abwägen.";
+          else if(/migration|bevölkerung/.test(topicText)) subjectInstruction="Push- und Pull-Faktoren in einer Tabelle ordnen; Ursachen und Folgen auf mehreren Maßstabsebenen erklären; ein Fallbeispiel beurteilen.";
+          else if(/stadt|disparität/.test(topicText)) subjectInstruction="Stadtstruktur bzw. Disparitäten anhand von Material beschreiben; Ursachen und Folgen erklären; Maßnahmen mit Kriterien bewerten.";
+          else if(/tourismus|meer|mobilität/.test(topicText)) subjectInstruction="Ökonomische, ökologische und soziale Wirkungen gegenüberstellen; betroffene Akteure nennen; eine nachhaltige Lösung begründet beurteilen.";
+          else if(/material|schreibtechnik|fallbeispiel/.test(topicText)) subjectInstruction="Eine materialgebundene Aufgabe bearbeiten: Befund mit Zahlen belegen → Ursache erklären → Folgen ableiten → kriteriengeleitet urteilen.";
+          else subjectInstruction="Lernzettel durcharbeiten; Fachbegriffe aktiv abrufen; ein Diagramm oder Material auswerten und eine begründete Bewertung schreiben.";
+        }
+        items.push({id:sub+"-"+topic.num+"-"+iso,subject:sub,title:topic.title,num:topic.num,examDate:exam.date,rating,instruction:subjectInstruction});
+      }
+      plan.push({date:iso,items});
+    }
+    if(!plan.length){$("planOutput").innerHTML='<div class="empty-state">Der Planungszeitraum enthält keine Lerntage. Passe deine Lerntage pro Woche an.</div>';return;}
+    daily.generatedAt=new Date().toISOString();
+    daily.plan=plan;
+    saveDaily();
+    renderPlan();
+  }
+  function renderPlan(){
+    const plan=daily.plan||[];
+    const total=plan.reduce((n,d)=>n+d.items.length,0);
+    const done=plan.reduce((n,d)=>n+d.items.filter(t=>daily.done&&daily.done[t.id]).length,0);
+    let html=`<div class="coach-row" style="margin:12px 0"><b>${done} / ${total} Lerneinheiten erledigt</b><span class="tag">${total?Math.round(done/total*100):0}% abgeschlossen</span></div>
+      <div class="bar"><span style="width:${total?done/total*100:0}%"></span></div>
+      <p class="coach-muted">Der Plan verteilt zuerst alle Themen, bevor Themen wiederholt werden. Deine Selbsteinschätzung beeinflusst die Reihenfolge. Hake jede Einheit ab, sobald du sie wirklich bearbeitet hast.</p>`;
+    for(const day of plan){
+      const completed=day.items.every(t=>daily.done&&daily.done[t.id]);
+      html+=`<div style="padding:14px 0;border-bottom:1px solid #e8edf5">
+        <div class="coach-row"><b>${fmt(day.date)} ${day.date===todayISO()?"· HEUTE":""}</b><span class="tag">${day.items.length*45} Min.</span></div>`;
+      for(const t of day.items){
+        const checked=!!(daily.done&&daily.done[t.id]);
+        html+=`<div class="plan-item" style="align-items:flex-start">
+          <div style="min-width:28px"><input type="checkbox" data-plan-check="${t.id}" ${checked?"checked":""} aria-label="Lerneinheit erledigt"></div>
+          <div style="flex:1"><div class="plan-title">${names[t.subject]} · ${t.title}</div>
+          <div class="plan-desc">${t.instruction}</div>
+          <div class="plan-desc">Prüfung: ${fmt(t.examDate)} · Wissensstand: ${t.rating?["","neu","unsicher","teilweise sicher","ziemlich sicher","sicher"][t.rating]:"noch nicht eingeschätzt"}</div></div>
+        </div>`;
+      }
+      html+="</div>";
+    }
+    $("planOutput").innerHTML=html;
+    $("planOutput").querySelectorAll("[data-plan-check]").forEach(box=>box.addEventListener("change",()=>{
+      daily.done=daily.done||{};daily.done[box.dataset.planCheck]=box.checked;saveDaily();renderPlan();
+    }));
+  }
+  const gen=$("generatePlan");
+  if(gen){gen.textContent="Lernplan neu berechnen";gen.addEventListener("click",buildSmartPlan);}
+  // Render the saved exam list after seeding the dates; keep remove controls functional.
+  function renderKnownExams(){
+    if(!$ ("examList")) return;
+    const rows=state.exams.filter(e=>names[e.subject]).sort((a,b)=>a.date.localeCompare(b.date));
+    $("examList").innerHTML=rows.length?rows.map(e=>`<div class="plan-item"><div class="plan-date">${dateObj(e.date).toLocaleDateString("de-DE")}</div><div><div class="plan-title">${names[e.subject]} · ${e.name||"Prüfung"}</div><div class="plan-desc">${e.priority>1?"Hohe Priorität":"Normale Priorität"}</div></div><button class="coach-btn light" data-remove-exam="${e.id}">Entfernen</button></div>`).join(""):'<p class="coach-muted">Noch keine Prüfungen eingetragen.</p>';
+    $("examList").querySelectorAll("[data-remove-exam]").forEach(b=>b.addEventListener("click",()=>{state.exams=state.exams.filter(e=>e.id!==b.dataset.removeExam);localStorage.setItem(STORE,JSON.stringify(state));renderKnownExams();buildSmartPlan();}));
+  }
+  renderKnownExams();
+  $("addExam")?.addEventListener("click",()=>setTimeout(()=>{try{state=JSON.parse(localStorage.getItem(STORE)||"{}");}catch(e){} renderKnownExams();buildSmartPlan();},120));
+  if($("planOutput") && !daily.plan) buildSmartPlan(); else if($("planOutput")) renderPlan();
+  // Refresh generated schedule when the knowledge self-rating is changed or settings are saved.
+  $("diagnosticList")?.addEventListener("click",e=>{
+    if(e.target.matches("[data-rating]")) setTimeout(buildSmartPlan,80);
+  });
+  $("saveSettings")?.addEventListener("click",()=>setTimeout(buildSmartPlan,100));
+  $("saveDiagnostic")?.addEventListener("click",()=>setTimeout(buildSmartPlan,100));
+})();
+</script>
+
+</body></html>
