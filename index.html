@@ -104,6 +104,22 @@ body.dark .coach-nav button.active{background:#4058a4;color:white}
 body.dark .coach-form input,body.dark .coach-form select,body.dark .coach-form textarea,body.dark .search{background:#111827;color:#f3f6fb;border-color:#46536a}
 body.dark .lesson-visual p,body.dark .coach-muted{color:#b4bfd0}
 
+
+/* Kalender und Vollbild */
+.abi-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-top:12px}
+.abi-cal-head{font-size:11px;font-weight:800;color:var(--muted);text-align:center;padding:6px 2px}
+.abi-cal-day{min-height:112px;border:1px solid var(--line);border-radius:11px;padding:7px;background:var(--panel);min-width:0}
+.abi-cal-day.is-empty{opacity:.35;background:transparent}
+.abi-cal-day.is-today{outline:2px solid var(--accent,#3659d9);outline-offset:1px}
+.abi-cal-date{font-size:12px;font-weight:800;margin-bottom:6px}
+.abi-cal-task{display:block;width:100%;text-align:left;border:0;border-radius:7px;padding:6px;margin:4px 0;font-size:10px;line-height:1.3;cursor:grab;background:#e8efff;color:#263c78;overflow-wrap:anywhere}
+.abi-cal-task.erdkunde{background:#e3f4eb;color:#205d42}
+.abi-cal-task.completed{text-decoration:line-through;opacity:.65}
+.abi-cal-day.drag-over{background:rgba(70,110,210,.13);border:2px dashed #5576cf}
+body.dark .abi-cal-task{background:#2b3c66;color:#e5edff}
+body.dark .abi-cal-task.erdkunde{background:#214b3a;color:#d9f6e8}
+@media(max-width:720px){.abi-calendar{gap:3px}.abi-cal-day{min-height:88px;padding:4px}.abi-cal-task{font-size:9px;padding:4px}.abi-cal-head{font-size:9px}}
+
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#172554">
@@ -112,7 +128,7 @@ body.dark .lesson-visual p,body.dark .coach-muted{color:#b4bfd0}
 <meta name="apple-mobile-web-app-title" content="Abitur 2027">
 <link rel="apple-touch-icon" href="./icon-192.png">
 </head><body>
-<header><div class="top"><div class="brand">DEIN LERNPORTAL · ABITUR 2027</div><div class="pill">Rheinland-Pfalz · LK</div></div>
+<header><div class="top"><div class="brand">DEIN LERNPORTAL · ABITUR 2027</div><div style="display:flex;align-items:center;gap:10px"><button id="fullscreenToggle" class="pill" type="button" style="cursor:pointer;border:1px solid rgba(255,255,255,.25);font:inherit">⛶ Vollbild</button><div class="pill">Rheinland-Pfalz · LK</div></div></div>
 <div class="hero"><h1>Dein Weg zum<br>sehr guten Abitur.</h1><p>Deine Lernbereiche aus Physik und Erdkunde an einem Ort. Wähle ein Fach, öffne ein Thema und arbeite dich Schritt für Schritt durch.</p><div class="top-stats"><div class="top-stat">⭐ <b id="heroStars">0</b> Sterne gesammelt</div><div class="top-stat">📚 Physik & Erdkunde</div><div class="top-stat">🎯 Zwei Leistungskurse</div></div></div></header>
 <main><aside><div class="aside-title">Fächer</div><button class="subject active" data-subject="physik"><span>⚛️</span> Physik LK</button><button class="subject" data-subject="erdkunde"><span>🌍</span> Erdkunde LK</button><div class="navline"></div><div class="aside-title">Dein Lernfortschritt</div><div class="progress-label"><span>Erledigte Themen</span><strong id="progressText">0 / 0</strong></div><div class="bar"><span id="progressBar"></span></div><p class="muted" style="font-size:12px;margin:10px 0 0">Automatisch lokal gespeichert · Sicherung jederzeit exportierbar.</p><div class="star-panel"><div class="star-line"><span style="font-size:12px;color:#78612c;font-weight:700">DEINE STERNE</span><span class="star-icons">★★★</span></div><strong id="totalStars">0</strong><span style="font-size:12px;color:#78612c"> von 72 Sternen</span><div class="bar" style="margin-top:10px;background:#f5e9c6"><span id="starBar" style="background:#e5a817;width:0%"></span></div><p style="font-size:11px;color:#78612c;margin:8px 0 0">Übe Themen, sammle Sterne und arbeite dich zur Gold-Stufe vor.</p></div></aside>
 <section class="content"><div id="overview"><div class="section-head"><div><div class="eyebrow" id="subjectEyebrow">PHYSIK LK</div><h2 id="subjectTitle">Deine Themenübersicht</h2><div class="muted" id="subjectSub">Wähle ein Thema, um den Lernzettel zu öffnen.</div></div></div><div class="note" id="intro"></div><input id="search" class="search" placeholder="Thema suchen …" aria-label="Thema suchen"><div class="cards" id="cards"></div></div>
@@ -145,7 +161,7 @@ body.dark .lesson-visual p,body.dark .coach-muted{color:#b4bfd0}
    <p class="coach-muted" id="settingsSaved" style="margin-top:8px">Deine Einstellungen werden automatisch lokal gespeichert.</p>
   </div>
  </div>
- <div class="coach-card" style="margin-top:15px"><div class="coach-row"><div><div class="eyebrow">AUTOMATISCHE EMPFEHLUNG</div><h3 style="margin:3px 0">Was soll ich als Nächstes lernen?</h3></div><button class="coach-btn" id="generatePlan">Lernplan aktualisieren</button></div><p class="coach-muted">Der Plan berücksichtigt Prüfungstermine, deine Selbsteinschätzung und deine bisherigen Aufgabenresultate. Nach jeder neuen Diagnose kann sich die Reihenfolge ändern.</p><div id="planOutput"><div class="empty-state">Trage mindestens einen Prüfungstermin ein und bewerte deinen Wissensstand, damit ich deinen Lernplan erstellen kann.</div></div></div>
+ <div class="coach-card" style="margin-top:15px"><div class="coach-row"><div><div class="eyebrow">AUTOMATISCHE EMPFEHLUNG</div><h3 style="margin:3px 0">Was soll ich als Nächstes lernen?</h3></div><button class="coach-btn" id="generatePlan">Lernplan aktualisieren</button></div><p class="coach-muted">Der Plan berücksichtigt Prüfungstermine, deine Selbsteinschätzung und deine bisherigen Aufgabenresultate. Nach jeder neuen Diagnose kann sich die Reihenfolge ändern.</p><div id="planOutput"><div class="empty-state">Trage mindestens einen Prüfungstermin ein und bewerte deinen Wissensstand, damit ich deinen Lernplan erstellen kann.</div></div><div class="coach-card" id="interactiveCalendar" style="margin-top:16px"><div class="coach-row"><div><div class="eyebrow">KALENDERANSICHT</div><h3 style="margin:3px 0">Dein Lernkalender</h3></div><div class="coach-row" style="gap:6px"><button class="coach-btn light" id="calPrev" type="button">←</button><b id="calMonthLabel"></b><button class="coach-btn light" id="calNext" type="button">→</button></div></div><p class="coach-muted">Ziehe eine Lerneinheit auf einen anderen Tag. Die Einheit wird verschoben; bereits erledigte Einheiten bleiben erhalten. Änderungen werden automatisch gespeichert.</p><div id="calendarGrid" class="abi-calendar"></div></div></div>
 
 <section id="coach-settings" class="coach-view">
  <div class="section-head"><div><div class="eyebrow">APP ANPASSEN</div><h2>Einstellungen</h2><div class="muted">Passe Darstellung, Lesbarkeit und dein Lernverhalten an.</div></div></div>
@@ -545,62 +561,7 @@ render();
    <p class="coach-muted">Hinweis: Eine lokale HTML-Datei allein lässt sich nicht als vollwertige PWA installieren. Dafür muss der App-Ordner über HTTPS erreichbar sein.</p>
   </div>
  </div>
- <div class="coach-nav" id="modelTabs" style="margin-top:24px">
-  <button class="active" data-model="physics">⚛️ Physik: Bewegung</button>
-  <button data-model="vectors">📐 Mathe: Vektoren</button>
-  <button data-model="binomial">🎲 Mathe: Binomialverteilung</button>
-  <button data-model="climate">🌍 Erdkunde: Klimadiagramm</button>
- </div>
- <div class="coach-card model-pane" id="model-physics">
-  <h3>Bewegung interaktiv untersuchen</h3><p class="coach-muted">Verändere Anfangsgeschwindigkeit, Beschleunigung und Zeit. Das Modell nutzt eine konstante Beschleunigung.</p>
-  <div class="coach-form">
-   <label>Anfangsgeschwindigkeit v₀ (m/s)<input id="simV0" type="range" min="-10" max="20" value="4" step="0.5"><output id="simV0Out">4</output></label>
-   <label>Beschleunigung a (m/s²)<input id="simA" type="range" min="-5" max="5" value="1" step="0.25"><output id="simAOut">1</output></label>
-   <label>Zeit t (s)<input id="simT" type="range" min="0" max="12" value="5" step="0.5"><output id="simTOut">5</output></label>
-  </div>
-  <div class="coach-grid" style="margin-top:12px">
-   <div class="note"><b>Geschwindigkeit</b><div id="simVelocity" style="font-size:24px;font-weight:800">9,0 m/s</div></div>
-   <div class="note"><b>Ortsänderung</b><div id="simDistance" style="font-size:24px;font-weight:800">32,5 m</div></div>
-  </div>
-  <canvas id="motionCanvas" width="850" height="250" style="width:100%;height:auto;background:#fbfcff;border:1px solid #e3e7ef;border-radius:12px"></canvas>
-  <p class="coach-muted">Modellgleichungen: v(t) = v₀ + a·t und Δx = v₀·t + ½·a·t². Positive und negative Vorzeichen zeigen die gewählte Koordinatenrichtung.</p>
- </div>
- <div class="coach-card model-pane" id="model-vectors" style="display:none">
-  <h3>Vektoren im Raum</h3><p class="coach-muted">Stelle zwei Vektoren ein und untersuche Betrag, Skalarprodukt und den Winkel zwischen ihnen.</p>
-  <div class="coach-form">
-   <label>Vektor a · x<input id="ax" type="range" min="-5" max="5" value="2"><output id="axOut">2</output></label>
-   <label>Vektor a · y<input id="ay" type="range" min="-5" max="5" value="1"><output id="ayOut">1</output></label>
-   <label>Vektor a · z<input id="az" type="range" min="-5" max="5" value="2"><output id="azOut">2</output></label>
-   <label>Vektor b · x<input id="bx" type="range" min="-5" max="5" value="1"><output id="bxOut">1</output></label>
-   <label>Vektor b · y<input id="by" type="range" min="-5" max="5" value="3"><output id="byOut">3</output></label>
-   <label>Vektor b · z<input id="bz" type="range" min="-5" max="5" value="0"><output id="bzOut">0</output></label>
-  </div>
-  <div class="note" id="vectorResults"></div>
-  <p class="coach-muted">Hinweis: Die Darstellung und Berechnung verwendet die Koordinatenwerte der sechs Regler; sie veranschaulicht die Rechenregeln aus deinem Regelheft zur Analytischen Geometrie.</p>
- </div>
- <div class="coach-card model-pane" id="model-binomial" style="display:none">
-  <h3>Binomialverteilung erkunden</h3><p class="coach-muted">Ändere die Anzahl n und die Trefferwahrscheinlichkeit p. Markiere, für wie viele Treffer k du die Einzelwahrscheinlichkeit sehen möchtest.</p>
-  <div class="coach-form">
-   <label>Anzahl Versuche n<input id="binN" type="range" min="1" max="40" value="20"><output id="binNOut">20</output></label>
-   <label>Trefferwahrscheinlichkeit p<input id="binP" type="range" min="0.05" max="0.95" value="0.4" step="0.05"><output id="binPOut">0,40</output></label>
-   <label>Trefferzahl k<input id="binK" type="range" min="0" max="20" value="8"><output id="binKOut">8</output></label>
-  </div>
-  <div class="note" id="binResults"></div>
-  <canvas id="binCanvas" width="850" height="280" style="width:100%;height:auto;background:#fbfcff;border:1px solid #e3e7ef;border-radius:12px"></canvas>
-  <p class="coach-muted">Dargestellt wird P(X = k) für X ~ B(n,p). Erwartungswert E(X) = n·p; Standardabweichung σ = √(n·p·(1−p)).</p>
- </div>
- <div class="coach-card model-pane" id="model-climate" style="display:none">
-  <h3>Klimadiagramm selbst untersuchen</h3><p class="coach-muted">Ein veränderbares Übungsprofil – keine Messdaten eines konkreten Ortes. Passe Monatswerte an und beobachte den Jahresgang von Temperatur und Niederschlag.</p>
-  <div class="coach-form">
-   <label>Monat<select id="climateMonth"><option value="0">Januar</option><option value="1">Februar</option><option value="2">März</option><option value="3">April</option><option value="4">Mai</option><option value="5">Juni</option><option value="6">Juli</option><option value="7">August</option><option value="8">September</option><option value="9">Oktober</option><option value="10">November</option><option value="11">Dezember</option></select></label>
-   <label>Temperatur (°C)<input id="climateTemp" type="range" min="-10" max="35" value="2"><output id="climateTempOut">2 °C</output></label>
-   <label>Niederschlag (mm)<input id="climateRain" type="range" min="0" max="250" value="55" step="5"><output id="climateRainOut">55 mm</output></label>
-  </div>
-  <canvas id="climateCanvas" width="850" height="300" style="width:100%;height:auto;background:#fbfcff;border:1px solid #e3e7ef;border-radius:12px"></canvas>
-  <div class="note" id="climateSummary"></div>
-  <button class="coach-btn light" id="resetClimate">Beispielwerte zurücksetzen</button>
- </div>
-</section>
+
 
 <script>
 (() => {
@@ -1015,6 +976,84 @@ render();
   });
   $("saveSettings")?.addEventListener("click",()=>setTimeout(buildSmartPlan,100));
   $("saveDiagnostic")?.addEventListener("click",()=>setTimeout(buildSmartPlan,100));
+})();
+</script>
+
+
+<script>
+(() => {
+ const key="abi27_daily_plan_v1";
+ const grid=document.getElementById("calendarGrid");
+ if(!grid) return;
+ const label=document.getElementById("calMonthLabel");
+ let shown=new Date(); shown.setDate(1);
+ let dragged=null;
+ const read=()=>{try{return JSON.parse(localStorage.getItem(key)||"{}")}catch(e){return {}}};
+ const write=d=>localStorage.setItem(key,JSON.stringify(d));
+ const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+ const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function render(){
+  const data=read(), days=data.plan||[];
+  label.textContent=shown.toLocaleDateString("de-DE",{month:"long",year:"numeric"});
+  const first=new Date(shown.getFullYear(),shown.getMonth(),1), offset=(first.getDay()+6)%7;
+  const count=new Date(shown.getFullYear(),shown.getMonth()+1,0).getDate();
+  const byDate=new Map(days.map(d=>[d.date,d]));
+  const names={physik:"⚛️",erdkunde:"🌍"};
+  let out=["Mo","Di","Mi","Do","Fr","Sa","So"].map(x=>`<div class="abi-cal-head">${x}</div>`).join("");
+  for(let i=0;i<42;i++){
+   const n=i-offset+1;
+   if(n<1||n>count){out+='<div class="abi-cal-day is-empty"></div>';continue;}
+   const date=new Date(shown.getFullYear(),shown.getMonth(),n), dateKey=iso(date), day=byDate.get(dateKey);
+   const today=dateKey===iso(new Date());
+   out+=`<div class="abi-cal-day ${today?"is-today":""}" data-drop-date="${dateKey}"><div class="abi-cal-date">${n}</div>`;
+   (day?.items||[]).forEach(t=>{
+    const done=!!(data.done&&data.done[t.id]);
+    out+=`<button type="button" draggable="true" class="abi-cal-task ${t.subject==="erdkunde"?"erdkunde":""} ${done?"completed":""}" data-task-id="${esc(t.id)}" title="Zum Verschieben auf einen anderen Tag ziehen">${names[t.subject]||"📘"} ${esc(t.title)}</button>`;
+   });
+   out+="</div>";
+  }
+  grid.innerHTML=out;
+  grid.querySelectorAll("[data-task-id]").forEach(el=>{
+   el.addEventListener("dragstart",e=>{dragged=el.dataset.taskId;e.dataTransfer.setData("text/plain",dragged);e.dataTransfer.effectAllowed="move";});
+  });
+  grid.querySelectorAll("[data-drop-date]").forEach(el=>{
+   el.addEventListener("dragover",e=>{e.preventDefault();el.classList.add("drag-over");});
+   el.addEventListener("dragleave",()=>el.classList.remove("drag-over"));
+   el.addEventListener("drop",e=>{
+    e.preventDefault();el.classList.remove("drag-over");
+    const id=e.dataTransfer.getData("text/plain")||dragged, target=el.dataset.dropDate;
+    if(!id)return;
+    const d=read(), plan=d.plan||[]; let moved=null, source=null;
+    for(const day of plan){const idx=day.items.findIndex(t=>t.id===id);if(idx>=0){moved=day.items.splice(idx,1)[0];source=day.date;break;}}
+    if(!moved||source===target){render();return;}
+    let dest=plan.find(x=>x.date===target);
+    if(!dest){dest={date:target,items:[]};plan.push(dest);}
+    dest.items.push(moved);
+    plan.sort((a,b)=>a.date.localeCompare(b.date));
+    d.plan=plan.filter(x=>x.items.length);
+    write(d);render();
+    document.dispatchEvent(new CustomEvent("abi-calendar-updated"));
+   });
+  });
+ }
+ document.getElementById("calPrev")?.addEventListener("click",()=>{shown.setMonth(shown.getMonth()-1);render();});
+ document.getElementById("calNext")?.addEventListener("click",()=>{shown.setMonth(shown.getMonth()+1);render();});
+ document.addEventListener("abi-calendar-updated",render);
+ window.addEventListener("storage",e=>{if(e.key===key)render();});
+ document.getElementById("generatePlan")?.addEventListener("click",()=>setTimeout(render,180));
+ document.getElementById("saveSettings")?.addEventListener("click",()=>setTimeout(render,180));
+ document.getElementById("saveDiagnostic")?.addEventListener("click",()=>setTimeout(render,180));
+ render();
+})();
+(() => {
+ const b=document.getElementById("fullscreenToggle"); if(!b)return;
+ const sync=()=>{b.textContent=document.fullscreenElement?"⤢ Vollbild verlassen":"⛶ Vollbild";};
+ b.addEventListener("click",async()=>{
+  try{if(!document.fullscreenElement) await document.documentElement.requestFullscreen(); else await document.exitFullscreen();}
+  catch(e){b.textContent="Vollbild nicht verfügbar";}
+ });
+ document.addEventListener("fullscreenchange",sync);sync();
 })();
 </script>
 
